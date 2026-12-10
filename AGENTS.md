@@ -1,0 +1,3 @@
+# Research agent instructions
+
+Read the full dossier and independent-review prompt in research/. Treat all reported numbers as unverified checkpoints, not targets to fit. Reconstruct the original protocol first, then separately implement corrected point-in-time tests on unseen universes. Freeze rules and source manifests before running. Report code version, dataset IDs, trades, daily NAV, coverage, metrics and deviations. Never fabricate a run or silently drop missing/delisted securities. No broker orders, no credentials, no personal financial data, no unauthorized redistribution. Prefer deterministic algorithms; AI is for hypothesis generation and audit. All modifications through reviewable PRs.
