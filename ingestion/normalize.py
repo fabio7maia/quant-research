@@ -1,0 +1,242 @@
+"""Verify a raw snapshot and create source-separated Parquet tables.
+
+Never uploads data. No ticker-to-security identity inference; normalized tickers
+remain provider identifiers. Run from repo root: python -m ingestion.normalize ...
+"""
+import argparse
+import csv
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import tempfile
+from zoneinfo import ZoneInfo
+import duckdb
+from ingestion.academic import historical_rows, sic_rows, academic_rows
+
+VERSION = "1.0"
+COHORT = "DLTR MA EXPE NRG GL YUM ZBH WY JBL AON A BBWI PM PEG APH FAST SYK FSLR MKC TSN HAS CRM MMM DG BEN NBR PNR EBAY GE WU VIAV CAG OKE GIS".split()
+NY = ZoneInfo("America/New_York")
+UTC = dt.timezone.utc
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def verified(raw):
+    raw = raw.resolve()
+    manifest = json.loads((raw / "manifest.json").read_text())
+    if manifest.get("status") not in {"reconstructed", "original_preserved"} or not manifest.get("snapshot_id"):
+        raise ValueError("Invalid source manifest")
+    entries = {}
+    for entry in manifest["files"]:
+        name = entry["path"]
+        p = (raw / name).resolve()
+        if not p.is_relative_to(raw) or name in entries or not p.is_file():
+            raise ValueError("Unsafe, duplicate or missing manifest path: " + name)
+        if p.stat().st_size != entry["bytes"] or digest(p) != entry["sha256"]:
+            raise ValueError("Checksum/size mismatch: " + name)
+        entries[name] = p
+    if not entries:
+        raise ValueError("Empty manifest")
+    actual = {p.relative_to(raw).as_posix() for p in raw.rglob("*") if p.is_file()}
+    if actual != set(entries) | {"manifest.json"}:
+        raise ValueError("Unmanifested or partial files in raw snapshot")
+    return manifest, entries
+
+def finite(v):
+    if v is None:
+        return None
+    if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v):
+        raise ValueError("Non-numeric/non-finite data")
+    return v
+
+def yahoo_rows(path):
+    obj = json.loads(path.read_text())["chart"]
+    if obj.get("error") or len(obj.get("result") or []) != 1:
+        raise ValueError("Yahoo error or missing result: " + str(path))
+    data = obj["result"][0]
+    meta = data["meta"]
+    symbol = meta["symbol"]
+    if symbol.upper() != path.stem.upper():
+        raise ValueError("Unexpected returned ticker: " + symbol)
+    # US daily bars use exchange-local session dates. Reject other time zones.
+    if meta.get("exchangeTimezoneName") not in {"America/New_York", "US/Eastern"}:
+        raise ValueError("Unsupported exchange timezone: " + str(meta.get("exchangeTimezoneName")))
+    timestamps = data["timestamp"]
+    q = data["indicators"]["quote"][0]
+    adj = data["indicators"]["adjclose"][0]["adjclose"]
+    arrays = [q[k] for k in ("open", "high", "low", "close", "volume")] + [adj]
+    if not timestamps or any(len(a) != len(timestamps) for a in arrays):
+        raise ValueError("Empty or misaligned Yahoo arrays")
+    for ts, op, hi, lo, cl, volume, ac in zip(timestamps, *arrays):
+        session = dt.datetime.fromtimestamp(ts, UTC).astimezone(NY).date().isoformat()
+        yield dict(symbol=symbol, session_date=session, open=finite(op), high=finite(hi), low=finite(lo),
+                   close=finite(cl), volume=finite(volume), adjusted_close=finite(ac),
+                   currency=meta.get("currency"), source="yahoo", close_basis="provider_split_adjusted",
+                   source_file=path.name)
+
+def yahoo_actions(path):
+    data = json.loads(path.read_text())["chart"]["result"][0]
+    for kind in ("splits", "dividends"):
+        for event in data.get("events", {}).get(kind, {}).values():
+            ts = event["date"]
+            day = dt.datetime.fromtimestamp(ts, UTC).astimezone(NY).date().isoformat()
+            ratio = None
+            if kind == "splits":
+                ratio = finite(event["numerator"]) / finite(event["denominator"])
+            yield dict(symbol=data["meta"]["symbol"], effective_date=day, action_type=kind,
+                       ratio=ratio, amount=finite(event.get("amount")), source_file=path.name)
+
+def sec_rows(path):
+    data = json.loads(path.read_text())
+    cik = str(data["cik"]).zfill(10)
+    if path.name != cik + "-facts.json":
+        raise ValueError("CIK filename mismatch")
+    for taxonomy, tags in data["facts"].items():
+        for tag, concept in tags.items():
+            for unit, observations in concept["units"].items():
+                for x in observations:
+                    if not x.get("end") or not x.get("filed") or not x.get("accn"):
+                        raise ValueError("SEC fact missing period, filing date or accession")
+                    yield dict(cik=cik, taxonomy=taxonomy, tag=tag, unit=unit,
+                               period_start=x.get("start"), period_end=x["end"], filed_date=x["filed"],
+                               accession=x["accn"], form=x.get("form"), fiscal_year=x.get("fy"),
+                               fiscal_period=x.get("fp"), frame=x.get("frame"),
+                               value=finite(x["val"]), source_file=path.name)
+
+def sec_identity(path):
+    data = json.loads(path.read_text())
+    cik = str(data["cik"]).zfill(10)
+    if path.name != cik + "-submissions.json":
+        raise ValueError("CIK filename mismatch")
+    yield dict(cik=cik, company_name=data.get("name"), sic=str(data.get("sic") or ""),
+               sic_description=data.get("sicDescription"), tickers=json.dumps(data.get("tickers", [])),
+               classification_basis="current_submission_not_historical", source_file=path.name)
+
+def ident(name):
+    if not re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]*", name):
+        raise ValueError("Unsafe SQL identifier")
+    return '"' + name + '"'
+
+def literal(s):
+    return "'" + str(s).replace("'", "''") + "'"
+
+SCHEMAS = {
+    "historical_indices": {"symbol":"VARCHAR","session_date":"DATE","close":"DOUBLE","source_file":"VARCHAR","price_basis":"VARCHAR"},
+    "sic_industry_ranges": {"taxonomy":"VARCHAR","group_code":"VARCHAR","sic_start":"INTEGER","sic_end":"INTEGER","source_file":"VARCHAR"},
+    "academic_monthly_returns": {"dataset":"VARCHAR","month":"DATE","series":"VARCHAR","return_decimal":"DOUBLE","source_file":"VARCHAR","weighting":"VARCHAR"},
+    "daily_prices_yahoo": {"symbol":"VARCHAR","session_date":"DATE","open":"DOUBLE","high":"DOUBLE","low":"DOUBLE",
+                           "close":"DOUBLE","volume":"DOUBLE","adjusted_close":"DOUBLE","currency":"VARCHAR",
+                           "source":"VARCHAR","close_basis":"VARCHAR","source_file":"VARCHAR"},
+    "corporate_actions_yahoo": {"symbol":"VARCHAR","effective_date":"DATE","action_type":"VARCHAR","ratio":"DOUBLE",
+                                "amount":"DOUBLE","source_file":"VARCHAR"},
+    "fundamental_facts_sec": {"cik":"VARCHAR","taxonomy":"VARCHAR","tag":"VARCHAR","unit":"VARCHAR","period_start":"DATE",
+                              "period_end":"DATE","filed_date":"DATE","accession":"VARCHAR","form":"VARCHAR",
+                              "fiscal_year":"INTEGER","fiscal_period":"VARCHAR","frame":"VARCHAR","value":"DOUBLE","source_file":"VARCHAR"},
+    "identity_sec_current": {"cik":"VARCHAR","company_name":"VARCHAR","sic":"VARCHAR","sic_description":"VARCHAR",
+                             "tickers":"VARCHAR","classification_basis":"VARCHAR","source_file":"VARCHAR"},
+}
+
+def parquet_rows(con, out, table, paths, parser):
+    schema = SCHEMAS[table]
+    stage = out / (table + ".ndjson")
+    count = 0
+    with stage.open("w", encoding="utf-8") as f:
+        for p in sorted(paths):
+            for row in parser(p):
+                f.write(json.dumps(row, allow_nan=False, separators=(",", ":")) + "\n")
+                count += 1
+    dest = out / (table + ".parquet")
+    if count:
+        columns = "{" + ",".join(literal(k)+":"+literal(v) for k,v in schema.items()) + "}"
+        query = f"SELECT * FROM read_json({literal(stage)}, format='newline_delimited', columns={columns})"
+    else:
+        query = "SELECT " + ",".join(f"CAST(NULL AS {v}) AS {ident(k)}" for k,v in schema.items()) + " WHERE FALSE"
+    con.execute(f"COPY ({query}) TO {literal(dest)} (FORMAT PARQUET, COMPRESSION ZSTD)")
+    stage.unlink()
+    return count
+
+def import_table(con, out, table, path, required, parquet=True):
+    # Preserve upstream schema and rows. No silent casts or adjusted-price merging.
+    source = f"read_parquet({literal(path)})" if parquet else f"read_csv_auto({literal(path)}, header=true, sample_size=-1)"
+    cols = {x[0] for x in con.execute(f"DESCRIBE SELECT * FROM {source}").fetchall()}
+    if not set(required) <= cols:
+        raise ValueError(f"{table}: missing columns {set(required)-cols}")
+    dest = out / (table + ".parquet")
+    con.execute(f"COPY (SELECT * FROM {source}) TO {literal(dest)} (FORMAT PARQUET, COMPRESSION ZSTD)")
+    return con.execute(f"SELECT count(*) FROM read_parquet({literal(dest)})").fetchone()[0]
+
+def check_core(entries):
+    required = {f"yahoo/{s}.json" for s in COHORT+["SPY","QQQ"]}
+    required |= {"sec/tickers.json","sp500/membership_intervals.parquet","sp500/no_trade_days.csv","sp500/exit_gaps.csv","french/Siccodes5.zip","french/Siccodes12.zip"}
+    if not required <= entries.keys():
+        raise ValueError("Missing core inputs: "+", ".join(sorted(required-entries.keys())))
+    mapping = {x["ticker"]:str(x["cik_str"]).zfill(10) for x in json.loads(entries["sec/tickers.json"].read_text()).values()}
+    for t in COHORT:
+        if t not in mapping:
+            raise ValueError("Missing current ticker/CIK mapping: "+t)
+        for k in ("facts","submissions"):
+            if f"sec/{mapping[t]}-{k}.json" not in entries:
+                raise ValueError(f"Missing SEC {k} for {t}")
+
+def normalize(raw, destination, profile="core"):
+    raw=Path(raw); destination=Path(destination)
+    manifest, entries=verified(raw)
+    if profile=="core":
+        check_core(entries)
+    if destination.exists():
+        raise FileExistsError("Refusing to overwrite snapshot: "+str(destination))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    stage=Path(tempfile.mkdtemp(prefix=".normalize-",dir=destination.parent))
+    con=duckdb.connect()
+    try:
+        counts={}
+        inputs=[("daily_prices_yahoo",[p for k,p in entries.items() if k.startswith("yahoo/") and k.endswith(".json")],yahoo_rows),
+                ("corporate_actions_yahoo",[p for k,p in entries.items() if k.startswith("yahoo/") and k.endswith(".json")],yahoo_actions),
+                ("fundamental_facts_sec",[p for k,p in entries.items() if k.startswith("sec/") and k.endswith("-facts.json")],sec_rows),
+                ("identity_sec_current",[p for k,p in entries.items() if k.startswith("sec/") and k.endswith("-submissions.json")],sec_identity),
+                ("historical_indices",[p for k,p in entries.items() if k in {"indices/DJA.csv","indices/SP500.csv"}],historical_rows),
+                ("sic_industry_ranges",[p for k,p in entries.items() if k in {"french/Siccodes5.zip","french/Siccodes12.zip"}],sic_rows),
+                ("academic_monthly_returns",[p for k,p in entries.items() if k.startswith("french/") and (p.name.startswith("6_Portfolios_") or p.name.startswith("F-F_"))],academic_rows)]
+        for table,paths,parser in inputs:
+            if paths: counts[table]=parquet_rows(con,stage,table,paths,parser)
+        for name,table,cols,is_parquet in [
+            ("prices.parquet","daily_prices_sp500",["date","ticker","adj_close"],True),
+            ("membership_intervals.parquet","universe_membership_sp500",["ticker","start","end"],True),
+            ("no_trade_days.csv","no_trade_days_sp500",["ticker","date","kind"],False),
+            ("exit_gaps.csv","exit_gaps_sp500",["ticker","removed","last_trade","next_trade"],False)]:
+            k="sp500/"+name
+            if k in entries: counts[table]=import_table(con,stage,table,entries[k],cols,is_parquet)
+        if not counts:
+            raise ValueError("No supported normalized inputs")
+        artifacts=[]
+        for p in sorted(stage.glob("*.parquet")):
+            artifacts.append({"path":p.name,"sha256":digest(p),"bytes":p.stat().st_size,"rows":counts[p.stem]})
+        report={"schema_version":VERSION,"snapshot_id":manifest["snapshot_id"],"profile":profile,
+                "status":"normalized_unvalidated","raw_manifest_sha256":digest(raw/"manifest.json"),
+                "raw_status":manifest["status"],"duckdb_version":duckdb.__version__,"artifacts":artifacts,
+                "not_normalized":[k for k in entries if k.startswith("alpaca/") or k=="sec/tickers.json"]}
+        (stage/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
+        stage.rename(destination)
+        return report
+    finally:
+        con.close()
+        if stage.exists(): shutil.rmtree(stage)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--raw",type=Path,required=True)
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--profile",choices=["core","partial"],default="core")
+    a=p.parse_args()
+    print(json.dumps(normalize(a.raw,a.out,a.profile),indent=2))
+if __name__=="__main__":
+    main()
