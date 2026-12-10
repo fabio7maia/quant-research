@@ -7,7 +7,16 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": ["**", "!**/drizzle"]
+		"includes": [
+			"**",
+			"!**/drizzle",
+			"!results",
+			"!datasets",
+			"!strategies",
+			"!research_api",
+			"!dashboard/static",
+			"!data"
+		]
 	},
 	"formatter": {
 		"enabled": true,
