@@ -1,0 +1,3 @@
+# Backtest implementation contract
+
+The full original execution scripts were not retained. This directory is a specification, not a complete engine. Reimplement daily total-return mark-to-market, close-to-next-session execution, fractional shares, no leverage, 0 cash yield and traded-notional fees. Expose both original fee-sizing approximation and exact cash-balanced execution. Handle missing prices, suspended trading and membership exits explicitly. Save ordered signals, holdings, fills, cash, NAV, metrics and config plus commit/snapshot hashes. Compare reported checkpoints only after a run. See dossier for full original conventions and limitations.
