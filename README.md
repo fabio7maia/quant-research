@@ -28,3 +28,7 @@ Only run acquisition after reviewing provider terms. All raw and normalized data
 ## Next milestone
 
 Run the full core reconstruction, review validation issues and freeze a usable dataset. Then implement the deterministic factor and backtest engines and reproduce the shortlisted strategies before independent validation.
+
+## Quantitative engine (parity)
+
+See [parity engine](backtesting/PARITY.md) for running the frozen candidate strategies and inspecting signals, fills and NAV. The benchmark-only smoke results are recorded in [results](results/parity-benchmark-2026-12-10.json); the full common34 candidate run still requires a passing core dataset.
