@@ -36,3 +36,7 @@ See [parity engine](backtesting/PARITY.md) for running the frozen candidate stra
 ## Resumable core replication
 
 Follow the [core reconstruction runbook](validation/CORE_REPLICATION.md) to freeze market data separately, seed an authorized SEC acquisition, and compare the completed parity run with all frozen checkpoints. [Market reconstruction evidence](results/market-reconstruction-2026-12-10.json) records the real price/membership smoke run, not a full core snapshot.
+
+## Robustness experiments
+
+See [robustness suite](validation/ROBUSTNESS.md) for frozen cost, size, frequency, calendar, random-control, contributor-removal and paired block-bootstrap tests. Requires a passing core snapshot. These are exploratory tests, not independent validation.

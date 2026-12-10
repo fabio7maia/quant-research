@@ -1,0 +1,60 @@
+{
+  "status": "executed_benchmark_only",
+  "date": "2026-12-10",
+  "code_commit": "e965d1e01aa32d72b493c30d39685eb5b3daaba7",
+  "raw_manifest_sha256": "256db636358e33490e5d16305ec5ce26830fb7ee69f838f6a2914c0491a813cd",
+  "normalized_manifest_sha256": "319adc63595b8ac1d47f49b31736f88221e29d857f2ceba4e99069bf8f61d2e3",
+  "validation": "partial_passed_with_warnings",
+  "price_rows": 9010,
+  "sessions": 3270,
+  "window": [
+    "2013-01-01",
+    "2025-12-31"
+  ],
+  "fee": 0.001,
+  "initial_usd": 10000,
+  "metrics": {
+    "QQQ": {
+      "final_nav": 101880.2286892207,
+      "cagr_pct": 19.558963343827006,
+      "max_drawdown_pct": -35.11872925213188
+    },
+    "SPY": {
+      "final_nav": 58420.55795159623,
+      "cagr_pct": 14.549855960235858,
+      "max_drawdown_pct": -33.71725721081139
+    }
+  },
+  "bootstrap": {
+    "candidate": "QQQ",
+    "benchmark": "SPY",
+    "master_seed": 20261210,
+    "trials_per_block": 5000,
+    "observed_annualized_geometric_relative_pct": 4.378938270856354,
+    "blocks": [
+      {
+        "sessions": 21,
+        "seed_decimal": "15547193633287461118",
+        "mean": 4.428153289034408,
+        "p025": 0.23999154795905298,
+        "median": 4.385097732229444,
+        "p975": 8.565786987668428,
+        "fraction_positive": 0.982
+      },
+      {
+        "sessions": 63,
+        "seed_decimal": "7131714447895911705",
+        "mean": 4.3697250382787125,
+        "p025": 0.20170761212345698,
+        "median": 4.370521880249372,
+        "p975": 8.561860016661502,
+        "fraction_positive": 0.9798
+      }
+    ]
+  },
+  "limitations": [
+    "Observed-period descriptive bootstrap only, no multiple-testing correction.",
+    "No candidate strategy robustness executed on real core data.",
+    "Raw data not published or persisted."
+  ]
+}

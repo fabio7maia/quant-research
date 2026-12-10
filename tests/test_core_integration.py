@@ -13,6 +13,7 @@ from ingestion.validate import validate
 from factors.engine import Data
 from strategies.ranking import SUPPORTED
 from backtesting.engine import run, metrics
+from validation.robustness import summarize
 
 class CoreIntegration(unittest.TestCase):
     def test_complete_synthetic_core(self):
@@ -88,4 +89,16 @@ class CoreIntegration(unittest.TestCase):
                     self.assertGreater(m["final_nav"],0)
                     self.assertEqual(m["missing_position_days"],0)
                     self.assertGreater(len(r["decisions"]),0)
+            # Run the complete robustness suite on synthetic inputs with small trial counts.
+            report=summarize(data,signals,start,end,"S01",random_trials=5,bootstrap_trials=20,seed=12)
+            self.assertEqual(len(report["costs"]),4)
+            self.assertEqual(len(report["sizes"]),3)
+            self.assertEqual(len(report["frequencies"]),4)
+            self.assertEqual(len(report["calendar_phases"]),6)
+            self.assertEqual(len(report["random_control"]["trials"]),5)
+            self.assertEqual(len(report["bootstrap"]["SPY"]),2)
+            self.assertEqual(report["baseline"],metrics(run(data,signals,"S01",start,end)))
+            ensemble=summarize(data,signals,start,end,"S04",random_trials=5,bootstrap_trials=20,seed=12)
+            self.assertIsNone(ensemble["random_control"])
+            self.assertEqual(len(ensemble["costs"]),4)
 if __name__=="__main__": unittest.main()

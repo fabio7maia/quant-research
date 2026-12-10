@@ -8,7 +8,7 @@ import math
 import statistics as st
 from strategies.ranking import SPECS, plan
 
-def simulate(data, signals, start, end, spec, fee=.001, initial=10000., phase=0):
+def simulate(data, signals, start, end, spec, fee=.001, initial=10000., phase=0, planner=None):
     mode,allocation,n,freq=spec
     dates=[d for d in data.days if start<=d<=end]
     if len(dates)<2: raise ValueError("At least two common sessions required")
@@ -27,7 +27,8 @@ def simulate(data, signals, start, end, spec, fee=.001, initial=10000., phase=0)
         val=cash+sum(q*last[t] for t,q in holdings.items())
         if d in signals and (((d.month-1)%freq==phase) or not initialized) and (mode not in ("SPY","QQQ") or not initialized):
             initialized=True
-            w=plan(signals[d],mode,allocation,n,holdings,data.G5)
+            w=(planner(d,signals[d],mode,allocation,n,holdings,data.G5) if planner is not None
+               else plan(signals[d],mode,allocation,n,holdings,data.G5))
             w={t:v for t,v in w.items() if t in ("SPY","QQQ") or data.member(t,d)}
             locked={t:q for t,q in holdings.items() if d not in data.P[t] or (t,d) in data.halts}
             lv=sum(q*last[t] for t,q in locked.items())
