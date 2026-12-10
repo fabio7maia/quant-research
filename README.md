@@ -44,3 +44,7 @@ See [robustness suite](validation/ROBUSTNESS.md) for frozen cost, size, frequenc
 ## Independent-validation protocol
 
 See [curated historical input and rolling validation](validation/INDEPENDENT.md). The corrected execution model, frozen disjoint cohort and Holm-adjusted inference are separate from parity. A new conforming historical dataset is required; the common34 snapshot cannot be relabeled as independent evidence.
+
+## Private research API
+
+See [API and Fin Lab integration contract](research_api/INTEGRATION.md). The loopback service and persistent worker expose research-only jobs and sealed results. Fin Lab MCP registration and remote deployment are separate work. No broker execution.
