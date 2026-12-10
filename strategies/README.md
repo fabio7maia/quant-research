@@ -1,0 +1,3 @@
+# Strategy configurations
+
+candidates.json records selected research checkpoints, not a production strategy implementation. The common sample requires all six factors and volatility. PO1 selects top N and equal weights; PO5 selects top N subject to at most floor(0.4*N) names per FF5 group, leaving unfilled slots in cash; PO6 retains existing eligible names ranked within N+5 then fills vacancies and resets equal weights. EqualFactors averages four blocks: mean of hybrid Profitability and sector ROIC, mean of Cash Quality and CFO Growth percentiles, revenue growth percentile, M12 percentile. E3 sleeves start equal and drift independently. E4 starts six equal sleeves in January, thereafter staggered semiannual rebalances. See dossier for precise rules.
