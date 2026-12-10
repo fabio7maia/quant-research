@@ -1,3 +1,30 @@
 # Quant Research
 
-Public research repository for reproducible quantitative finance experiments.
+Public research repository for reproducible quantitative finance experiments. This is exploratory research, not a validated investment strategy or trading service.
+
+## Start here
+
+- [Research archive](research/README.md): full dossier, independent review prompt and prior experiments.
+- [Data source catalog](DATA_SOURCES.md) and [data-rights policy](DATA_LICENSES.md).
+- [Rebuild and validate datasets](datasets/RECONSTRUCTION.md): local snapshot pipeline, Parquet schemas and quality gates.
+- [Strategy candidates](strategies/candidates.json) and [reported checkpoints](results/reported-checkpoints.csv): historical research targets, not independently replicated results.
+- [Independent validation protocol](validation/README.md).
+
+## Dataset pipeline
+
+Python 3.10+ and DuckDB. From the repository root:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements-data.txt
+python -m unittest discover -s tests -v
+export SEC_USER_AGENT="Your research organization your-contact@example.org"
+python -m ingestion.rebuild --snapshot common34-rebuild-001 --accept-source-terms
+```
+
+Only run acquisition after reviewing provider terms. All raw and normalized data remain in ignored local data/ directories. No original full historical snapshot is preserved in Git; reconstructing a snapshot is not the same as reproducing the reported backtests. See [smoke-test evidence](datasets/SMOKE_TESTS.md). No broker orders or credentials are part of this pipeline.
+
+## Next milestone
+
+Run the full core reconstruction, review validation issues and freeze a usable dataset. Then implement the deterministic factor and backtest engines and reproduce the shortlisted strategies before independent validation.
