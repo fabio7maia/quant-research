@@ -1,0 +1,94 @@
+"""Daily close-to-close portfolio parity engine.
+
+Uses adjusted closes and intentionally reproduces approximate fee sizing.
+No live order routing. Missing prices are marked stale and locked.
+"""
+import collections
+import math
+import statistics as st
+from strategies.ranking import SPECS, plan
+
+def simulate(data, signals, start, end, spec, fee=.001, initial=10000., phase=0):
+    mode,allocation,n,freq=spec
+    dates=[d for d in data.days if start<=d<=end]
+    if len(dates)<2: raise ValueError("At least two common sessions required")
+    cash=initial; holdings={}; last={}; nav=[]; fills=[]; decisions=[]
+    initialized=False; missing=forced=0
+    for d in dates:
+        flow=0.; fees=0.
+        for t in list(holdings):
+            if d in data.P[t] and (t,d) not in data.halts:
+                last[t]=data.P[t][d]
+                if t not in ("SPY","QQQ") and not data.member(t,d):
+                    qty=holdings.pop(t); v=qty*last[t]; c=v*fee
+                    cash+=v-c; flow+=v; fees+=c; forced+=1
+                    fills.append(dict(date=d,symbol=t,delta_shares=-qty,price=last[t],notional=v,reason="membership_exit"))
+            else: missing+=1
+        val=cash+sum(q*last[t] for t,q in holdings.items())
+        if d in signals and (((d.month-1)%freq==phase) or not initialized) and (mode not in ("SPY","QQQ") or not initialized):
+            initialized=True
+            w=plan(signals[d],mode,allocation,n,holdings,data.G5)
+            w={t:v for t,v in w.items() if t in ("SPY","QQQ") or data.member(t,d)}
+            locked={t:q for t,q in holdings.items() if d not in data.P[t] or (t,d) in data.halts}
+            lv=sum(q*last[t] for t,q in locked.items())
+            cur={t:q*last[t] for t,q in holdings.items() if t not in locked}
+            target={t:(val-lv)*v for t,v in w.items() if t not in locked}
+            traded=sum(abs(target.get(t,0)-cur.get(t,0)) for t in sorted(set(target)|set(cur)))
+            c=fee*traded; flow+=traded; fees+=c
+            scale=(val-lv-c)/max(1e-12,val-lv)
+            if scale<0: raise ValueError("Insufficient tradable capital for fees")
+            new={**locked,**{t:v*scale/data.P[t][d] for t,v in target.items()}}
+            for t in sorted(set(cur)|set(target)):
+                delta=new.get(t,0)-holdings.get(t,0)
+                if abs(delta)>1e-12:
+                    fills.append(dict(date=d,symbol=t,delta_shares=delta,price=data.P[t][d],
+                                      notional=abs(delta)*data.P[t][d],reason="rebalance"))
+            cash=max(0,val-lv-c-sum(v*scale for v in target.values()))
+            holdings=new; last.update({t:data.P[t][d] for t in target})
+            decisions.append(dict(date=d,signal_date=signals[d]["signal_date"],eligible=len(signals[d]["blocks"]),weights=w,fee_estimate=c,shares=dict(holdings)))
+        book={t:q*last[t] for t,q in holdings.items()}
+        nav.append(dict(date=d,nav=cash+sum(book.values()),cash=cash,book=book,turnover_notional=flow,fees=fees))
+    if not initialized: raise ValueError("No rebalance signals in requested period")
+    return dict(nav=nav,fills=fills,decisions=decisions,missing_position_days=missing,forced_exits=forced,initial=initial)
+
+def combine(sleeves, initial=10000.):
+    # Independent capital sleeves, no transfers/netting or forced equalization.
+    nav=[]; fills=[]; decisions=[]
+    for i,rows in enumerate(zip(*(s["nav"] for s in sleeves))):
+        assert len({r["date"] for r in rows})==1
+        book=collections.defaultdict(float)
+        for r in rows:
+            for t,v in r["book"].items(): book[t]+=v
+        nav.append(dict(date=rows[0]["date"],nav=sum(r["nav"] for r in rows),
+                        cash=sum(r["cash"] for r in rows),book=dict(book),
+                        turnover_notional=sum(r["turnover_notional"] for r in rows),fees=sum(r["fees"] for r in rows)))
+    for i,s in enumerate(sleeves):
+        fills.extend(dict(r,sleeve=i+1) for r in s["fills"])
+        decisions.extend(dict(r,sleeve=i+1) for r in s["decisions"])
+    return dict(nav=nav,fills=fills,decisions=decisions,initial=initial,
+                missing_position_days=sum(s["missing_position_days"] for s in sleeves),
+                forced_exits=sum(s["forced_exits"] for s in sleeves))
+
+def run(data, signals, strategy,start,end,fee=.001,initial=10000.):
+    if strategy=="S04":
+        ids=["S01","S06","S07","S10"]
+        return combine([simulate(data,signals,start,end,SPECS[k],fee,initial/4) for k in ids],initial)
+    if strategy=="S11":
+        return combine([simulate(data,signals,start,end,SPECS["S01"],fee,initial/6,p) for p in range(6)],initial)
+    return simulate(data,signals,start,end,SPECS[strategy],fee,initial)
+
+def metrics(result):
+    nav=result["nav"]; v=[r["nav"] for r in nav]; initial=result["initial"]
+    years=(nav[-1]["date"]-nav[0]["date"]).days/365.25
+    r=[v[0]/initial-1]+[y/x-1 for x,y in zip(v,v[1:])]
+    peak=initial; dd=0
+    for x in v: peak=max(peak,x); dd=min(dd,x/peak-1)
+    sd=st.stdev(r)
+    return dict(final_nav=v[-1],cagr_pct=100*((v[-1]/initial)**(1/years)-1),
+                total_return_pct=100*(v[-1]/initial-1),max_drawdown_pct=100*dd,
+                sharpe=st.mean(r)/sd*math.sqrt(252) if sd else None,
+                annual_turnover=sum(row["turnover_notional"]/row["nav"] for row in nav)/years,
+                total_fees=sum(row["fees"] for row in nav),
+                mean_positions=st.mean(len(row["book"]) for row in nav),
+                missing_position_days=result["missing_position_days"],forced_exits=result["forced_exits"],
+                sessions=len(nav))
