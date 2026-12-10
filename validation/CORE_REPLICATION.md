@@ -1,0 +1,42 @@
+# Core reconstruction and parity runbook
+
+This is the frozen v7/v8 common34 experiment, not a new strategy search. SEC
+access was blocked in the prior runtime (HTTP 403). Do not bypass access
+controls. Use a permitted environment and a genuine SEC requester contact.
+
+1. Install requirements and run tests.
+2. Collect market-only data as a separate immutable snapshot (36 price series,
+   three historical membership/exit files, FF5/FF12 SIC archives). This does
+   not download the full upstream multi-million-row price archive, which the
+   common34 parity engine does not read.
+3. Seed a core acquisition from the market snapshot. SEC facts and submissions
+   are acquired separately; completed files survive a transient failure.
+4. Normalize, validate, run frozen candidates and compare with checkpoints.
+
+```sh
+pip install -r requirements-data.txt
+python -m unittest discover -s tests -v
+python -m ingestion.core --snapshot market34-v1 --profile market --accept-source-terms
+export SEC_USER_AGENT="Your research organization actual-contact@example.org"
+python -m ingestion.core --snapshot common34-v1 --profile core --seed-market market34-v1 --accept-source-terms
+python -m ingestion.normalize --raw data/raw/common34-v1 --out data/normalized/common34-v1
+python -m ingestion.validate --snapshot data/normalized/common34-v1 --report data/validation/common34-v1.json
+python -m backtesting.run --dataset common34-v1 --strategy all --out data/runs/common34-v1
+python -m validation.parity --run data/runs/common34-v1/run.json --out data/runs/common34-v1/comparison.json
+```
+
+Review provider rights before running. Replace the illustrative contact.
+If acquisition fails, retry the same command in the authorized environment
+with the same snapshot/profile/seed. Staging data stays under data/staging;
+a completed raw snapshot is never modified. The staging lock prevents
+concurrent writers. A stale lock may be removed manually only after confirming
+no process remains. Any unmanifested complete file left by an interrupted
+atomic transition requires manual review/removal before resuming; never
+silently adopt it. No retry on HTTP 401/403. No restricted data in Git.
+
+The comparison uses frozen tolerances 0.05 pp CAGR, 0.10 pp max drawdown,
+0.01 Sharpe and 0.5% relative NAV. Missing strategies and divergences are
+reported, not silently excluded. No tuning to match historical checkpoints.
+A pass indicates numerical agreement with a reported checkpoint, not proof
+of correct data, freedom from bias, or independent validation. The separate
+corrected engine and unseen universe remain follow-up work.

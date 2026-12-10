@@ -32,3 +32,7 @@ Run the full core reconstruction, review validation issues and freeze a usable d
 ## Quantitative engine (parity)
 
 See [parity engine](backtesting/PARITY.md) for running the frozen candidate strategies and inspecting signals, fills and NAV. The benchmark-only smoke results are recorded in [results](results/parity-benchmark-2026-12-10.json); the full common34 candidate run still requires a passing core dataset.
+
+## Resumable core replication
+
+Follow the [core reconstruction runbook](validation/CORE_REPLICATION.md) to freeze market data separately, seed an authorized SEC acquisition, and compare the completed parity run with all frozen checkpoints. [Market reconstruction evidence](results/market-reconstruction-2026-12-10.json) records the real price/membership smoke run, not a full core snapshot.

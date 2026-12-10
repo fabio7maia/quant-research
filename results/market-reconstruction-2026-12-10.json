@@ -1,0 +1,32 @@
+{
+  "status": "executed_market_only",
+  "date": "2026-12-10",
+  "code_commit": "9b1f3c7824274720fb2df87b259b0a2e7271cfa3",
+  "snapshot": "market34-v1",
+  "files": 41,
+  "raw_bytes": 17678454,
+  "raw_manifest_sha256": "ab2657faf116f6846326c7b1e642a49554cda9473e6921bfbaf63ac391a9ecbc",
+  "normalized_manifest_sha256": "09c5b71108c92302399b5e02f50cf347b66bc7fbc0c92ad3c2278dc3c06be2c2",
+  "validation": "passed_with_warnings (partial profile)",
+  "errors": 0,
+  "price_series": 36,
+  "coverage": [
+    "2009-01-02",
+    "2026-11-30"
+  ],
+  "exception": "DG starts 2009-11-13; all others have 4,505 rows; DG has 4,286; all rows have adjusted close",
+  "tables": {
+    "daily_prices_yahoo": 161961,
+    "corporate_actions_yahoo": 33,
+    "universe_membership_sp500": 1804,
+    "no_trade_days_sp500": 3019,
+    "exit_gaps_sp500": 8,
+    "sic_industry_ranges": 107
+  },
+  "limitations": [
+    "No SEC fundamentals acquired in this run. Previous PR reported SEC HTTP 403. An actual requester contact is needed for authorized core reconstruction.",
+    "Market snapshot was reconstructed in an isolated runtime, not stored persistently in Git or object storage. Only aggregate evidence is published.",
+    "Partial validation is not core validation; corporate action history is not guaranteed complete.",
+    "No strategy backtest was run using this market snapshot."
+  ]
+}
