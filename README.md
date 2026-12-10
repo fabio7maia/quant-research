@@ -40,3 +40,7 @@ Follow the [core reconstruction runbook](validation/CORE_REPLICATION.md) to free
 ## Robustness experiments
 
 See [robustness suite](validation/ROBUSTNESS.md) for frozen cost, size, frequency, calendar, random-control, contributor-removal and paired block-bootstrap tests. Requires a passing core snapshot. These are exploratory tests, not independent validation.
+
+## Independent-validation protocol
+
+See [curated historical input and rolling validation](validation/INDEPENDENT.md). The corrected execution model, frozen disjoint cohort and Holm-adjusted inference are separate from parity. A new conforming historical dataset is required; the common34 snapshot cannot be relabeled as independent evidence.
