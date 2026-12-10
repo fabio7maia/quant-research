@@ -50,6 +50,11 @@ class ResearchAPITests(unittest.TestCase):
                   "independent":{"status":"completed_synthetic_only","inference":{},"folds":[],"limitations":["fixture"]}}[kind]
             p.write_text(json.dumps(data))
             if kind=="parity":(p.parent/"signals.json").write_text(json.dumps({"2025-01-02":{"signal_date":"2024-12-31","ranks":{"CFOGrowth":{"A":.5}},"features":{"A":{"raw":42}}}}))
+            if kind=="parity":
+                nav=p.parent/"S01"/"nav.json";nav.parent.mkdir()
+                nav.write_text(json.dumps([{"date":"2025-01-02","nav":9990,"book":{"A":9990}},{"date":"2025-01-03","nav":11000}]))
+            if kind=="robustness":
+                (p.parent/"S01.json").write_text(json.dumps({"costs":[],"random_control":{"cagr_distribution":{"median":10},"candidate_percentile":.5,"trials":[{"private":"not exposed"}]}}))
             return SimpleNamespace(returncode=0)
         return fake
     def execute_job(self,job):

@@ -9,6 +9,8 @@ from urllib.parse import urlsplit,parse_qs
 from research_api.service import (Jobs,Registry,Problem,normalize_request,summary,compare,
                                   signals,read_json,integer,STOCK,CONTROLS,KINDS)
 
+from research_api.details import curve, robustness, dataset_details
+
 MAX_BODY=16384
 def handler(root,jobs,registry,token):
     class Handler(BaseHTTPRequestHandler):
@@ -41,6 +43,8 @@ def handler(root,jobs,registry,token):
                 return 200,{"supported":list(STOCK+CONTROLS),"experiments":list(KINDS),
                             "definitions":catalog,"note":"Reported checkpoints are unreplicated, not API execution results."}
             if method=="GET" and parts==["v1","datasets"]:return 200,{"datasets":registry.catalog()}
+            if method=="GET" and len(parts)==3 and parts[:2]==["v1","datasets"]:
+                return 200,dataset_details(registry,parts[2])
             if parts==["v1","jobs"]:
                 if method=="POST":
                     q=normalize_request(self.body());fp=registry.check(q)
@@ -61,6 +65,12 @@ def handler(root,jobs,registry,token):
                 if method=="GET" and len(parts)==3:return 200,jobs.get(key)
                 if method=="POST" and parts[3:]==["cancel"]:return 200,jobs.cancel(key)
                 if method=="GET" and parts[3:]==["result"]:return 200,summary(root,jobs.get(key))
+                if method=="GET" and parts[3:]==["curve"]:
+                    if set(query)!={"strategy"}:raise Problem(400,"strategy_required")
+                    return 200,curve(root,jobs.get(key),query["strategy"][0])
+                if method=="GET" and parts[3:]==["robustness"]:
+                    if set(query)!={"strategy"}:raise Problem(400,"strategy_required")
+                    return 200,robustness(root,jobs.get(key),query["strategy"][0])
                 if method=="GET" and parts[3:]==["signals"]:
                     if set(query)!={"date"}:raise Problem(400,"date_required")
                     return 200,signals(root,jobs.get(key),query["date"][0])
