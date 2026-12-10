@@ -1,0 +1,127 @@
+{
+  "status": "reported_unreplicated",
+  "common": {
+    "universe": "34-stock historical cohort; complete case six factors plus 63-session volatility",
+    "initial_cash_usd": 10000,
+    "fee_per_side": 0.001,
+    "signal": "previous session close",
+    "execution": "first session close of rebalance month",
+    "cash_yield": 0,
+    "leverage": 0,
+    "benchmark": [
+      "SPY",
+      "QQQ"
+    ],
+    "period": [
+      "2013-01-02",
+      "2025-12-31"
+    ]
+  },
+  "strategies": [
+    {
+      "id": "S01",
+      "score": "CFOGrowth",
+      "n": 5,
+      "allocation": "PO5",
+      "months": [
+        1,
+        7
+      ],
+      "reported_cagr": 0.2049
+    },
+    {
+      "id": "S02",
+      "score": "0.7*percentile(CFOGrowth)+0.3*percentile(M12)",
+      "n": 5,
+      "allocation": "PO5",
+      "months": [
+        1,
+        7
+      ],
+      "reported_cagr": 0.203
+    },
+    {
+      "id": "S03",
+      "score": "CFOGrowth",
+      "n": 5,
+      "allocation": "PO5",
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "reported_cagr": 0.1905
+    },
+    {
+      "id": "S04",
+      "allocation": "four autonomous initially equal sleeves",
+      "sleeves": [
+        "S01",
+        "S06",
+        "S07",
+        "S10"
+      ],
+      "reported_cagr": 0.1838
+    },
+    {
+      "id": "S05",
+      "score": "top5 vote count + 0.5*mean percentile across CFOGrowth,CFOBlend,Profitability,EqualFactors",
+      "n": 5,
+      "allocation": "PO1",
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "reported_cagr": 0.1658
+    },
+    {
+      "id": "S06",
+      "score": "CFOBlend",
+      "n": 5,
+      "allocation": "PO1",
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "reported_cagr": 0.1864
+    },
+    {
+      "id": "S07",
+      "score": "Profitability hybrid FF5",
+      "n": 5,
+      "allocation": "PO1",
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "reported_cagr": 0.1657
+    },
+    {
+      "id": "S10",
+      "score": "EqualFactors",
+      "n": 5,
+      "allocation": "PO6",
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "reported_cagr": 0.1735
+    },
+    {
+      "id": "S11",
+      "score": "CFOGrowth",
+      "allocation": "six autonomous initially equal PO5 sleeves; all enter January, then staggered semiannual months",
+      "n": 5,
+      "reported_cagr": 0.1731
+    }
+  ]
+}

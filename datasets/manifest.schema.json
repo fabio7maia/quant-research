@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "snapshot_id",
+    "created_at",
+    "status",
+    "files"
+  ],
+  "properties": {
+    "snapshot_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "reconstructed",
+        "original_preserved"
+      ]
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "url",
+          "path",
+          "sha256",
+          "bytes",
+          "retrieved_at",
+          "redistribution"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "redistribution": {
+            "enum": [
+              "pending_review",
+              "restricted",
+              "cleared"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
