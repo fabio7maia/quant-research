@@ -1,0 +1,40 @@
+{
+  "status": "executed_benchmark_only",
+  "date": "2026-12-10",
+  "code_commit": "d5546bb02817b460c335efdb335f82b7a01ac9a2",
+  "raw_snapshot": "benchmark-parity",
+  "raw_manifest_sha256": "9b9b43a7da7e0b0dd398ccad03adf2f42e77e0dfc8ee5d00df229627db72ae6b",
+  "normalized_manifest_sha256": "ff3194d25eb0ef56a411f92485862ceba00864d60b8ba0ce934f63833c5e8265",
+  "price_rows": 9010,
+  "coverage": [
+    "2009-01-02",
+    "2026-11-30"
+  ],
+  "validation": "passed_with_warnings (partial)",
+  "window": "2013-01-01/2025-12-31",
+  "sessions": 3270,
+  "initial_usd": 10000,
+  "fee_per_side": 0.001,
+  "metrics": {
+    "SPY": {
+      "final_nav": 58420.550247326835,
+      "cagr_pct": 14.549854797655936,
+      "max_drawdown_pct": -33.717276936381815,
+      "sharpe": 0.888844191168464,
+      "reported_nav": 58420.54,
+      "return_2026_to_nov_pct": 8.012057282036732
+    },
+    "QQQ": {
+      "final_nav": 101880.2286892207,
+      "cagr_pct": 19.558963343827006,
+      "max_drawdown_pct": -35.11871989390044,
+      "sharpe": 0.963268416554873,
+      "reported_nav": 101880.2,
+      "return_2026_to_nov_pct": 7.602287004375685
+    }
+  },
+  "limitations": [
+    "Price-only benchmark test; core SEC ticker acquisition returned HTTP 403. No stock candidates were run.",
+    "Raw snapshot existed only in temporary test environment and is not published."
+  ]
+}
