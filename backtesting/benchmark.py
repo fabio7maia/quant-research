@@ -47,11 +47,13 @@ def main():
     entry=next(d for d in days if a.start<=d<=a.end)
     signals={entry:{"signal_date":days[days.index(entry)-1] if days.index(entry) else None,"blocks":{}}}
     data=SimpleNamespace(P=P,days=days,halts=set(),G5={},member=lambda t,d:True)
-    result={t:metrics(run(data,signals,t,a.start,a.end)) for t in P}
+    runs={t:run(data,signals,t,a.start,a.end) for t in P}
+    result={t:metrics(r) for t,r in runs.items()}
+    curves={t:[{"date":row["date"],"nav":row["nav"]} for row in r["nav"]] for t,r in runs.items()}
     a.out.parent.mkdir(parents=True,exist_ok=True)
     with a.out.open("x") as out:
         json.dump({"status":"benchmark_only","snapshot_id":a.dataset,"start":a.start,"end":a.end,
                    "raw_manifest_sha256":digest(raw/"manifest.json"),"normalized_manifest_sha256":digest(norm/"manifest.json"),
-                   "validation_sha256":digest(report),"metrics":result},out,default=str,indent=2,allow_nan=False)
+                   "validation_sha256":digest(report),"metrics":result,"curves":curves},out,default=str,indent=2,allow_nan=False)
     print(json.dumps(result,indent=2,allow_nan=False))
 if __name__=="__main__":main()

@@ -55,6 +55,11 @@ def execute(root,jobs,registry,job,timeout=1800,runner=subprocess.run):
         if code_fingerprint(root)!=code:raise Problem(409,"code_changed_during_run")
         seal=dict(job_id=key,dataset_fingerprint=job["dataset_fingerprint"],summary_sha256=sha(p),code_sha256=code)
         if q["kind"]=="parity":seal["signals_sha256"]=sha(p.parent/"signals.json")
+        # Seal only explicitly named, derived artifacts. Existing summaries remain compatible.
+        if q["kind"]=="parity":
+            seal["nav_sha256"]={k:sha(p.parent/k/"nav.json") for k in x["strategies"]}
+        if q["kind"]=="robustness":
+            seal["robustness_sha256"]={k:sha(p.parent/(k+".json")) for k in x["summary"]}
         with (p.parent/"api-completion.json").open("x") as f:json.dump(seal,f)
         jobs.finish(key,"succeeded")
     except subprocess.TimeoutExpired:jobs.finish(key,"failed","execution_timeout")

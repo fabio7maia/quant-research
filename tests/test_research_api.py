@@ -50,6 +50,11 @@ class ResearchAPITests(unittest.TestCase):
                   "independent":{"status":"completed_synthetic_only","inference":{},"folds":[],"limitations":["fixture"]}}[kind]
             p.write_text(json.dumps(data))
             if kind=="parity":(p.parent/"signals.json").write_text(json.dumps({"2025-01-02":{"signal_date":"2024-12-31","ranks":{"CFOGrowth":{"A":.5}},"features":{"A":{"raw":42}}}}))
+            if kind=="parity":
+                nav=p.parent/"S01"/"nav.json";nav.parent.mkdir()
+                nav.write_text(json.dumps([{"date":"2025-01-02","nav":9990,"book":{"A":9990}},{"date":"2025-01-03","nav":11000}]))
+            if kind=="robustness":
+                (p.parent/"S01.json").write_text(json.dumps({"costs":[],"random_control":{"cagr_distribution":{"median":10},"candidate_percentile":.5,"trials":[{"private":"not exposed"}]}}))
             return SimpleNamespace(returncode=0)
         return fake
     def execute_job(self,job):
@@ -103,6 +108,23 @@ class ResearchAPITests(unittest.TestCase):
         self.assertEqual(len(compare(self.root,self.jobs,[a["id"],b["id"]])["runs"]),2)
         c=self.execute_job(self.enqueue(strategy="S01",fee=.002))
         with self.assertRaisesRegex(Problem,"incomparable"):compare(self.root,self.jobs,[a["id"],c["id"]])
+    def test_dashboard_details_and_legacy_seals(self):
+        from research_api.details import curve,robustness,dataset_details
+        j=self.execute_job(self.enqueue(strategy="S01"))
+        result=curve(self.root,j,"S01")
+        self.assertAlmostEqual(result["points"][0]["drawdown_pct"],-.1)
+        self.assertEqual(result["points"][1]["drawdown_pct"],0)
+        self.assertNotIn("book",result["points"][0])
+        p=artifact_path(self.root,j["id"],"parity").parent
+        (p/"S01"/"nav.json").write_text("[]")
+        with self.assertRaisesRegex(Problem,"artifact_integrity_failure"):curve(self.root,j,"S01")
+        seal=p/"api-completion.json";s=json.loads(seal.read_text());del s["nav_sha256"];seal.write_text(json.dumps(s))
+        with self.assertRaisesRegex(Problem,"rerun_required"):curve(self.root,j,"S01")
+        self.assertIn("evidence",summary(self.root,j))
+        r=self.execute_job(self.enqueue(kind="robustness"))
+        result=robustness(self.root,r,"S01")
+        self.assertNotIn("trials",result["scenarios"]["random_control"])
+        self.assertEqual(dataset_details(self.registry,"test-core")["kind"],"core")
     def test_http_end_to_end(self):
         server=create_server(self.root,self.registry_path,TOKEN,port=0)
         t=threading.Thread(target=server.serve_forever,daemon=True);t.start()

@@ -1,0 +1,55 @@
+{
+  "status": "executed_browser_benchmark_only",
+  "date": "2026-12-10",
+  "code_commit": "b955ae373376efad81da67c8fb644dae8f4205ee",
+  "job_id": "9ce26c561a614365bd3d97b91a5b0e14",
+  "dataset": "dashboard-bench-v1",
+  "fingerprints": {
+    "raw": "d28f8d0ba1839531449015230297e5cd46c6ccaf9c62ea258796307e75bd787b",
+    "normalized": "79e13b8a47da9f7615de99a8ca1365bb9755fe761fde5edc7a13c815f64076a1",
+    "validation": "a79458dfb372f11dbd8b6714e21019a37538bba30e6064e22cb6a37740057630"
+  },
+  "price_rows": 9010,
+  "validation_status": "passed_with_warnings_partial",
+  "window": [
+    "2013-01-01",
+    "2025-12-31"
+  ],
+  "sessions": 3270,
+  "submission_http": 202,
+  "worker_exit": 0,
+  "job_state": "succeeded",
+  "browser": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "mobile_document_width": 390,
+    "rendered_charts": 2,
+    "page_errors": 0,
+    "theme_toggle": "dark"
+  },
+  "metrics": {
+    "SPY": {
+      "final_nav": 58420.554099461275,
+      "cagr_pct": 14.549855378945864,
+      "max_drawdown_pct": -33.71727036119299,
+      "sharpe": 0.8888439428932484
+    },
+    "QQQ": {
+      "final_nav": 101880.23516308275,
+      "cagr_pct": 19.55896392850689,
+      "max_drawdown_pct": -35.11872262723445,
+      "sharpe": 0.9632685882405466
+    }
+  },
+  "limitations": [
+    "Temporary price-only snapshot; no raw data persisted or published.",
+    "Standalone local dashboard; no Fin Lab integration or deployment.",
+    "No real stock candidate or independent validation run."
+  ]
+}
