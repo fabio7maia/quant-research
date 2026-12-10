@@ -192,14 +192,32 @@ def artifact_path(root,key,kind):
     if not p.is_relative_to(base):raise Problem(409,"unsafe_artifact")
     return p
 
-def summary(root,job):
+def read_sealed(root,job):
     if job["state"]!="succeeded":raise Problem(409,"job_not_succeeded")
     try:
         p=artifact_path(root,job["id"],job["request"]["kind"])
         seal=read_json(p.parent/"api-completion.json",65536)
         if seal["summary_sha256"]!=sha(p) or seal["job_id"]!=job["id"] or seal["dataset_fingerprint"]!=job["dataset_fingerprint"]:raise Problem(409,"artifact_integrity_failure")
-        x=read_json(p)
+        return p,seal
     except (OSError,KeyError,ValueError):raise Problem(409,"result_missing_or_invalid")
+
+def signals(root,job,date):
+    if job["request"]["kind"]!="parity":raise Problem(400,"signals_require_parity")
+    d=str(iso(date))
+    p,seal=read_sealed(root,job)
+    try:
+        f=p.parent/"signals.json"
+        if sha(f)!=seal["signals_sha256"]:raise Problem(409,"artifact_integrity_failure")
+        signal=read_json(f).get(d)
+        if signal is None:raise Problem(404,"unknown_signal_date")
+        return {"date":d,"signal_date":signal["signal_date"],"ranks":signal["ranks"],
+                "evidence":"exploratory_parity","note":"Historical percentiles, not trading instructions."}
+    except (OSError,KeyError,ValueError):raise Problem(409,"result_missing_or_invalid")
+
+def summary(root,job):
+    p,seal=read_sealed(root,job)
+    try:x=read_json(p)
+    except (OSError,ValueError):raise Problem(409,"result_missing_or_invalid")
     kind=job["request"]["kind"]
     if kind=="parity":
         return {"evidence":x["status"],"metrics":x["strategies"],"warnings":x.get("warnings",[])}
@@ -219,7 +237,7 @@ def compare(root,jobs,ids):
         raise Problem(400,"comparison_requires_backtests")
     first=rows[0]
     # Avoid accidental comparisons across different data, costs or periods.
-    signature=lambda r:(r["request"]["kind"],r["dataset_fingerprint"],r["request"]["start"],r["request"]["end"],r["request"].get("fee",.001))
+    signature=lambda r:(r["request"]["kind"],r["dataset_fingerprint"],r["request"]["start"],r["request"]["end"],r["request"].get("fee",.001),read_sealed(root,r)[1]["code_sha256"])
     if any(signature(r)!=signature(first) for r in rows):raise Problem(409,"incomparable_runs")
     return {"runs":[{"id":r["id"],"result":summary(root,r)} for r in rows],
-            "note":"Same dataset fingerprints, mode, period and fees; not independent validation."}
+            "note":"Same dataset fingerprints, code, mode, period and fees; not independent validation."}

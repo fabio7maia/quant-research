@@ -25,6 +25,14 @@ def command(root,job):
                 "--plan",str(root/"data"/"plans"/(d+".json")),"--out",str(out)]
     raise ValueError("Unknown job kind")
 
+def code_fingerprint(root):
+    import hashlib
+    h=hashlib.sha256()
+    for folder in ("backtesting","factors","strategies","validation","ingestion","research_api"):
+        for p in sorted((root/folder).glob("*.py")):
+            h.update(p.relative_to(root).as_posix().encode());h.update(bytes.fromhex(sha(p)))
+    return h.hexdigest()
+
 def execute(root,jobs,registry,job,timeout=1800,runner=subprocess.run):
     root=Path(root).resolve();key=job["id"];q=job["request"]
     try:
@@ -35,6 +43,7 @@ def execute(root,jobs,registry,job,timeout=1800,runner=subprocess.run):
         env={k:v for k,v in os.environ.items() if k in ("PATH","SYSTEMROOT","WINDIR","LANG","LC_ALL","TZ")}
         env["PYTHONUNBUFFERED"]="1"
         p.parent.parent.mkdir(parents=True,exist_ok=True)
+        code=code_fingerprint(root)
         proc=runner(command(root,job),cwd=root,env=env,stdin=subprocess.DEVNULL,
                     stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=timeout,check=False)
         if proc.returncode:raise Problem(409,"research_command_failed")
@@ -43,8 +52,10 @@ def execute(root,jobs,registry,job,timeout=1800,runner=subprocess.run):
                  "robustness":("completed",),"independent":("completed_curated_cohort_experiment","completed_synthetic_only")}
         if x.get("status") not in allowed[q["kind"]]:raise Problem(409,"invalid_completion_marker")
         if registry.check(q)!=job["dataset_fingerprint"]:raise Problem(409,"dataset_changed_during_run")
-        with (p.parent/"api-completion.json").open("x") as f:
-            json.dump(dict(job_id=key,dataset_fingerprint=job["dataset_fingerprint"],summary_sha256=sha(p)),f)
+        if code_fingerprint(root)!=code:raise Problem(409,"code_changed_during_run")
+        seal=dict(job_id=key,dataset_fingerprint=job["dataset_fingerprint"],summary_sha256=sha(p),code_sha256=code)
+        if q["kind"]=="parity":seal["signals_sha256"]=sha(p.parent/"signals.json")
+        with (p.parent/"api-completion.json").open("x") as f:json.dump(seal,f)
         jobs.finish(key,"succeeded")
     except subprocess.TimeoutExpired:jobs.finish(key,"failed","execution_timeout")
     except Problem as ex:jobs.finish(key,"failed",ex.code)
