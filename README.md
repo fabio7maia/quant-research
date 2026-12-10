@@ -48,3 +48,7 @@ See [curated historical input and rolling validation](validation/INDEPENDENT.md)
 ## Private research API
 
 See [API and Fin Lab integration contract](research_api/INTEGRATION.md). The loopback service and persistent worker expose research-only jobs and sealed results. Fin Lab MCP registration and remote deployment are separate work. No broker execution.
+
+## Research dashboard
+
+See [local research workspace](dashboard/README.md) for a responsive, authenticated dashboard using the private research API. The dashboard does not expose the API token or provide broker operations. Fin Lab integration and empirical stock validation remain pending.
