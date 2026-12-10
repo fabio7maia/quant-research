@@ -1,0 +1,5 @@
+# PR4 verification (2026-12-10)
+
+Executed on commit `203fb78f81c5d209a3050ac1596cbe9e02147256`: Python 3.11 / DuckDB 1.4.3, `python -m unittest discover -s tests -v`: **18 tests passed**. Includes all 13 previous tests, four new acquisition/comparison tests, and an end-to-end synthetic core test covering all 13 supported strategy/benchmark IDs. The synthetic fixture generates artificial weekdays, prices and SEC facts; it does not establish real-world performance or exchange calendar correctness.
+
+Real market acquisition and partial validation completed on commit `9b1f3c7824274720fb2df87b259b0a2e7271cfa3`; see `results/market-reconstruction-2026-12-10.json`. All 36 price series were obtained, all applicable quality checks passed, and the partial report explicitly warns it is not a complete core reconstruction. No real fundamentals or candidate-strategy replication were executed in this PR. The prior SEC 403 was not retried without an actual requester contact. Real files stayed in a temporary environment and were not committed; they must be collected again in persistent authorized storage.
