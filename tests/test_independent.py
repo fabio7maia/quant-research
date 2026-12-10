@@ -93,12 +93,12 @@ class IndependentIntegration(unittest.TestCase):
             # SQL-generated fact history. Quarter cash flow and annual income
             # use distinct periods; values are invented for software testing.
             con.execute("""INSERT INTO fundamental_facts
-                WITH q AS (SELECT make_date(y,m,1) start,last_day(make_date(y,m+2,1)) "end",y
+                WITH q AS (SELECT make_date(y,m,1) quarter_start,last_day(make_date(y,m+2,1)) "end",y
                     FROM range(2016,2025) years(y) CROSS JOIN (VALUES (1),(4),(7),(10)) months(m)),
                 ids AS (SELECT security_id,CAST(right(security_id,3) AS INT) i FROM securities),
-                v AS (SELECT security_id,start,"end",y,i FROM q CROSS JOIN ids)
+                v AS (SELECT security_id,quarter_start,"end",y,i FROM q CROSS JOIN ids)
                 SELECT security_id,tag,CASE WHEN month("end")=12 THEN '10-K' ELSE '10-Q' END,
-                    CASE WHEN tag='NetCashProvidedByUsedInOperatingActivities' THEN start ELSE NULL END,
+                    CASE WHEN tag='NetCashProvidedByUsedInOperatingActivities' THEN quarter_start ELSE NULL END,
                     "end","end"+25,value
                 FROM v CROSS JOIN LATERAL (VALUES
                     ('Assets',1000.+i*10),('LiabilitiesCurrent',100.),('CashAndCashEquivalentsAtCarryingValue',50.),
