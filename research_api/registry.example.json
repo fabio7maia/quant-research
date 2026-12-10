@@ -1,0 +1,31 @@
+{
+  "common34-v1": {
+    "kind": "core",
+    "label": "Reconstructed common34 (parity only)",
+    "authorized_internal_use": false,
+    "sha256": {
+      "raw": "REPLACE_WITH_SHA256",
+      "normalized": "REPLACE_WITH_SHA256",
+      "validation": "REPLACE_WITH_SHA256"
+    }
+  },
+  "benchmark-v1": {
+    "kind": "benchmark",
+    "label": "SPY and QQQ price-only",
+    "authorized_internal_use": false,
+    "sha256": {
+      "raw": "REPLACE_WITH_SHA256",
+      "normalized": "REPLACE_WITH_SHA256",
+      "validation": "REPLACE_WITH_SHA256"
+    }
+  },
+  "curated-v1": {
+    "kind": "independent",
+    "label": "Reviewed historical cohort",
+    "authorized_internal_use": false,
+    "sha256": {
+      "manifest": "REPLACE_WITH_SHA256",
+      "plan": "REPLACE_WITH_SHA256"
+    }
+  }
+}

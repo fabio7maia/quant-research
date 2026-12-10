@@ -1,0 +1,44 @@
+{
+  "status": "executed_api_benchmark_only",
+  "date": "2026-12-10",
+  "code_commit": "3b1ca4ae5db5e4da7d371eb4336442f840506a1b",
+  "snapshot": "api-bench-v1",
+  "dataset_fingerprint": {
+    "raw": "95dada6ef789ba5ae2d0ec24708ed73a14e4c4f0a33c6e253d2d3b9568e6ae6c",
+    "normalized": "e74874453ce90a4549e6e0a2afd150505d270bb26b8fc308a3753324be6c00a2",
+    "validation": "b48202b1b8c7472e6aac8e239da099f69ed103442bc83583c97345b1501ff0d0"
+  },
+  "price_rows": 9010,
+  "validation": "partial_passed_with_warnings",
+  "job_id": "db65ee9f4d184de5a125a80c658ea964",
+  "submission_http": 202,
+  "worker_exit": 0,
+  "job_state": "succeeded",
+  "result_http": 200,
+  "window": [
+    "2013-01-01",
+    "2025-12-31"
+  ],
+  "sessions": 3270,
+  "initial_usd": 10000,
+  "fee": 0.001,
+  "metrics": {
+    "SPY": {
+      "final_nav": 58420.54254305949,
+      "cagr_pct": 14.549853635076149,
+      "max_drawdown_pct": -33.71727532114976,
+      "sharpe": 0.8888435851369376
+    },
+    "QQQ": {
+      "final_nav": 101880.22221535949,
+      "cagr_pct": 19.55896275914717,
+      "max_drawdown_pct": -35.11872536056888,
+      "sharpe": 0.9632684363060767
+    }
+  },
+  "limitations": [
+    "Temporary price-only snapshot; no raw data persisted or published.",
+    "Local loopback service only; no external Fin Lab deployment or MCP registration.",
+    "No real stock candidate, robustness or independent validation run."
+  ]
+}
