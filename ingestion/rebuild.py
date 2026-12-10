@@ -21,7 +21,7 @@ def main():
     if any(x.exists() for x in (raw,out,report)):
         p.error("Snapshot ID already exists; choose a fresh ID or run individual stages")
     subprocess.run([sys.executable,"ingestion/download.py","--snapshot",a.snapshot,
-        "--source","sec","--source","yahoo","--source","sp500","--accept-source-terms"],check=True)
+        "--source","sec","--source","yahoo","--source","sp500","--source","french","--source","indices","--accept-source-terms"],check=True)
     subprocess.run([sys.executable,"-m","ingestion.normalize","--raw",str(raw),"--out",str(out),"--profile","core"],check=True)
     subprocess.run([sys.executable,"-m","ingestion.validate","--snapshot",str(out),"--report",str(report)],check=True)
 if __name__=="__main__": main()

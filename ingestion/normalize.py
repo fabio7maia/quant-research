@@ -16,6 +16,7 @@ import shutil
 import tempfile
 from zoneinfo import ZoneInfo
 import duckdb
+from ingestion.academic import historical_rows, sic_rows, academic_rows
 
 VERSION = "1.0"
 COHORT = "DLTR MA EXPE NRG GL YUM ZBH WY JBL AON A BBWI PM PEG APH FAST SYK FSLR MKC TSN HAS CRM MMM DG BEN NBR PNR EBAY GE WU VIAV CAG OKE GIS".split()
@@ -129,6 +130,9 @@ def literal(s):
     return "'" + str(s).replace("'", "''") + "'"
 
 SCHEMAS = {
+    "historical_indices": {"symbol":"VARCHAR","session_date":"DATE","close":"DOUBLE","source_file":"VARCHAR","price_basis":"VARCHAR"},
+    "sic_industry_ranges": {"taxonomy":"VARCHAR","group_code":"VARCHAR","sic_start":"INTEGER","sic_end":"INTEGER","source_file":"VARCHAR"},
+    "academic_monthly_returns": {"dataset":"VARCHAR","month":"DATE","series":"VARCHAR","return_decimal":"DOUBLE","source_file":"VARCHAR","weighting":"VARCHAR"},
     "daily_prices_yahoo": {"symbol":"VARCHAR","session_date":"DATE","open":"DOUBLE","high":"DOUBLE","low":"DOUBLE",
                            "close":"DOUBLE","volume":"DOUBLE","adjusted_close":"DOUBLE","currency":"VARCHAR",
                            "source":"VARCHAR","close_basis":"VARCHAR","source_file":"VARCHAR"},
@@ -172,7 +176,7 @@ def import_table(con, out, table, path, required, parquet=True):
 
 def check_core(entries):
     required = {f"yahoo/{s}.json" for s in COHORT+["SPY","QQQ"]}
-    required |= {"sec/tickers.json","sp500/membership_intervals.parquet","sp500/no_trade_days.csv","sp500/exit_gaps.csv"}
+    required |= {"sec/tickers.json","sp500/membership_intervals.parquet","sp500/no_trade_days.csv","sp500/exit_gaps.csv","french/Siccodes5.zip","french/Siccodes12.zip"}
     if not required <= entries.keys():
         raise ValueError("Missing core inputs: "+", ".join(sorted(required-entries.keys())))
     mapping = {x["ticker"]:str(x["cik_str"]).zfill(10) for x in json.loads(entries["sec/tickers.json"].read_text()).values()}
@@ -198,7 +202,10 @@ def normalize(raw, destination, profile="core"):
         inputs=[("daily_prices_yahoo",[p for k,p in entries.items() if k.startswith("yahoo/") and k.endswith(".json")],yahoo_rows),
                 ("corporate_actions_yahoo",[p for k,p in entries.items() if k.startswith("yahoo/") and k.endswith(".json")],yahoo_actions),
                 ("fundamental_facts_sec",[p for k,p in entries.items() if k.startswith("sec/") and k.endswith("-facts.json")],sec_rows),
-                ("identity_sec_current",[p for k,p in entries.items() if k.startswith("sec/") and k.endswith("-submissions.json")],sec_identity)]
+                ("identity_sec_current",[p for k,p in entries.items() if k.startswith("sec/") and k.endswith("-submissions.json")],sec_identity),
+                ("historical_indices",[p for k,p in entries.items() if k in {"indices/DJA.csv","indices/SP500.csv"}],historical_rows),
+                ("sic_industry_ranges",[p for k,p in entries.items() if k in {"french/Siccodes5.zip","french/Siccodes12.zip"}],sic_rows),
+                ("academic_monthly_returns",[p for k,p in entries.items() if k.startswith("french/") and (p.name.startswith("6_Portfolios_") or p.name.startswith("F-F_"))],academic_rows)]
         for table,paths,parser in inputs:
             if paths: counts[table]=parquet_rows(con,stage,table,paths,parser)
         for name,table,cols,is_parquet in [
@@ -216,7 +223,7 @@ def normalize(raw, destination, profile="core"):
         report={"schema_version":VERSION,"snapshot_id":manifest["snapshot_id"],"profile":profile,
                 "status":"normalized_unvalidated","raw_manifest_sha256":digest(raw/"manifest.json"),
                 "raw_status":manifest["status"],"duckdb_version":duckdb.__version__,"artifacts":artifacts,
-                "not_normalized":[k for k in entries if k.startswith(("indices/","french/","alpaca/")) or k=="sec/tickers.json"]}
+                "not_normalized":[k for k in entries if k.startswith("alpaca/") or k=="sec/tickers.json"]}
         (stage/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
         stage.rename(destination)
         return report

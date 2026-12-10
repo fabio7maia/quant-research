@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 import duckdb
 from ingestion.normalize import digest, normalize, verified
 from ingestion.validate import validate
@@ -45,6 +46,27 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(con.execute("SELECT cik, filed_date::VARCHAR, value FROM read_parquet(?)",[str(dest/"fundamental_facts_sec.parquet")]).fetchone(),("0000000001","2025-02-01",123.))
         con.close()
         with self.assertRaises(FileExistsError): normalize(self.raw,dest,"partial")
+    def test_academic_and_index_adapters(self):
+        def track(p):
+            self.entries.append({"source_id":"fixture","url":"https://example.invalid/synthetic","path":p.relative_to(self.raw).as_posix(),"sha256":digest(p),"bytes":p.stat().st_size,"retrieved_at":"2026-12-10T00:00:00Z","redistribution":"cleared"})
+        p=self.raw/"indices"/"DJA.csv"
+        p.parent.mkdir()
+        p.write_text(",High,Low,Open,Close,Volume,Adj Close\n1885-05-02,31,31,31,31,0,31\n")
+        track(p)
+        for name,body in [("Siccodes5.zip"," 1 Cnsmr Consumer\n          0100-0999\n"),("6_Portfolios_2x3_CSV.zip","Average Value Weighted Returns -- Monthly\n,SMALL LoBM,BIG HiBM\n192607,1.5,-99.99\n\nAverage Equal Weighted Returns -- Monthly\n,SMALL LoBM,BIG HiBM\n192607,2,3\n")]:
+            p=self.raw/"french"/name
+            p.parent.mkdir(exist_ok=True)
+            with zipfile.ZipFile(p,"w") as z: z.writestr("source.txt",body)
+            track(p)
+        self.seal()
+        dest=self.root/"out"
+        normalize(self.raw,dest,"partial")
+        r=validate(dest,self.root/"report.json")
+        self.assertEqual(r["status"],"passed_with_warnings")
+        con=duckdb.connect()
+        rows=con.execute("SELECT series,return_decimal FROM read_parquet(?) ORDER BY series",[str(dest/"academic_monthly_returns.parquet")]).fetchall()
+        self.assertEqual(rows,[("BIG HiBM",None),("SMALL LoBM",.015)])
+        con.close()
     def test_raw_tamper(self):
         self.yahoo()
         self.seal()

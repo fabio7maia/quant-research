@@ -71,8 +71,25 @@ def validate(root, report_path):
     a=table("corporate_actions_yahoo")
     if a:
         count("invalid corporate action",f"SELECT count(*) FROM {a} WHERE effective_date IS NULL OR symbol IS NULL OR (action_type='splits' AND (ratio IS NULL OR ratio<=0)) OR (action_type='dividends' AND (amount IS NULL OR amount<0))")
+    hist=table("historical_indices")
+    if hist:
+        count("duplicate historical index session",f"SELECT count(*) FROM (SELECT symbol,session_date FROM {hist} GROUP BY ALL HAVING count(*)>1)")
+        count("invalid historical index close",f"SELECT count(*) FROM {hist} WHERE session_date IS NULL OR close IS NULL OR close<=0 OR NOT isfinite(close)")
+        coverage["historical_indices"]=con.execute(f"SELECT symbol,min(session_date)::VARCHAR,max(session_date)::VARCHAR,count(*) FROM {hist} GROUP BY symbol ORDER BY symbol").fetchall()
+    sic=table("sic_industry_ranges")
+    if sic:
+        count("invalid SIC interval",f"SELECT count(*) FROM {sic} WHERE sic_start<0 OR sic_end>9999 OR sic_start>sic_end OR group_code IS NULL")
+        count("overlapping SIC intervals within taxonomy",f"SELECT count(*) FROM (SELECT taxonomy,sic_start,max(sic_end) OVER (PARTITION BY taxonomy ORDER BY sic_start,sic_end ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) prev_end FROM {sic}) WHERE sic_start<=prev_end")
+        coverage["sic_taxonomies"]=con.execute(f"SELECT taxonomy,count(*),count(DISTINCT group_code) FROM {sic} GROUP BY taxonomy ORDER BY taxonomy").fetchall()
+        if m["profile"]=="core" and {r[0] for r in coverage["sic_taxonomies"]}!={"FF5","FF12"}:
+            errors.append("Both SIC taxonomies required for core")
+    ff=table("academic_monthly_returns")
+    if ff:
+        count("duplicate monthly factor row",f"SELECT count(*) FROM (SELECT dataset,month,series FROM {ff} GROUP BY ALL HAVING count(*)>1)")
+        count("invalid academic observation",f"SELECT count(*) FROM {ff} WHERE month IS NULL OR series IS NULL OR (return_decimal IS NOT NULL AND NOT isfinite(return_decimal))")
+        coverage["academic"]=con.execute(f"SELECT dataset,min(month)::VARCHAR,max(month)::VARCHAR,count(*),count(return_decimal) FROM {ff} GROUP BY dataset ORDER BY dataset").fetchall()
     if m["profile"]=="core":
-        for name in ["daily_prices_yahoo","fundamental_facts_sec","identity_sec_current","universe_membership_sp500","no_trade_days_sp500","exit_gaps_sp500"]:
+        for name in ["daily_prices_yahoo","fundamental_facts_sec","identity_sec_current","universe_membership_sp500","no_trade_days_sp500","exit_gaps_sp500","sic_industry_ranges"]:
             if not table(name): errors.append("Missing normalized core table: "+name)
     else:
         warnings.append("Partial profile: never a full core reconstruction.")
