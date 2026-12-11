@@ -194,12 +194,16 @@ def checked(root):
     return manifest
 
 
-def load(data_root):
-    """(market, facts per cohort name, cohort selection, price gaps, dataset ids)."""
+def load(data_root, cohort=None):
+    """(market, facts per cohort name, cohort selection, price gaps, dataset ids).
+
+    A cohort already selected by an earlier run skips the SEC ticker table and its snapshot.
+    """
     data_root = Path(data_root)
     sp, facts_root = data_root / "normalized/sp500-v1", data_root / "normalized" / FACTS_SNAPSHOT
-    index = sm.latest(data_root, "sec-index")
-    verified(index)
+    index = None if cohort else sm.latest(data_root, "sec-index")
+    if index:
+        verified(index)
     sp_manifest = checked(sp)
     checked(facts_root)
     local = sm.local_inputs(data_root)
@@ -211,10 +215,10 @@ def load(data_root):
 
     facts = facts_root / "fundamental_facts_sec.parquet"
     tags = {tag: (k, i) for k, names in qarp.TAGS.items() for i, tag in enumerate(names)}
-    early = {r[0] for r in rows("SELECT DISTINCT cik FROM read_parquet(?) WHERE taxonomy='us-gaap' AND "
+    early = set() if cohort else {r[0] for r in rows("SELECT DISTINCT cik FROM read_parquet(?) WHERE taxonomy='us-gaap' AND "
                                 "tag='OperatingIncomeLoss' AND unit='USD' AND list_contains(?,form) AND filed_date<=?",
                                 facts, [list(FORMS), EBIT_CUTOFF])}
-    cohort = cohort_selection(universe, sm.ticker_table(read_json(index / "sec/tickers.json.gz")), early)
+    cohort = cohort or cohort_selection(universe, sm.ticker_table(read_json(index / "sec/tickers.json.gz")), early)
     by_cik = collections.defaultdict(list)
     for t, cik in cohort["cohort"].items():
         by_cik[cik].append(t)
@@ -262,8 +266,9 @@ def load(data_root):
     con.close()
     datasets = dict(sp500="sp500-v1", sp500_manifest_sha256=digest(sp / "manifest.json"),
                     sp500_raw_manifest_sha256=sp_manifest["raw_manifest_sha256"], facts=FACTS_SNAPSHOT,
-                    facts_manifest_sha256=digest(facts_root / "manifest.json"), tickers=index.name,
-                    tickers_manifest_sha256=digest(index / "manifest.json"))
+                    facts_manifest_sha256=digest(facts_root / "manifest.json"))
+    if index:
+        datasets.update(tickers=index.name, tickers_manifest_sha256=digest(index / "manifest.json"))
     return market, records, cohort, gaps, datasets
 
 
