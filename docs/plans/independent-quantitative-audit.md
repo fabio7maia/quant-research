@@ -1,9 +1,9 @@
 # Plan — Independent quantitative audit
 
 - **Date:** 2026-12-11
-- **Status:** Paused
+- **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** The user runs, from the repo root in their own shell: `SEC_USER_AGENT="quant-research research <email>" .venv/bin/python -m ingestion.sec_run --accept-source-terms`; then finish Phase 4 as in the last Log entry.
+- **Next step:** Phase 5: universe SEC facts, PIT dataset, feature panel.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -287,8 +287,8 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | 1 — Protocol freeze and audit findings | Done | `af414be`, `a55c0fc`, `44531cc`, `e395b82` | no data, no results; protocol v1 frozen |
 | 2 — Acquisition v2 and common34/sp500 snapshots | Done | `c6e3e26`, `0d94e58`, `10f9338`, `b7e1af5` | `sp500-v1`, `market34-v2`, `core34-v2`, END 2026-12-09 |
 | 3 — Legacy replication on common34 | Done | `7a9502b`, `a498802`, `6299a98`, `89e1401` | S01-S08, S10, S11 and controls reproduced; S09 is Phase 6 |
-| 4 — Security master, acceptance times, historical SIC | In progress | `dcf5cfc`, `7542e6e`, `bda09e6`, `bbfa0ba`, `ef59b6d`, `10b4c5f`, `0e09500` | code and non-SEC parts done; waiting for the user's SEC run |
-| 5 — Universe SEC facts, PIT dataset, feature panel | Pending | — | |
+| 4 — Security master, acceptance times, historical SIC | Done | `dcf5cfc`, `7542e6e`, `bda09e6`, `bbfa0ba`, `ef59b6d`, `10b4c5f`, `0e09500`, `590fe3e` | 725/781 labels verified, 97.0% of member-sessions |
+| 5 — Universe SEC facts, PIT dataset, feature panel | In progress | — | |
 | 6 — S09 QARP4 legacy replication | Pending | — | |
 | 7 — Attribution ladder legacy → corrected | Pending | — | |
 | 8 — Corrected evaluation (periods, universes, latest session) | Pending | — | |
@@ -444,9 +444,9 @@ criterion is validated.
 - Tests: name normaliser; recycled-ticker guard; multi-class dedupe; acceptance-time conversion to
   America/New_York; FSDS parser on a synthetic `sub.txt`; overrides require an EDGAR URL.
 - Exit criteria:
-  - [ ] Every label has a status; verified share and unmapped list with reasons published.
-  - [ ] Acceptance timestamps for >= 95% of 10-K/10-Q accessions of mapped CIKs, or the gap documented.
-  - [ ] Historical SIC events built, or FSDS unavailability documented with fallback counts.
+  - [x] Every label has a status; verified share and unmapped list with reasons published.
+  - [x] Acceptance timestamps for >= 95% of 10-K/10-Q accessions of mapped CIKs, or the gap documented.
+  - [x] Historical SIC events built, or FSDS unavailability documented with fallback counts.
   - [x] Corporate-action comparison table for U34.
 - Validation: standard commands + acquisition/build commands actually run.
 

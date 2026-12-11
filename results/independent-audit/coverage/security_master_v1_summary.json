@@ -1,0 +1,355 @@
+{
+  "universe": {
+    "start": "2013-01-02",
+    "end": "2026-12-09",
+    "labels": 781
+  },
+  "status": {
+    "ambiguous": 51,
+    "unmapped": 5,
+    "verified_auto": 725
+  },
+  "method": {
+    "current_ticker": 594,
+    "name_match": 126,
+    "xbrl_instance_prefix": 5
+  },
+  "reasons": {
+    "multiple_verified_candidates": 19,
+    "name_mismatch": 12,
+    "no_candidate": 2,
+    "no_independent_name": 12,
+    "no_periodic_report_in_membership": 11
+  },
+  "verified_label_share": 0.9282970550576184,
+  "verified_member_session_share": 0.9701607092687082,
+  "priced_member_session_share": 0.9999325940963757,
+  "unverified": [
+    {
+      "label": "AABA",
+      "status": "unmapped",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "ADT-201604",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "AES",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "AET-201811",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "AGN",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "AGN-201503",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "AIRC",
+      "status": "unmapped",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "AMTM",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "ARNC-202308",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "BBBY-202305",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "BEAM-201404",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "BRCM-201601",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "CA-201811",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "CB-201601",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "CCE",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "CMCSK-201512",
+      "status": "unmapped",
+      "reason": "no_candidate"
+    },
+    {
+      "label": "CVC-201606",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "DD-201708",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "DF",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "DNB",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "DTV-201507",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "EA",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "ESRX-201812",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "FCPT",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "FOXA-201903",
+      "status": "unmapped",
+      "reason": "no_candidate"
+    },
+    {
+      "label": "FRC",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "FTRE",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "HNZ-201306",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "HOT-201609",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "IPG",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "JCI-201609",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "JCP",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "KRFT-201507",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "LO-201506",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "MBC",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "MON-201806",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "MWV-201507",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "NE-202102",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "OKTA",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "PAYC",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "RKT",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "RTN",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "SBNY",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "SEDG",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "SN",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "SOLS",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "TAP",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "TSS",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "TWLO",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "TWX-201806",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "VIAB",
+      "status": "ambiguous",
+      "reason": "multiple_verified_candidates"
+    },
+    {
+      "label": "VIAV",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "VYLR",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "WIN",
+      "status": "ambiguous",
+      "reason": "name_mismatch"
+    },
+    {
+      "label": "WRK",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "WYND",
+      "status": "unmapped",
+      "reason": "no_independent_name"
+    }
+  ],
+  "acceptance": {
+    "periodic_accessions": 42130,
+    "with_acceptance_time": 42129,
+    "share": 0.9999762639449323,
+    "required_share": 0.95
+  },
+  "acceptance_cross_check": {
+    "matched": 42348,
+    "agree_as_utc": 42345,
+    "agree_as_new_york": 0,
+    "share_as_utc": 0.9999291584018135,
+    "share_as_new_york": 0.0
+  },
+  "sectors": {
+    "fsds_quarters": 71,
+    "fsds_unavailable_quarters": [
+      "2026q4"
+    ],
+    "ciks_with_history": 718,
+    "ciks_current_sic_fallback": 1,
+    "ciks_without_sic": 0
+  },
+  "mapped_ciks": 719,
+  "inputs": {
+    "fsds": {
+      "snapshot": "fsds-v1",
+      "manifest_sha256": "6d28765a697ae01af5e978baac6ab92a83a7ca9c410cf9ba530637d47033db6a"
+    },
+    "names": {
+      "snapshot": "names-v1",
+      "manifest_sha256": "d1bee7002adf817b26fa7b1e997c2d4675297af4f9b42727125016b48634037b"
+    },
+    "sec-index": {
+      "snapshot": "sec-index-v1",
+      "manifest_sha256": "d5a45b1e07ee7bd9ed1dbcf61fed234b1391c5fe6a95ebc5cc29de9aec9797d0"
+    },
+    "sec-submissions": {
+      "snapshot": "sec-submissions-v1",
+      "manifest_sha256": "f5f5289a807e0536f6711b1469effb47c2862bfa2ec09a4187e60d13546cdb5b"
+    },
+    "sec-universe": {
+      "snapshot": "sec-universe-v1",
+      "manifest_sha256": "3f58d52e4ef37466e87af783b91e589cf8d6bb754325eedea757277e29df6674"
+    }
+  },
+  "overrides_sha256": "64be1eaf6ffa20b2bc0411fdc1c6714751a99da102cbdd392a26596cab62a687"
+}
