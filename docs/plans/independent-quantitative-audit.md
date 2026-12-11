@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Phase 8: corrected evaluation. First check whether the user ran the optional predecessor download (see the 2026-12-11 protocol v3 Log line); if so, build version `v3` of the datasets before the runs.
+- **Next step:** Phase 9: robustness and random portfolios on dataset v3 (`corrected-v3` is the reference run).
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -291,8 +291,8 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | 5 — Universe SEC facts, PIT dataset, feature panel | Done | `6d298f8`, `9e073f2`, `384a1aa`, `5ad6ca7`, `5d3431c`, `4e14764` | coverage on R 94.7% (threshold 75%), eligible 49.0% |
 | 6 — S09 QARP4 legacy replication | Done | `3fc357f`, `7447add` | S09 not reproduced: CAGR 15.20% against 16.21% (-1.014 pp, bound 1 pp), drawdown as reported |
 | 7 — Attribution ladder legacy → corrected | Done | `ab50520`, `9fddd5d`, this commit | company selection is the largest cause; S09 gap 0.42 pp cohort reading (not adopted), 0.59 pp unexplained |
-| 8 — Corrected evaluation (periods, universes, latest session) | Next | — | |
-| 9 — Robustness and random portfolios | Pending | — | |
+| 8 — Corrected evaluation (periods, universes, latest session) | Done | `613b11d`, `83566d1`, this commit | dataset v3; run `corrected-v3` (1176 runs, 0 failed); statuses provisional |
+| 9 — Robustness and random portfolios | Next | — | |
 | 10 — Search-space inference, walk-forward, factor regressions | Pending | — | |
 | 11 — Final report, verdicts, scores | Pending | — | |
 
@@ -536,10 +536,10 @@ criterion is validated.
   local), plus current holdings of the continuous runs. Label every table `already_studied` /
   `partly_new` / `unseen-universe`.
 - Exit criteria:
-  - [ ] All strategy x universe x window runs executed with manifests; failures reported, not skipped.
-  - [ ] Corrected status per strategy (verdict rule) computed where Phase 9/10 inputs are not needed;
+  - [x] All strategy x universe x window runs executed with manifests; failures reported, not skipped.
+  - [x] Corrected status per strategy (verdict rule) computed where Phase 9/10 inputs are not needed;
     provisional otherwise.
-  - [ ] Latest-session file committed with a research-only disclaimer.
+  - [x] Latest-session file committed with a research-only disclaimer.
 - Validation: standard commands + runs.
 
 ### Phase 9 — Robustness and random portfolios
@@ -831,3 +831,11 @@ publishing any raw or derived market/fundamental data.
   cohort filter (76 names; a diagnostic, not adopted, verdict unchanged), 0.59 pp unexplained. The A11
   limitation (900 of 4,202 fallback periods) is recorded and the frozen rule kept. Corrected U_PIT figures
   on R and 2026 are now known: Phases 8-10 must not tune anything to them. Left: Phases 8-11.
+- 2026-12-11 — Dataset v3 and Phase 8 done. The user downloaded the predecessor documents (28 new, 0
+  failed, 11 unavailable: the same as before); no SEC request by the agent. Datasets `security-master-v3`,
+  `sp500pit-v3`, `pit34-v3` under the unchanged protocol v3 rules (24 successor pairs linked, 3 fail the
+  comparatives test). Ladder rerun `attribution-v3-d3`: small changes, same conclusions. Corrected run
+  `corrected-v3` (commit `613b11d`), report `CORRECTED_RESULTS.md`. Price check: five held moves beyond
+  50% in a day, none corroborable locally; DF 2013-05-24 is suspect (possible unadjusted distribution);
+  BBBY-202305 has a price gap treated as a halt in S09-EW. Nothing was tuned or removed. All corrected
+  results are now known: Phases 9 and 10 must not tune anything to them. Left: Phases 9-11.
