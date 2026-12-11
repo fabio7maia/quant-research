@@ -7,7 +7,7 @@
     "signal": "previous session close",
     "execution": "first session close of rebalance month",
     "cash_yield": 0,
-    "leverage": 0,
+    "leverage": 1.0,
     "benchmark": [
       "SPY",
       "QQQ"
@@ -102,6 +102,36 @@
         10
       ],
       "reported_cagr": 0.1657
+    },
+    {
+      "id": "S08",
+      "score": "CashQuality",
+      "n": 5,
+      "allocation": "PO1",
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "eligibility": "v6: six factors, no volatility requirement",
+      "status": "reported_unreplicated",
+      "reported_cagr": 0.1725
+    },
+    {
+      "id": "S09",
+      "score": "0.4*ROIC+0.3*EarningsYield+0.3*Growth percentiles (QARP4)",
+      "n": 10,
+      "allocation": "PO1",
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "universe": "150-name hash sample of 2013-01-02 members; QARP eligibility",
+      "status": "reported_unreplicated",
+      "reported_cagr": 0.1621
     },
     {
       "id": "S10",

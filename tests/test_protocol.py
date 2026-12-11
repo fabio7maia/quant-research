@@ -70,6 +70,21 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(strategies["S09"]["implemented_in"], "phase-6")
         self.assertEqual(self.protocol["universes"]["U34"]["tickers"], COHORT)
 
+    def test_candidates_catalog(self):
+        catalog = json.loads((ROOT / "strategies/candidates.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog["common"]["leverage"], 1.0)
+        entries = {s["id"]: s for s in catalog["strategies"]}
+        self.assertEqual(list(entries), [f"S{i:02d}" for i in range(1, 12)])
+        for key in ("S08", "S09"):
+            self.assertEqual(entries[key]["status"], "reported_unreplicated")
+        frozen = self.protocol["strategies"]
+        for key, entry in entries.items():
+            if "months" in entry:
+                with self.subTest(key):
+                    self.assertEqual((entry["n"], entry["allocation"], entry["months"]),
+                                     (frozen[key]["positions"], frozen[key].get("allocation", "PO1"),
+                                      frozen[key]["rebalance_months"]))
+
     def test_checkpoints_match_dossier_lines(self):
         dossier = (ROOT / self.protocol["source"]["dossier"]).read_text(encoding="utf-8").split("\n")
         self.assertTrue(self.rows)
