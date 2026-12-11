@@ -190,6 +190,9 @@ Line numbers are those of the tree at commit `0e60f54`. "Dossier" is
 
 - Evidence: dossier line 992 asks to audit GE, MMM, BBWI and WY. Adjusted closes from Yahoo may
   treat spin-offs differently from sp500-data. No price was compared. Verify in Phase 4.
+- Phase 4 comparison ([DATA_COVERAGE.md](DATA_COVERAGE.md) section 2): the two sources differ by more
+  than 0.5 pp only on spin-off dates. Which one is right is not settled, so the status stays
+  "suspected".
 
 ### F18 (P2, partly confirmed): tag priority is lost across filings
 
