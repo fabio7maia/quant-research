@@ -13,10 +13,11 @@ Scientific audit of the quantitative research in this repository. Plan and statu
 | [ATTRIBUTION.md](ATTRIBUTION.md) | Ladder from the legacy replication to the corrected rules, and the S09 gap |
 | [CORRECTED_RESULTS.md](CORRECTED_RESULTS.md) | Corrected evaluation: every strategy and control on five universes and all windows, latest session, price data quality |
 | [ROBUSTNESS.md](ROBUSTNESS.md) | Costs, positions, calendars, contributor exclusion, bootstraps, random portfolios and regimes |
+| [INFERENCE.md](INFERENCE.md) | The 144-configuration search tests, multiple testing, deflated Sharpe, factor regressions, walk-forward and ranking tests |
 | [DATA_COVERAGE.md](DATA_COVERAGE.md) | Universe data coverage: prices, identity, point-in-time dataset, restatements and survivorship |
 
 Machine-readable files are in `results/independent-audit/`; `frozen/` holds the protocol and the
 reported checkpoints, `sources/` the snapshot source manifests, `coverage/` the name-by-name
 data coverage, `legacy/` the replication aggregates, `attribution/` the ladder, `corrected/` the
-corrected evaluation and `robustness/` the robustness aggregates. Inference and the final report are not
-done; nothing here is a validation of any strategy.
+corrected evaluation, `robustness/` the robustness aggregates and `inference/` the inference
+aggregates. The final report is not done; nothing here is a validation of any strategy.

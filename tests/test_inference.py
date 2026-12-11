@@ -1,5 +1,7 @@
 import datetime as dt
+import json
 import math
+from pathlib import Path
 import random
 import statistics as st
 import unittest
@@ -192,6 +194,28 @@ class RunnerTests(unittest.TestCase):
         cells = runner.multiplicity(tests)[runner.PRIMARY]["strategies"]
         self.assertTrue(cells["S01"]["holm_below_0_05_both_blocks"])
         self.assertFalse(cells["S02"]["holm_below_0_05_both_blocks"])
+
+
+class CommittedAggregateTests(unittest.TestCase):
+    ROOT = Path("results/independent-audit/inference")
+
+    def load(self, name):
+        return json.loads((self.ROOT / (name + ".json")).read_text())
+
+    def test_one_run_and_consistent_adjustments(self):
+        names = ("search_space", "grid", "multiplicity", "deflated_sharpe", "walk_forward", "ranking",
+                 "regressions", "parity_po")
+        found = {n: self.load(n) for n in names}
+        self.assertEqual(len({(v["run_id"], v["run_sha256"]) for v in found.values()}), 1)
+        self.assertFalse(found["grid"]["non_reproducible"])
+        self.assertEqual({len(v) for v in found["grid"]["results"].values()}, {144})
+        family = found["multiplicity"]["families"]["corrected/U_PIT"]["strategies"]
+        for block in ("block_21", "block_63"):
+            raw = {s: v[block]["p_raw"] for s, v in family.items()}
+            holm = inf.holm(raw)
+            for s, v in family.items():
+                self.assertAlmostEqual(v[block]["p_holm"], holm[s], delta=2e-5)
+        self.assertNotIn("divergence", found["parity_po"]["status_counts"])
 
 
 if __name__ == "__main__":
