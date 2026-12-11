@@ -312,3 +312,31 @@ differs by source. A5 does not apply (QARP has no sector rule).
 - Variants V8-V10 are diagnostics that are never applied, so they are not part of the totals; their legacy
   effects are in `results/independent-audit/legacy/core34-v2-diagnostics.json`.
 - The ambiguous, unmapped and unlinked names of `DATA_COVERAGE.md` section 5 are still outside U_PIT.
+
+## Rerun on dataset v3 (the missing predecessor documents)
+
+The ladder was run again after the user downloaded the missing predecessor documents
+(`DATA_COVERAGE.md` section 6). Rules and ladder steps are the same; only the linked-identity inputs of
+A10 and A11 changed (`sp500pit-v3`, `pit34-v3`). The tables above are the first run and are kept.
+
+| Item | Value |
+|---|---|
+| Run | `attribution-v3-d3` (commit `d9ff0e4`, reproducible: yes) |
+| `run.json` sha256 | `76c8564deb6d4a741460c20bee49661ebda3ea69bb9699cb7a4575c5e9248d6f` |
+| Aggregate | `results/independent-audit/attribution/ladder-v3-d3.json`, sha256 `38a82f414d0f0a1270a7101597fd26376d9e63ed045ebe9efa2e047fa49fb4d4` |
+| Checks | the same three, all passed (45, 336 and 39) |
+
+What changed in the corrected (A11) result on 2013-2025; strategies not listed are identical:
+
+| Strategy | CAGR % before to after | Max drawdown % | Sharpe |
+|---|---|---|---|
+| S01 | 11.10 to 11.07 | -51.92 to -51.92 | 0.532 to 0.531 |
+| S02 | 21.54 to 20.91 | -44.18 to -44.18 | 0.825 to 0.806 |
+| S03 | 8.92 to 8.92 | -56.23 to -56.23 | 0.455 to 0.454 |
+| S04 | 13.05 to 13.06 | -40.65 to -40.64 | 0.631 to 0.630 |
+| S05 | 8.45 to 8.62 | -53.26 to -53.26 | 0.431 to 0.437 |
+| S06 | 17.84 to 17.87 | -48.34 to -48.34 | 0.695 to 0.696 |
+| S11 | 7.71 to 7.79 | -50.25 to -50.22 | 0.423 to 0.426 |
+| EqualWeight | 12.91 to 12.94 | -36.90 to -36.88 | 0.790 to 0.792 |
+
+No 2026 figure changes. No conclusion of the ladder changes: company selection stays the largest cause.
