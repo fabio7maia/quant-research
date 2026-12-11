@@ -1,0 +1,113 @@
+"""Guards for the frozen audit protocol and the reported checkpoints. No market data."""
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import unittest
+
+from ingestion.normalize import COHORT
+from strategies.ranking import SPECS, SUPPORTED
+from validation.parity import NAV
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results/independent-audit"
+PROTOCOL = RESULTS / "frozen/protocol-v1.json"
+CHECKPOINTS = RESULTS / "frozen/checkpoints-v1.csv"
+MARKDOWN = ROOT / "research/independent-audit/PROTOCOL.md"
+KEYS = {"end_rule", "windows", "strategies", "controls", "universes", "corrected_rules", "ladder",
+        "interpretation_variants", "metrics", "statistics", "verdict_rules", "score_rubric",
+        "tolerances", "seeds"}
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def number(text):
+    """Dossier notation: decimal comma, dot for thousands, optional %, $ and signs."""
+    t = text.replace("−", "-").replace("%", "").replace("$", "").replace("+", "").strip()
+    if "," in t:
+        t = t.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"-?\d{1,3}(\.\d{3})+", t):
+        t = t.replace(".", "")
+    return float(t)
+
+
+class ProtocolTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
+        with CHECKPOINTS.open(newline="", encoding="utf-8") as f:
+            cls.rows = list(csv.DictReader(f))
+
+    def test_protocol_has_every_section(self):
+        self.assertLessEqual(KEYS, set(self.protocol))
+        self.assertEqual(self.protocol["protocol_version"], "v1")
+
+    def test_hashes_are_frozen(self):
+        text = MARKDOWN.read_text(encoding="utf-8")
+        self.assertIn(sha(PROTOCOL), text)
+        self.assertIn(sha(CHECKPOINTS), text)
+        self.assertEqual(self.protocol["checkpoints"]["sha256"], sha(CHECKPOINTS))
+        source = self.protocol["source"]
+        self.assertEqual(source["dossier_sha256"], sha(ROOT / source["dossier"]))
+
+    def test_legacy_specs_match_code(self):
+        declared = {**self.protocol["strategies"], **self.protocol["controls"]}
+        self.assertEqual(set(declared), set(SUPPORTED) | {"S09"})
+        for key, spec in SPECS.items():
+            with self.subTest(key):
+                got = declared[key]
+                self.assertEqual((got["score"], got["allocation"], got["positions"], got["frequency_months"]), spec)
+
+    def test_ensembles_and_special_cases(self):
+        strategies = self.protocol["strategies"]
+        self.assertEqual(strategies["S04"]["sleeves"], ["S01", "S06", "S07", "S10"])
+        self.assertEqual((strategies["S11"]["base"], strategies["S11"]["sleeves"]), ("S01", 6))
+        self.assertEqual(strategies["S08"]["eligibility_profile"], "v6")
+        self.assertEqual(strategies["S09"]["implemented_in"], "phase-6")
+        self.assertEqual(self.protocol["universes"]["U34"]["tickers"], COHORT)
+
+    def test_checkpoints_match_dossier_lines(self):
+        dossier = (ROOT / self.protocol["source"]["dossier"]).read_text(encoding="utf-8").split("\n")
+        self.assertTrue(self.rows)
+        for row in self.rows:
+            with self.subTest(row=row):
+                line = int(row["dossier_line"])
+                self.assertTrue(1 <= line <= len(dossier))
+                self.assertIn(row["value_as_written"], dossier[line - 1])
+                value = float(row["value"])
+                self.assertTrue(math.isfinite(value))
+                self.assertEqual(value, number(row["value_as_written"]))
+                self.assertTrue(row["strategy"] and row["metric"] and row["window"])
+
+    def test_checkpoints_are_unique(self):
+        keys = [tuple(r[k] for k in ("table", "label", "universe", "window", "metric", "positions",
+                                     "rebalance", "fee_pct", "dossier_line")) for r in self.rows]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_main_table_agrees_with_existing_references(self):
+        main = {(r["strategy"], r["metric"], r["window"]): float(r["value"])
+                for r in self.rows if r["table"] == "V.1"}
+        for key, nav in NAV.items():
+            self.assertEqual(main[(key, "final_nav_usd", "2013-2025")], nav, key)
+        with (ROOT / "results/reported-checkpoints.csv").open(newline="") as f:
+            for ref in csv.DictReader(f):
+                key = {"CashQuality": "S08", "QARP4": "S09"}.get(ref["strategy"], ref["strategy"])
+                table = "qarp-results" if key == "S09" else "V.1"
+                for metric in ("cagr_pct", "max_drawdown_pct", "sharpe"):
+                    values = [float(r["value"]) for r in self.rows
+                              if (r["table"], r["strategy"], r["metric"], r["window"]) == (table, key, metric, "2013-2025")]
+                    self.assertEqual(values, [float(ref[metric])], (key, metric))
+
+    def test_no_at_sign_in_committed_results(self):
+        files = [p for p in RESULTS.rglob("*") if p.is_file()]
+        self.assertTrue(files)
+        for path in files:
+            self.assertNotIn(b"@", path.read_bytes(), str(path))
+
+
+if __name__ == "__main__":
+    unittest.main()
