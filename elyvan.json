@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"name": "quant-research",
+	"shape": "monorepo",
+	"scope": "@quant-research",
+	"generator": {
+		"cli": "0.10.0"
+	},
+	"apps": [],
+	"packages": [
+		{
+			"name": "config",
+			"block": "config",
+			"path": "packages/config"
+		}
+	],
+	"blocks": [],
+	"ai": {
+		"level": "standard",
+		"agents": ["claude-code", "codex", "copilot"],
+		"skills": ["elyvan-cli", "grill-me", "grilling", "monorepo", "project-conventions"],
+		"prompts": ["adr", "framing", "plan", "pr", "readiness", "spec"]
+	}
+}
