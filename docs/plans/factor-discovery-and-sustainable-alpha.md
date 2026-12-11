@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** fd-07 (datasets v4 e HIST)
+- **Next step:** fd-10 (congelar o protocolo), depois fd-11 e a decisão GO/HOLD/STOP
 - **Spec:** missão "Phase 2: Factor Discovery & Sustainable Alpha" (resumo abaixo); decisões confirmadas com o utilizador (abaixo).
 
 ## Missão (condensada)
@@ -498,10 +498,10 @@ A priori, com a potência estatística disponível, STOP ou HOLD são mais prov�
 | fd-04 Comando SEC | Done | — | PR #15; o utilizador ainda não correu o comando |
 | fd-05 Evidência externa | Done | — | PR da fd-05; sensibilidades em DATA_INTEGRITY.md |
 | fd-06 Literatura | Done | — | 14 fatores primários mantidos |
-| fd-07 Datasets v4/HIST | Next | — | aplicar o override da WBA e o setor UNKNOWN |
-| fd-08 Painel e cobertura | Pending | — | |
-| fd-09 Motor de avaliação | Pending | — | só sintético |
-| fd-10 Congelamento | Pending | — | depende de fd-06, 08, 09 |
+| fd-07 Datasets v4/HIST | Done | — | PR #18 |
+| fd-08 Painel e cobertura | Done | — | U_EVAL com 13 fatores, 275 nomes em média; C1 em U_OWN |
+| fd-09 Motor de avaliação | Done | — | PR #19; só a parte anterior à decisão |
+| fd-10 Congelamento | Next | — |  |
 | fd-11 Fatores | Pending | — | |
 | fd-12 Isolamento | Pending | — | |
 | fd-13 Carteiras | Pending | — | |

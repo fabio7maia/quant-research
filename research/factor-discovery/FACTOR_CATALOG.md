@@ -53,3 +53,29 @@ Média de ranks percentuais em U_EVAL, com o sinal de cada fator aplicado.
 - A "exposição anterior" segue o plano. Onde o plano nada diz, está "não indicada" e deve ser confirmada contra a auditoria.
 - Ligações, DOI e níveis de verificação estão na revisão da literatura. DOI de Asness et al. (2013) e de JT (1993): não confirmados em página própria.
 - JT (1993): DOI 10.1111/j.1540-6261.1993.tb04702.x, por confirmar.
+
+## Cobertura no painel (fd-08, antes de qualquer resultado)
+
+Parte das datas-membro não financeiras com capitalização fiável, 162 sinais exploratórios. Detalhe em
+[results/factor-discovery/coverage/](../../results/factor-discovery/coverage/).
+
+| Fator | Cobertura | Fator | Cobertura |
+|---|---|---|---|
+| A1 MOM_12_1 | 99,6% | A2 MOM_6_1 | 99,8% |
+| A3 RESMOM_12_1 | 98,6% | F1 LOW_VOL | 99,6% |
+| B1 CFO_GROWTH | 96,5% | B2 REV_GROWTH | 92,5% |
+| B3 ASSET_GROWTH | 99,3% | C3 ACCRUALS | 99,0% |
+| C1 GP_A | 70,3% | C2 OP_A | 85,3% |
+| D1 EBIT_EV | 83,3% | D2 FCF_YIELD | 97,2% |
+| D3 BM | 93,1% | E1 SUE | 97,4% |
+
+- **Universo comum (U_EVAL):** exige 13 fatores e tem em média 275 empresas (mínimo 212, máximo 307). O C1 saiu
+  pela regra dos 250 e é avaliado, e pode ser promovido, no seu próprio universo.
+- **Capitalização em falta:** BRK-B, V e STZ em todas as datas; GOOG e GOOGL em cerca de 105 a 109 de 168; HSY,
+  BKR, SPG, WBD e DISCK em muitas. A SEC não publica para estas um número de ações utilizável, por isso ficam
+  fora do universo comum. É uma limitação material: inclui empresas muito grandes.
+- **Correlações mais altas:** A1 com S2 0,91 e com A3 0,76; C2 com S4 0,88; D1 com S5 0,84; C2 com D3 -0,57.
+- **Receitas:** prioridade `Revenues`, depois as etiquetas de contratos com clientes; o crescimento usa o mesmo
+  conceito nos dois anos sempre que possível (3,3% dos valores usam a série combinada).
+- **Erros de origem não corrigidos:** receitas mal escaladas na CHD (2022) e na HOLX (2017); saltos suspeitos de
+  preço na GMCR (2009-2010, antes de entrar no índice), XTO (2001, 2003) e AMCC (2007).
