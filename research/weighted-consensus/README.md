@@ -32,3 +32,24 @@ If the run fails, return the actual traceback. No GO from this initial run alone
 Phase 2 STOP remains unchanged. This first implementation deliberately does not
 claim full overlapping-horizon inference, the twelve data sensitivity variants
 or ETF look-through exposure. See frozen protocol for conditions.
+
+
+## Post-hoc exit audit (separate from the frozen experiment)
+
+This audit does not change the STOP verdict or any entry/exit rule. It examines
+the actual full closures of stock positions in primary/RWC01.json through
+RWC04.json (2013–2025), excluding ETF trades. It needs no new panel or downloads.
+
+    .venv/bin/python -m unittest discover -s tests -p test_rwc_exit_audit.py -v
+    .venv/bin/python -m validation.rwc_exit_audit > exit_audit.json
+
+For a different run use --primary and --pit. The original run manifest, when
+present, must agree with the PIT data hashes. Every recorded fill is compared
+with the same historical price units. Post-sale returns are calculated on the
+first session on or after the 3/6/12/24/36-month anniversary, versus SPY over
+the same dates. Missing endpoints, halts, terminal settlements and right
+censoring are explicit. No replacement with stale quotes. Open positions are
+not full exits. The analysis is retrospective and overlapping; it does not
+simulate a feasible alternative portfolio or establish that a different selling
+rule is profitable. Keep output local; share exit_audit.json for review rather
+than committing raw or derived provider data. No new strategy optimization.
