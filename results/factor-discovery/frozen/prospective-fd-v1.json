@@ -1,0 +1,9 @@
+{
+  "status": "no_hypotheses",
+  "decided_on": "2026-12-11",
+  "decision": "STOP",
+  "protocol_sha": "ccbf590006dc5758d1f5cf66f3a08a10f9db49581626ec0c78ff05888033e1e7",
+  "run_id": "20261211T164235351729Z-1316fc43",
+  "hypotheses": [],
+  "scope": "Record only. It authorises no deployment, integration, paper trading or order."
+}
