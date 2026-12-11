@@ -7,7 +7,7 @@ Allow at least 5 GiB free; use two workers on the local machine initially.
 
     git switch research/weighted-consensus
     git pull --ff-only origin research/weighted-consensus
-    .venv/bin/python -m unittest tests.test_weighted_consensus -v
+    .venv/bin/python -m unittest discover -s tests -p test_weighted_consensus.py -v
     .venv/bin/python -m validation.weighted_consensus --workers 2 --out data/runs/rwc-v1
 
 Required local inputs: data/pit/sp500pit-v4, data/derived/security-master-v3,

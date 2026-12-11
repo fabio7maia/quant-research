@@ -396,15 +396,17 @@ def run(data_root,out,workers):
         raise FileExistsError("Refusing to overwrite "+str(out))
     if shutil.disk_usage(data_root).free<5*1024**3:
         raise RuntimeError("Less than 5 GiB free; stop before building or running")
-    panel_dir=data_root/"derived"/SPEC[1]
-    if not panel_dir.exists():
-        print("Building the audit-v1 legacy formula panel from PIT v4",flush=True)
-        panel.build(data_root/"pit"/SPEC[0],panel_dir,workers=workers,feature_set="audit-v1")
-    out.mkdir(parents=True)
     commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
     if subprocess.run(["git","diff","--quiet","HEAD","--","backtesting","factors","ingestion","strategies",
                        "validation",str(PROTOCOL)]).returncode:
         raise ValueError("Commit or restore research-code changes before running the frozen experiment")
+    panel_dir=data_root/"derived"/SPEC[1]
+    if not panel_dir.exists():
+        print("Building the audit-v1 legacy formula panel from PIT v4",flush=True)
+        panel.build(data_root/"pit"/SPEC[0],panel_dir,workers=workers,feature_set="audit-v1")
+    if shutil.disk_usage(data_root).free<5*1024**3:
+        raise RuntimeError("Less than 5 GiB free after building the panel")
+    out.mkdir(parents=True)
     frozen=dict(commit=commit,code=code_fingerprint(),data=pins(data_root),grid_count=len(GRID),
                 weights=WEIGHTS,seed=SEED,trials=TRIALS,random_trials=RANDOM_TRIALS,
                 status="frozen_before_returns")
