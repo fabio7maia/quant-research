@@ -1,9 +1,9 @@
 # Plan — Independent quantitative audit
 
 - **Date:** 2026-12-11
-- **Status:** In progress
+- **Status:** Paused
 - **Resume prompt:** ask
-- **Next step:** Phase 2 — on `develop`, make the END date a required argument and add the SEC client, then acquire the common34 and sp500 snapshots.
+- **Next step:** The user runs the SEC acquisition of `core34-v2` in their own shell (command in the Log of 2026-12-11, Phases 2-3); then normalise, validate, write its source manifest, and run Phase 3.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -285,8 +285,8 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 |---|---|---|---|
 | 0 — Plan | Done | (orchestrator commit on `develop`) | this file |
 | 1 — Protocol freeze and audit findings | Done | `af414be`, `a55c0fc`, `44531cc`, `e395b82` | no data, no results; protocol v1 frozen |
-| 2 — Acquisition v2 and common34/sp500 snapshots | In progress | — | first real SEC data |
-| 3 — Legacy replication on common34 | Pending | — | first stock results |
+| 2 — Acquisition v2 and common34/sp500 snapshots | Blocked | `c6e3e26`, `0d94e58` (partial) | code, `sp500-v1`, `market34-v2` done; no SEC data |
+| 3 — Legacy replication on common34 | Blocked | `7a9502b`, `a498802` (partial) | code tested on synthetic data; needs `core34-v2` |
 | 4 — Security master, acceptance times, historical SIC | Pending | — | |
 | 5 — Universe SEC facts, PIT dataset, feature panel | Pending | — | |
 | 6 — S09 QARP4 legacy replication | Pending | — | |
@@ -365,6 +365,7 @@ criterion is validated.
   `--end-exclusive` is an argparse error.
 - Exit criteria:
   - [ ] Real SEC companyfacts + submissions for all 34 acquired with the runtime UA; Yahoo and sp500-data through END.
+        (Yahoo and sp500-data through END done; SEC not acquired.)
   - [ ] `core34-v2` validation `passed` or `passed_with_warnings` with 0 errors; END recorded.
   - [ ] Source manifests committed; no e-mail/UA anywhere in Git (test passes).
   - [ ] Disk free >= 5 GiB after the phase (reported number).
@@ -695,3 +696,31 @@ publishing any raw or derived market/fundamental data.
   "inconclusive for data" only replaces "not reproduced" (mean eligible off 21.75 by > 5%, or a
   cohort name with no usable fundamentals or prices). protocol-v2.json sha256
   `09e0d23b2b73fdbd37b5e3ba3cc26873b6bd90154168e7ef5316d496275a34f4`; v1 untouched.
+- 2026-12-11 — Phases 2-3 (implementation stage). Both are Blocked; no stock strategy has been run
+  and no stock result has been seen.
+  - **Block:** at about 00:23 UTC the SEC acquisition command was refused by the local
+    `cc-plugin-privacy` plugin of the agent session, because it carried a personal contact. This is
+    not an SEC refusal: no request reached sec.gov, so there is no HTTP status. The agent did not
+    work around it. `SEC_USER_AGENT` was not set in the agent environment.
+  - **To unblock**, the user runs this (in a terminal, or with `!` in the session), replacing the
+    placeholder. The value must contain a space and an e-mail address and is never written to disk:
+    `SEC_USER_AGENT="<research name> <contact e-mail>" .venv/bin/python -m ingestion.core --snapshot core34-v2 --profile core --seed-market market34-v2 --end-exclusive 2026-12-10 --accept-source-terms`
+  - **Then**, from a clean tree:
+    1. `.venv/bin/python -m ingestion.normalize --raw data/raw/core34-v2 --out data/normalized/core34-v2`
+    2. `.venv/bin/python -m ingestion.validate --snapshot data/normalized/core34-v2 --report data/validation/core34-v2.json`
+    3. `.venv/bin/python -m ingestion.source_manifest --snapshot core34-v2 --out results/independent-audit/sources/core34-v2.json`, then commit it (the run refuses a dirty tree).
+    4. `.venv/bin/python -m backtesting.run --dataset core34-v2 --periods protocol --out data/runs/legacy-core34-v2`
+    5. `.venv/bin/python -m validation.parity --run data/runs/legacy-core34-v2/run.json --out results/independent-audit/legacy/core34-v2.json`
+    6. `.venv/bin/python -m validation.legacy_diagnostics --dataset core34-v2 --comparison results/independent-audit/legacy/core34-v2.json --out results/independent-audit/legacy/core34-v2-diagnostics.json`
+    7. Write `research/independent-audit/LEGACY_REPLICATION.md` from those two files.
+  - **Done:** `sp500-v1` and `market34-v2`, END 2026-12-09 (acquisition started
+    2026-12-11T00:22:53Z, under six hours after the 12-10 close, and sp500-data ends 12-09), both
+    `passed_with_warnings` with 0 errors; source manifests committed. SPY 58,420.57 and QQQ
+    101,880.24 on R (reported 58,420.54 and 101,880.20). 4,505 Yahoo sessions to 2026-11-30 (DG
+    4,286) and all FF5/FF12 counts match.
+  - **Not tested on real data:** SEC normalisation and validation. Real facts may trip a check (for
+    example a filing date before the period end); investigate and report before changing any rule.
+  - **Deviations:** the parity report is written straight to `results/` as the committed aggregate
+    (the plan named `data/runs/.../comparison.json`); it lists checkpoint
+    rows it cannot compute (PO2-PO4 until Phase 10, QARP until Phase 6, labels outside S01-S11) as
+    `not_computed` with the reason. `pnpm typecheck`, `test` and `build` run zero tasks.
