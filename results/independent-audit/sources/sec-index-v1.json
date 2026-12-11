@@ -1,0 +1,31 @@
+{
+  "snapshot_id": "sec-index-v1",
+  "profile": "sec-index",
+  "end_exclusive": null,
+  "created_at": "2026-12-11T09:51:11.213590+00:00",
+  "completed_at": "2026-12-11T09:51:16.457433+00:00",
+  "raw_manifest_sha256": "d5a45b1e07ee7bd9ed1dbcf61fed234b1391c5fe6a95ebc5cc29de9aec9797d0",
+  "files": [
+    {
+      "source_id": "sec-cik-lookup",
+      "url": "https://www.sec.gov/Archives/edgar/cik-lookup-data.txt",
+      "path": "sec/cik-lookup-data.txt.gz",
+      "sha256": "e3261015bb7c0103d72ff88bedfe5dd906dc718588ea232833c299d45bb04b8b",
+      "bytes": 11556103,
+      "retrieved_at": "2026-12-11T09:51:16.449794+00:00",
+      "content_sha256": "9baa837a5c0569148ae98096c0978e152ce737244378b1da78900c6725e17782",
+      "content_bytes": 40632672
+    },
+    {
+      "source_id": "sec-tickers",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "path": "sec/tickers.json.gz",
+      "sha256": "b985b6eb8ef264c18f612051dbd91da64b2be63784a5c1d8dd6cd38f7192ae6c",
+      "bytes": 214088,
+      "retrieved_at": "2026-12-11T09:51:11.649216+00:00",
+      "content_sha256": "9686b6800610bd6b4543eddc010a08b78dba37ee2ea87d6533e5ab3091e3f186",
+      "content_bytes": 791148
+    }
+  ],
+  "redistribution": "pending_review: local research use only, data is not in Git"
+}
