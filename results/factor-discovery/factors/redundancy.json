@@ -1,0 +1,3468 @@
+{
+ "protocol_sha": "ccbf590006dc5758d1f5cf66f3a08a10f9db49581626ec0c78ff05888033e1e7",
+ "run_id": "20261211T164235351729Z-1316fc43",
+ "commit": "a8b8fcd0b46b0d46962d34e638a426741a9952c3",
+ "data": {
+  "pit": "f5de1b20c634fe6d13216773a7c1bae65244186b33d663ab655cea32c9ca9592",
+  "hist": "5bcbfbcdd5e2c637fab8f7e1573311a8e35a65730237c80a9721b200a990f513",
+  "panel": "f29ba8fedce9a1ab2508f4c4492887416009826af09cfb891472a9f05fa92a7d",
+  "panel_hist": "3c3cc4a05c0340c3773675600c9dfa516ef49b369b7cd686955d85759c7e1f14",
+  "panel:df_void": "c4863c64e0ef7d4fb88a75e4b2abd2030b83c20ab3dea8c2b17fc9c08de0f62a",
+  "panel:dxc_frc_void": "bcd19627cd90bf1b890357a53eb038d797d9b7c23a14b88c53affaed8450ee16",
+  "panel:f17_yahoo": "5dc26546978adf91031586d2444f155d4ccac904881dd241a890697c5a8a57f2"
+ },
+ "pairs": [
+  {
+   "a": "A1",
+   "b": "A2",
+   "mean_spearman": 0.6465140159580623,
+   "ic_series_correlation": 0.7599843449316965,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "A2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": -0.47660912696627306,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.2070537739414341,
+      "se": 0.023018615787272902,
+      "p_one_sided": 0.5812095285606542,
+      "p_two_sided": 0.8375809428786914
+     },
+     "A2": {
+      "mean_pp": 2.3709600764625582,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.8170898616055173,
+      "se": 0.013048116807870254,
+      "p_one_sided": 0.0403740293873979,
+      "p_two_sided": 0.0807480587747958
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "A3",
+   "mean_spearman": 0.760487193427936,
+   "ic_series_correlation": 0.7451800602817163,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "A3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 1.7457567120683577,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.4748776982630923,
+      "se": 0.03676223832901859,
+      "p_one_sided": 0.31941946668291565,
+      "p_two_sided": 0.6388389333658313
+     },
+     "A3": {
+      "mean_pp": -0.8542327449763301,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.3305107658976736,
+      "se": 0.025845837204613215,
+      "p_one_sided": 0.6281686470977506,
+      "p_two_sided": 0.7436627058044988
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "B1",
+   "mean_spearman": 0.20564204928416038,
+   "ic_series_correlation": 0.5256788861203697,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "B1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 1.102334343078968,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.4927482742918914,
+      "se": 0.022371145686163756,
+      "p_one_sided": 0.313163105383801,
+      "p_two_sided": 0.626326210767602
+     },
+     "B1": {
+      "mean_pp": 0.22545401450050853,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.15561165898317875,
+      "se": 0.01448824695872432,
+      "p_one_sided": 0.4387704989703354,
+      "p_two_sided": 0.8775409979406708
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "B2",
+   "mean_spearman": -0.1552962432085374,
+   "ic_series_correlation": -0.5367617143746558,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "B2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 1.9385759792825696,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.9190202444644874,
+      "se": 0.021093942064488214,
+      "p_one_sided": 0.1832664552416996,
+      "p_two_sided": 0.3665329104833992
+     },
+     "B2": {
+      "mean_pp": 1.3214856986586394,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.768768785013185,
+      "se": 0.017189637826358607,
+      "p_one_sided": 0.22447896817208174,
+      "p_two_sided": 0.4489579363441635
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "B3",
+   "mean_spearman": -0.11648184901734454,
+   "ic_series_correlation": -0.4969086164071802,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "B3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 1.224015800429863,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.5212846590721285,
+      "se": 0.023480756226522678,
+      "p_one_sided": 0.3032903151734606,
+      "p_two_sided": 0.6065806303469212
+     },
+     "B3": {
+      "mean_pp": 0.06247310633412166,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.04241127900948594,
+      "se": 0.014730304719211268,
+      "p_one_sided": 0.4832474326898214,
+      "p_two_sided": 0.9664948653796428
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "C1",
+   "mean_spearman": 0.0420334742966869,
+   "ic_series_correlation": 0.3867386336187411,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "C1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 1.4648319922164141,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.6108273213259522,
+      "se": 0.023981114483167407,
+      "p_one_sided": 0.2733086166951937,
+      "p_two_sided": 0.5466172333903874
+     },
+     "C1": {
+      "mean_pp": -0.3032258341701327,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.15820697798987032,
+      "se": 0.019166400750638676,
+      "p_one_sided": 0.5622419578938412,
+      "p_two_sided": 0.8755160842123175
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "C2",
+   "mean_spearman": 0.10578511222727302,
+   "ic_series_correlation": 0.40874540764156503,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "C2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 1.0106440943012385,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.43789092167310123,
+      "se": 0.02307981381390032,
+      "p_one_sided": 0.3325408836759596,
+      "p_two_sided": 0.6650817673519192
+     },
+     "C2": {
+      "mean_pp": 0.6477662892097862,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.43132570840748413,
+      "se": 0.015018031074508205,
+      "p_one_sided": 0.3348934620811004,
+      "p_two_sided": 0.6697869241622008
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "C3",
+   "mean_spearman": 0.016722544583414222,
+   "ic_series_correlation": -0.21775011768587796,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "C3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 1.0732810660960763,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.4556663200182858,
+      "se": 0.023554101300552688,
+      "p_one_sided": 0.32620642187908444,
+      "p_two_sided": 0.6524128437581689
+     },
+     "C3": {
+      "mean_pp": 1.0776922170517322,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.930894981513152,
+      "se": 0.011576947329761776,
+      "p_one_sided": 0.18023577411808628,
+      "p_two_sided": 0.36047154823617256
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "D1",
+   "mean_spearman": -0.17346196937871627,
+   "ic_series_correlation": -0.47031509088471957,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "D1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 0.6208615259846371,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.267422128475971,
+      "se": 0.023216535203085264,
+      "p_one_sided": 0.39562705116831665,
+      "p_two_sided": 0.7912541023366333
+     },
+     "D1": {
+      "mean_pp": -1.4151360205645898,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.2648401057494567,
+      "se": 0.011188260192983666,
+      "p_one_sided": 0.8914256860041272,
+      "p_two_sided": 0.21714862799174572
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "D2",
+   "mean_spearman": -0.1419837560559609,
+   "ic_series_correlation": -0.4316404127398445,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "D2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 0.6516810699962562,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.2755455597560596,
+      "se": 0.023650574176306425,
+      "p_one_sided": 0.3925376307786962,
+      "p_two_sided": 0.7850752615573924
+     },
+     "D2": {
+      "mean_pp": -0.6002011511281605,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.5451737521319424,
+      "se": 0.011009355251991305,
+      "p_one_sided": 0.7048597054801415,
+      "p_two_sided": 0.5902805890397169
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "D3",
+   "mean_spearman": -0.2799690367554278,
+   "ic_series_correlation": -0.6606134747067519,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 0.5188288999481029,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.23787246512447754,
+      "se": 0.021811221390277444,
+      "p_one_sided": 0.4069223156300909,
+      "p_two_sided": 0.8138446312601818
+     },
+     "D3": {
+      "mean_pp": -2.2380285527581445,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.109135977632587,
+      "se": 0.020178126017831824,
+      "p_one_sided": 0.8612371797627594,
+      "p_two_sided": 0.27752564047448125
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "E1",
+   "mean_spearman": 0.25709114733014715,
+   "ic_series_correlation": 0.6655742809508725,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 1.0538141414268376,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.4765628994029314,
+      "se": 0.022112802795751067,
+      "p_one_sided": 0.3188271212263773,
+      "p_two_sided": 0.6376542424527546
+     },
+     "E1": {
+      "mean_pp": 0.01501061051591709,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.015015524903938968,
+      "se": 0.009996727128719561,
+      "p_one_sided": 0.49406721299926554,
+      "p_two_sided": 0.9881344259985311
+     }
+    }
+   }
+  },
+  {
+   "a": "A1",
+   "b": "F1",
+   "mean_spearman": 0.11805431814927697,
+   "ic_series_correlation": 0.33534701486366214,
+   "fama_macbeth": {
+    "factors": [
+     "A1",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A1": {
+      "mean_pp": 2.420490833410029,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.350250554764154,
+      "se": 0.01792623468933003,
+      "p_one_sided": 0.0942865735077667,
+      "p_two_sided": 0.1885731470155334
+     },
+     "F1": {
+      "mean_pp": -1.4799534302083468,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.4221081666647647,
+      "se": 0.03506099969356232,
+      "p_one_sided": 0.6617919341433464,
+      "p_two_sided": 0.6764161317133073
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "A3",
+   "mean_spearman": 0.5249925646926402,
+   "ic_series_correlation": 0.6162508063980733,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "A3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.7986878661863264,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.8258669542945163,
+      "se": 0.01532799451572139,
+      "p_one_sided": 0.0396886063812022,
+      "p_two_sided": 0.0793772127624044
+     },
+     "A3": {
+      "mean_pp": -1.0591561265507765,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.7635999933794285,
+      "se": 0.013870562280433232,
+      "p_one_sided": 0.774010187539937,
+      "p_two_sided": 0.451979624920126
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "B1",
+   "mean_spearman": 0.10406051428771448,
+   "ic_series_correlation": 0.2838729958030364,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "B1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.338442273239168,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.4824822064956973,
+      "se": 0.015773830289449446,
+      "p_one_sided": 0.07511623928022465,
+      "p_two_sided": 0.1502324785604493
+     },
+     "B1": {
+      "mean_pp": 0.048635754531733404,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.03063065903943339,
+      "se": 0.015878128664851957,
+      "p_one_sided": 0.48789900705886874,
+      "p_two_sided": 0.9757980141177375
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "B2",
+   "mean_spearman": -0.04756357282930958,
+   "ic_series_correlation": -0.285273095665295,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "B2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.735255350536194,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.6650027787928847,
+      "se": 0.016427932645969725,
+      "p_one_sided": 0.05395935246764777,
+      "p_two_sided": 0.10791870493529554
+     },
+     "B2": {
+      "mean_pp": 1.4049517610303142,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.7336099906225081,
+      "se": 0.019151208121336187,
+      "p_one_sided": 0.23487519505876414,
+      "p_two_sided": 0.4697503901175283
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "B3",
+   "mean_spearman": -0.04151862410580763,
+   "ic_series_correlation": -0.29251984003358494,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "B3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.2882728104367818,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.3305210934868903,
+      "se": 0.01719832042977925,
+      "p_one_sided": 0.097449592071356,
+      "p_two_sided": 0.194899184142712
+     },
+     "B3": {
+      "mean_pp": 0.002812237067139825,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.001836677418048445,
+      "se": 0.015311545944349646,
+      "p_one_sided": 0.4992742821289657,
+      "p_two_sided": 0.9985485642579314
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "C1",
+   "mean_spearman": 0.010557334128369898,
+   "ic_series_correlation": 0.166889422752179,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "C1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.5084707340942396,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.2735440059568832,
+      "se": 0.019696773117859313,
+      "p_one_sided": 0.10704670026595997,
+      "p_two_sided": 0.21409340053191994
+     },
+     "C1": {
+      "mean_pp": -0.18549365637565535,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.09985521666927316,
+      "se": 0.018576260966917946,
+      "p_one_sided": 0.5393873768364483,
+      "p_two_sided": 0.9212252463271035
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "C2",
+   "mean_spearman": 0.04014417731098766,
+   "ic_series_correlation": 0.15508022741080726,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "C2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.3571017052131626,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.4616376824856374,
+      "se": 0.01612644319079619,
+      "p_one_sided": 0.07791127172027545,
+      "p_two_sided": 0.1558225434405509
+     },
+     "C2": {
+      "mean_pp": 0.4709566186883208,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.2987105931044137,
+      "se": 0.015766317953233713,
+      "p_one_sided": 0.38376766935372547,
+      "p_two_sided": 0.7675353387074509
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "C3",
+   "mean_spearman": 0.02896711367424955,
+   "ic_series_correlation": -0.03316570350228464,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "C3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.1937260954281363,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.2508173278832893,
+      "se": 0.017538341103256822,
+      "p_one_sided": 0.11107026340882215,
+      "p_two_sided": 0.2221405268176443
+     },
+     "C3": {
+      "mean_pp": 1.1344912325044834,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.9438876936034938,
+      "se": 0.012019345523759502,
+      "p_one_sided": 0.1769581210857114,
+      "p_two_sided": 0.3539162421714228
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "D1",
+   "mean_spearman": -0.16738887553750514,
+   "ic_series_correlation": -0.46301367283950984,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "D1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.210089921182007,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.3286020547445954,
+      "se": 0.016634701965795657,
+      "p_one_sided": 0.09776159828227643,
+      "p_two_sided": 0.19552319656455286
+     },
+     "D1": {
+      "mean_pp": -1.445115939805242,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.256978285231593,
+      "se": 0.011496745463180262,
+      "p_one_sided": 0.8900316492113169,
+      "p_two_sided": 0.219936701577366
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "D2",
+   "mean_spearman": -0.11410185426292443,
+   "ic_series_correlation": -0.32449649906027855,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "D2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.237976824462778,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.3100941884823305,
+      "se": 0.017082564323526592,
+      "p_one_sided": 0.1008105876363305,
+      "p_two_sided": 0.201621175272661
+     },
+     "D2": {
+      "mean_pp": -0.6942141012346993,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.5903538375130722,
+      "se": 0.011759288364401073,
+      "p_one_sided": 0.7199749027289464,
+      "p_two_sided": 0.5600501945421074
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "D3",
+   "mean_spearman": -0.193409714293037,
+   "ic_series_correlation": -0.42722200262339494,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.1369725758351024,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.364292543865483,
+      "se": 0.01566359491916863,
+      "p_one_sided": 0.09208459933918006,
+      "p_two_sided": 0.18416919867836012
+     },
+     "D3": {
+      "mean_pp": -1.9882354094416619,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.9007813738756032,
+      "se": 0.022072341492667617,
+      "p_one_sided": 0.8120134766444737,
+      "p_two_sided": 0.3759730467110527
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "E1",
+   "mean_spearman": 0.1531139527057817,
+   "ic_series_correlation": 0.41087449398333165,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.1881360321880656,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.3715741818691358,
+      "se": 0.015953464720414513,
+      "p_one_sided": 0.09095871166616143,
+      "p_two_sided": 0.18191742333232286
+     },
+     "E1": {
+      "mean_pp": -0.25602302356404244,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.20411747277498982,
+      "se": 0.012542925408755724,
+      "p_one_sided": 0.5800744849508459,
+      "p_two_sided": 0.8398510300983082
+     }
+    }
+   }
+  },
+  {
+   "a": "A2",
+   "b": "F1",
+   "mean_spearman": 0.062382257556321145,
+   "ic_series_correlation": 0.1878337538655984,
+   "fama_macbeth": {
+    "factors": [
+     "A2",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A2": {
+      "mean_pp": 2.2892562312330256,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.546396472899481,
+      "se": 0.014803811773708256,
+      "p_one_sided": 0.06704773843203815,
+      "p_two_sided": 0.1340954768640763
+     },
+     "F1": {
+      "mean_pp": -1.546734997967839,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.4374916838590151,
+      "se": 0.03535461484260546,
+      "p_one_sided": 0.6673162514235254,
+      "p_two_sided": 0.6653674971529493
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "B1",
+   "mean_spearman": 0.08879074313748243,
+   "ic_series_correlation": 0.11375735269538206,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "B1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 0.515015626541872,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.32033023763300605,
+      "se": 0.016077646317358026,
+      "p_one_sided": 0.3756391366432912,
+      "p_two_sided": 0.7512782732865824
+     },
+     "B1": {
+      "mean_pp": 0.2193283112948181,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.12822480457951446,
+      "se": 0.017104983081398167,
+      "p_one_sided": 0.44947887470168857,
+      "p_two_sided": 0.8989577494033771
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "B2",
+   "mean_spearman": 0.013448039266208266,
+   "ic_series_correlation": -0.10842705513628426,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "B2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 0.9736902132677966,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.6214389392220051,
+      "se": 0.015668316737389897,
+      "p_one_sided": 0.2698609082084285,
+      "p_two_sided": 0.539721816416857
+     },
+     "B2": {
+      "mean_pp": 1.3692474850949383,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.6735989766382742,
+      "se": 0.020327339152568676,
+      "p_one_sided": 0.25325537817795923,
+      "p_two_sided": 0.5065107563559185
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "B3",
+   "mean_spearman": 0.054120653538718776,
+   "ic_series_correlation": -0.059157799829804465,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "B3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 0.7115064752066245,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.4239103595997508,
+      "se": 0.016784361577726413,
+      "p_one_sided": 0.3375589465210743,
+      "p_two_sided": 0.6751178930421486
+     },
+     "B3": {
+      "mean_pp": -0.0012863046509873906,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.0008195803357464458,
+      "se": 0.015694674394742137,
+      "p_one_sided": 0.5003238371466066,
+      "p_two_sided": 0.9993523257067868
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "C1",
+   "mean_spearman": -0.05217458616773156,
+   "ic_series_correlation": 0.06083469491790829,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "C1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 0.38366115913605525,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.21719291961165382,
+      "se": 0.01766453343976639,
+      "p_one_sided": 0.41487668738666306,
+      "p_two_sided": 0.8297533747733261
+     },
+     "C1": {
+      "mean_pp": -0.3210405954924959,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.17284509522619926,
+      "se": 0.018573890978645115,
+      "p_one_sided": 0.5679441433845448,
+      "p_two_sided": 0.8641117132309104
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "C2",
+   "mean_spearman": -0.0743066442575601,
+   "ic_series_correlation": 0.09215924378309734,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "C2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 0.7292315517900448,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.46299566345875925,
+      "se": 0.01575028902738309,
+      "p_one_sided": 0.3236097649104417,
+      "p_two_sided": 0.6472195298208834
+     },
+     "C2": {
+      "mean_pp": 0.44035186692397776,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.2693836065228482,
+      "se": 0.01634664679888858,
+      "p_one_sided": 0.3948804372871532,
+      "p_two_sided": 0.7897608745743064
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "C3",
+   "mean_spearman": 0.07123964548309525,
+   "ic_series_correlation": -0.036685576661948764,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "C3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 0.4946210204629801,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.29090869969746774,
+      "se": 0.017002620443368116,
+      "p_one_sided": 0.3867145877778529,
+      "p_two_sided": 0.7734291755557058
+     },
+     "C3": {
+      "mean_pp": 1.217197133942243,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.9599839890977073,
+      "se": 0.012679348278363384,
+      "p_one_sided": 0.17295316071622024,
+      "p_two_sided": 0.3459063214324405
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "D1",
+   "mean_spearman": -0.13792864734217522,
+   "ic_series_correlation": -0.1415349478355983,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "D1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 0.16182681870712914,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.09448522890162404,
+      "se": 0.017127208198396776,
+      "p_one_sided": 0.4627240651734169,
+      "p_two_sided": 0.9254481303468338
+     },
+     "D1": {
+      "mean_pp": -1.6716971585676328,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.3292024453701714,
+      "se": 0.012576693372709523,
+      "p_one_sided": 0.9023360992179443,
+      "p_two_sided": 0.19532780156411123
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "D2",
+   "mean_spearman": -0.03369153133649077,
+   "ic_series_correlation": -0.0693860283645099,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "D2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 0.2667659182184481,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.15844181966644116,
+      "se": 0.016836837571043786,
+      "p_one_sided": 0.4376664494652684,
+      "p_two_sided": 0.8753328989305368
+     },
+     "D2": {
+      "mean_pp": -0.6660260805224248,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.5310072489721577,
+      "se": 0.012542692812793346,
+      "p_one_sided": 0.7000395075536879,
+      "p_two_sided": 0.5999209848926241
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "D3",
+   "mean_spearman": -0.049350868931064176,
+   "ic_series_correlation": -0.21916500768292055,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 0.5479512816811378,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.35706284553163786,
+      "se": 0.015346073906549487,
+      "p_one_sided": 0.36196330904221063,
+      "p_two_sided": 0.7239266180844213
+     },
+     "D3": {
+      "mean_pp": -2.244045475229765,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.9975407292563063,
+      "se": 0.02249577796089351,
+      "p_one_sided": 0.836151961787646,
+      "p_two_sided": 0.3276960764247081
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "E1",
+   "mean_spearman": 0.15295078526134984,
+   "ic_series_correlation": 0.38246231832907657,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 0.6280076702461955,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.4091795266568957,
+      "se": 0.015347973916905944,
+      "p_one_sided": 0.34287957483955567,
+      "p_two_sided": 0.6857591496791113
+     },
+     "E1": {
+      "mean_pp": -0.03797141718417193,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.02762675044904341,
+      "se": 0.01374443847610992,
+      "p_one_sided": 0.5109145949575253,
+      "p_two_sided": 0.9781708100849493
+     }
+    }
+   }
+  },
+  {
+   "a": "A3",
+   "b": "F1",
+   "mean_spearman": 0.07841234150867973,
+   "ic_series_correlation": 0.32420628010888547,
+   "fama_macbeth": {
+    "factors": [
+     "A3",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "A3": {
+      "mean_pp": 1.2381150956496378,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.9331805409790461,
+      "se": 0.013267690883809791,
+      "p_one_sided": 0.1796562929942207,
+      "p_two_sided": 0.3593125859884414
+     },
+     "F1": {
+      "mean_pp": -1.6097082931364124,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.44087632427650525,
+      "se": 0.03651156128145472,
+      "p_one_sided": 0.6685266077711205,
+      "p_two_sided": 0.662946784457759
+     }
+    }
+   }
+  },
+  {
+   "a": "B1",
+   "b": "B2",
+   "mean_spearman": -0.42934997820117593,
+   "ic_series_correlation": -0.9049121762397501,
+   "fama_macbeth": {
+    "factors": [
+     "B1",
+     "B2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B1": {
+      "mean_pp": 0.9808380643348433,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.8210019870065839,
+      "se": 0.011946841540676777,
+      "p_one_sided": 0.20955480568193935,
+      "p_two_sided": 0.4191096113638787
+     },
+     "B2": {
+      "mean_pp": 2.0390831010453665,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.1763717371559035,
+      "se": 0.01733366279247092,
+      "p_one_sided": 0.1250525122136515,
+      "p_two_sided": 0.250105024427303
+     }
+    }
+   }
+  },
+  {
+   "a": "B1",
+   "b": "B3",
+   "mean_spearman": -0.23101699406247064,
+   "ic_series_correlation": -0.7924785388863835,
+   "fama_macbeth": {
+    "factors": [
+     "B1",
+     "B3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B1": {
+      "mean_pp": 0.14135678931234363,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.085677955220311,
+      "se": 0.01649861845428744,
+      "p_one_sided": 0.4661894036679284,
+      "p_two_sided": 0.9323788073358568
+     },
+     "B3": {
+      "mean_pp": 0.3179780714336047,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.22334129716435913,
+      "se": 0.01423731640636086,
+      "p_one_sided": 0.4125076900902901,
+      "p_two_sided": 0.8250153801805802
+     }
+    }
+   }
+  },
+  {
+   "a": "B1",
+   "b": "C1",
+   "mean_spearman": 0.16386788315255107,
+   "ic_series_correlation": 0.534579121289279,
+   "fama_macbeth": {
+    "factors": [
+     "B1",
+     "C1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B1": {
+      "mean_pp": 1.280509449152985,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.6273443854385266,
+      "se": 0.02041158698276837,
+      "p_one_sided": 0.2679522596512446,
+      "p_two_sided": 0.5359045193024892
+     },
+     "C1": {
+      "mean_pp": -1.0047997056335163,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.5436873805050372,
+      "se": 0.018481203383829636,
+      "p_one_sided": 0.7043557389279804,
+      "p_two_sided": 0.5912885221440393
+     }
+    }
+   }
+  },
+  {
+   "a": "B1",
+   "b": "C2",
+   "mean_spearman": 0.2218816762446732,
+   "ic_series_correlation": 0.6152873590419968,
+   "fama_macbeth": {
+    "factors": [
+     "B1",
+     "C2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B1": {
+      "mean_pp": 0.11009005078344447,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.06715657082620075,
+      "se": 0.016393042323193413,
+      "p_one_sided": 0.47348541586662074,
+      "p_two_sided": 0.9469708317332415
+     },
+     "C2": {
+      "mean_pp": 0.17945756756780348,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.11783079617851888,
+      "se": 0.015230107356307542,
+      "p_one_sided": 0.4535536543590677,
+      "p_two_sided": 0.9071073087181354
+     }
+    }
+   }
+  },
+  {
+   "a": "B1",
+   "b": "C3",
+   "mean_spearman": 0.27992295605665424,
+   "ic_series_correlation": -0.036456411980329256,
+   "fama_macbeth": {
+    "factors": [
+     "B1",
+     "C3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B1": {
+      "mean_pp": -0.33510767427110333,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.16977365364262093,
+      "se": 0.019738496938783913,
+      "p_one_sided": 0.5667488808497374,
+      "p_two_sided": 0.8665022383005253
+     },
+     "C3": {
+      "mean_pp": 1.4288086757484477,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.9596773306573758,
+      "se": 0.014888427913262454,
+      "p_one_sided": 0.17302888573662706,
+      "p_two_sided": 0.3460577714732541
+     }
+    }
+   }
+  },
+  {
+   "a": "B1",
+   "b": "D1",
+   "mean_spearman": -0.029505832476682276,
+   "ic_series_correlation": -0.3167160779794117,
+   "fama_macbeth": {
+    "factors": [
+     "B1",
+     "D1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B1": {
+      "mean_pp": -0.005125771140969853,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.0029098771663165464,
+      "se": 0.01761507736581983,
+      "p_one_sided": 0.5011497653205371,
+      "p_two_sided": 0.9977004693589258
+     },
+     "D1": {
+      "mean_pp": -1.848346804755732,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.4734909011162514,
+      "se": 0.012543998767522125,
+      "p_one_sided": 0.9236881991212269,
+      "p_two_sided": 0.1526236017575462
+     }
+    }
+   }
+  },
+  {
+   "a": "B1",
+   "b": "D2",
+   "mean_spearman": 0.1234447194398724,
+   "ic_series_correlation": -0.3531290070355767,
+   "fama_macbeth": {
+    "factors": [
+     "B1",
+     "D2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B1": {
+      "mean_pp": 0.005356979206655543,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.002795470470821049,
+      "se": 0.019163068480140884,
+      "p_one_sided": 0.4988954395043339,
+      "p_two_sided": 0.9977908790086678
+     },
+     "D2": {
+      "mean_pp": -0.6514906395176577,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.45194437674841265,
+      "se": 0.014415283672847378,
+      "p_one_sided": 0.6724715260255333,
+      "p_two_sided": 0.6550569479489334
+     }
+    }
+   }
+  },
+  {
+   "a": "B1",
+   "b": "D3",
+   "mean_spearman": -0.19176443805209425,
+   "ic_series_correlation": -0.6816855964615065,
+   "fama_macbeth": {
+    "factors": [
+     "B1",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B1": {
+      "mean_pp": -0.13624543445057016,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.0852664721322053,
+      "se": 0.015978781699719228,
+      "p_one_sided": 0.533648624303808,
+      "p_two_sided": 0.932702751392384
+     },
+     "D3": {
+      "mean_pp": -2.156792763222019,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.9604540507813273,
+      "se": 0.02245597029308662,
+      "p_one_sided": 0.8271628710589874,
+      "p_two_sided": 0.3456742578820251
+     }
+    }
+   }
+  },
+  {
+   "a": "B1",
+   "b": "E1",
+   "mean_spearman": 0.2648427825433699,
+   "ic_series_correlation": 0.7148371491190944,
+   "fama_macbeth": {
+    "factors": [
+     "B1",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B1": {
+      "mean_pp": 0.07165113150570651,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.04623408078204713,
+      "se": 0.015497470760471766,
+      "p_one_sided": 0.48173848663595825,
+      "p_two_sided": 0.9634769732719165
+     },
+     "E1": {
+      "mean_pp": -0.2270015245808824,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.18920974892067893,
+      "se": 0.011997348227339315,
+      "p_one_sided": 0.5743011403150713,
+      "p_two_sided": 0.8513977193698573
+     }
+    }
+   }
+  },
+  {
+   "a": "B1",
+   "b": "F1",
+   "mean_spearman": -0.03911311571061168,
+   "ic_series_correlation": 0.14188842219941047,
+   "fama_macbeth": {
+    "factors": [
+     "B1",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B1": {
+      "mean_pp": 0.6031980509436882,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.4038166886196125,
+      "se": 0.014937422546988618,
+      "p_one_sided": 0.3448248709116748,
+      "p_two_sided": 0.6896497418233496
+     },
+     "F1": {
+      "mean_pp": -1.7368075779553016,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.4764378005323319,
+      "se": 0.03645402560449103,
+      "p_one_sided": 0.6811289235294317,
+      "p_two_sided": 0.6377421529411367
+     }
+    }
+   }
+  },
+  {
+   "a": "B2",
+   "b": "B3",
+   "mean_spearman": 0.42924750170814097,
+   "ic_series_correlation": 0.8472839803502897,
+   "fama_macbeth": {
+    "factors": [
+     "B2",
+     "B3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B2": {
+      "mean_pp": 1.6947151173633743,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.896876161823932,
+      "se": 0.018895753834251957,
+      "p_one_sided": 0.18900740109952918,
+      "p_two_sided": 0.37801480219905836
+     },
+     "B3": {
+      "mean_pp": -0.5822461122983682,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.5054290028354795,
+      "se": 0.011519839760519108,
+      "p_one_sided": 0.6912421910386721,
+      "p_two_sided": 0.6175156179226556
+     }
+    }
+   }
+  },
+  {
+   "a": "B2",
+   "b": "C1",
+   "mean_spearman": -0.15161176186144365,
+   "ic_series_correlation": -0.5716486632792671,
+   "fama_macbeth": {
+    "factors": [
+     "B2",
+     "C1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B2": {
+      "mean_pp": 0.5025763558600028,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.22235008068398948,
+      "se": 0.022602931121679205,
+      "p_one_sided": 0.4128893847063881,
+      "p_two_sided": 0.8257787694127762
+     },
+     "C1": {
+      "mean_pp": -0.3115543532760245,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.1705030603311887,
+      "se": 0.01827265461809629,
+      "p_one_sided": 0.5670327910610786,
+      "p_two_sided": 0.8659344178778429
+     }
+    }
+   }
+  },
+  {
+   "a": "B2",
+   "b": "C2",
+   "mean_spearman": -0.18530098748925317,
+   "ic_series_correlation": -0.6634124387407472,
+   "fama_macbeth": {
+    "factors": [
+     "B2",
+     "C2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B2": {
+      "mean_pp": 1.5675594534044868,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.8071433329725664,
+      "se": 0.019421079123969745,
+      "p_one_sided": 0.2134532075506284,
+      "p_two_sided": 0.4269064151012568
+     },
+     "C2": {
+      "mean_pp": 0.7667730968958669,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.535970850045127,
+      "se": 0.014306246260058865,
+      "p_one_sided": 0.2982673205337406,
+      "p_two_sided": 0.5965346410674812
+     }
+    }
+   }
+  },
+  {
+   "a": "B2",
+   "b": "C3",
+   "mean_spearman": 0.02833024046773662,
+   "ic_series_correlation": 0.15837408262833866,
+   "fama_macbeth": {
+    "factors": [
+     "B2",
+     "C3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B2": {
+      "mean_pp": 1.5511521861103064,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.7638869869181707,
+      "se": 0.02030604281358794,
+      "p_one_sided": 0.22590576462230338,
+      "p_two_sided": 0.45181152924460677
+     },
+     "C3": {
+      "mean_pp": 1.0835926929746467,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.8971497469506677,
+      "se": 0.012078169744322862,
+      "p_one_sided": 0.18893576451862631,
+      "p_two_sided": 0.37787152903725263
+     }
+    }
+   }
+  },
+  {
+   "a": "B2",
+   "b": "D1",
+   "mean_spearman": 0.11811982003262912,
+   "ic_series_correlation": 0.3849962393491294,
+   "fama_macbeth": {
+    "factors": [
+     "B2",
+     "D1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B2": {
+      "mean_pp": 1.9680184997337955,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.9573833651140797,
+      "se": 0.020556222005166037,
+      "p_one_sided": 0.17359605755276358,
+      "p_two_sided": 0.34719211510552717
+     },
+     "D1": {
+      "mean_pp": -1.9497868212667975,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.5239153218684713,
+      "se": 0.012794587686644985,
+      "p_one_sided": 0.9301989607819867,
+      "p_two_sided": 0.13960207843602668
+     }
+    }
+   }
+  },
+  {
+   "a": "B2",
+   "b": "D2",
+   "mean_spearman": 0.14677541248272488,
+   "ic_series_correlation": 0.4554357447846821,
+   "fama_macbeth": {
+    "factors": [
+     "B2",
+     "D2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B2": {
+      "mean_pp": 1.7998911189104436,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.8717348393649893,
+      "se": 0.020647231676797096,
+      "p_one_sided": 0.19566598665931162,
+      "p_two_sided": 0.39133197331862324
+     },
+     "D2": {
+      "mean_pp": -0.9161760706706967,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.7236387536954038,
+      "se": 0.01266068277841759,
+      "p_one_sided": 0.7621258266257979,
+      "p_two_sided": 0.47574834674840427
+     }
+    }
+   }
+  },
+  {
+   "a": "B2",
+   "b": "D3",
+   "mean_spearman": 0.22571868024812158,
+   "ic_series_correlation": 0.7636476521659377,
+   "fama_macbeth": {
+    "factors": [
+     "B2",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B2": {
+      "mean_pp": 1.8202975916314375,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.0079722791753267,
+      "se": 0.018059004490884562,
+      "p_one_sided": 0.1613785048237456,
+      "p_two_sided": 0.3227570096474912
+     },
+     "D3": {
+      "mean_pp": -2.708046835958768,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.2905829761922016,
+      "se": 0.02098312844594247,
+      "p_one_sided": 0.8958962094117087,
+      "p_two_sided": 0.20820758117658256
+     }
+    }
+   }
+  },
+  {
+   "a": "B2",
+   "b": "E1",
+   "mean_spearman": -0.29584539155046197,
+   "ic_series_correlation": -0.7082978334486594,
+   "fama_macbeth": {
+    "factors": [
+     "B2",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B2": {
+      "mean_pp": 1.75686027598528,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.9381189624357846,
+      "se": 0.018727478564378123,
+      "p_one_sided": 0.17840844111809245,
+      "p_two_sided": 0.3568168822361849
+     },
+     "E1": {
+      "mean_pp": 0.5103408376047587,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.47658313924475604,
+      "se": 0.010708327584007664,
+      "p_one_sided": 0.31882000992736775,
+      "p_two_sided": 0.6376400198547355
+     }
+    }
+   }
+  },
+  {
+   "a": "B2",
+   "b": "F1",
+   "mean_spearman": 0.08378391808368783,
+   "ic_series_correlation": -0.08131164654607463,
+   "fama_macbeth": {
+    "factors": [
+     "B2",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B2": {
+      "mean_pp": 0.5608088170323181,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.33059029320599054,
+      "se": 0.01696386217495136,
+      "p_one_sided": 0.37180165920713915,
+      "p_two_sided": 0.7436033184142783
+     },
+     "F1": {
+      "mean_pp": -1.6507940998338961,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.4588663319010992,
+      "se": 0.03597548970295116,
+      "p_one_sided": 0.6749283930749648,
+      "p_two_sided": 0.6501432138500703
+     }
+    }
+   }
+  },
+  {
+   "a": "B3",
+   "b": "C1",
+   "mean_spearman": -0.18424215910334185,
+   "ic_series_correlation": -0.5094359211666762,
+   "fama_macbeth": {
+    "factors": [
+     "B3",
+     "C1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B3": {
+      "mean_pp": -0.026824823633257777,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.019049965943136384,
+      "se": 0.014081297422435883,
+      "p_one_sided": 0.5075266567647514,
+      "p_two_sided": 0.9849466864704973
+     },
+     "C1": {
+      "mean_pp": -0.7030003248557183,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.40511135171795576,
+      "se": 0.01735326156313578,
+      "p_one_sided": 0.6556451507244524,
+      "p_two_sided": 0.6887096985510952
+     }
+    }
+   }
+  },
+  {
+   "a": "B3",
+   "b": "C2",
+   "mean_spearman": -0.22668104938425115,
+   "ic_series_correlation": -0.5376921607401332,
+   "fama_macbeth": {
+    "factors": [
+     "B3",
+     "C2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B3": {
+      "mean_pp": 0.26535810035890606,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.1775437219273278,
+      "se": 0.01494607060606302,
+      "p_one_sided": 0.4302286462573936,
+      "p_two_sided": 0.8604572925147872
+     },
+     "C2": {
+      "mean_pp": 0.2062146440394841,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.12999668739690867,
+      "se": 0.015863069141897834,
+      "p_one_sided": 0.44878479019101175,
+      "p_two_sided": 0.8975695803820235
+     }
+    }
+   }
+  },
+  {
+   "a": "B3",
+   "b": "C3",
+   "mean_spearman": 0.09032852927396232,
+   "ic_series_correlation": 0.13366614728786125,
+   "fama_macbeth": {
+    "factors": [
+     "B3",
+     "C3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B3": {
+      "mean_pp": -0.1160050843290241,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.07368565235018674,
+      "se": 0.015743239101381194,
+      "p_one_sided": 0.5290877531105727,
+      "p_two_sided": 0.9418244937788548
+     },
+     "C3": {
+      "mean_pp": 1.205445611044385,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.9521113249694506,
+      "se": 0.012660763289241025,
+      "p_one_sided": 0.17490428453991902,
+      "p_two_sided": 0.34980856907983804
+     }
+    }
+   }
+  },
+  {
+   "a": "B3",
+   "b": "D1",
+   "mean_spearman": 0.06305742107438557,
+   "ic_series_correlation": 0.4847891976303414,
+   "fama_macbeth": {
+    "factors": [
+     "B3",
+     "D1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B3": {
+      "mean_pp": 0.2714205852188641,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.17540603582119266,
+      "se": 0.015473845238458486,
+      "p_one_sided": 0.4310597599474281,
+      "p_two_sided": 0.8621195198948562
+     },
+     "D1": {
+      "mean_pp": -2.0662883090543915,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.7401785687949294,
+      "se": 0.01187400158872944,
+      "p_one_sided": 0.9531733684604795,
+      "p_two_sided": 0.09365326307904105
+     }
+    }
+   }
+  },
+  {
+   "a": "B3",
+   "b": "D2",
+   "mean_spearman": 0.21327355549519236,
+   "ic_series_correlation": 0.5136135247073125,
+   "fama_macbeth": {
+    "factors": [
+     "B3",
+     "D2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B3": {
+      "mean_pp": 0.2240884024655873,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.14276242067399883,
+      "se": 0.015696595883401148,
+      "p_one_sided": 0.443789217179012,
+      "p_two_sided": 0.887578434358024
+     },
+     "D2": {
+      "mean_pp": -0.8859199957561615,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.7246686300219559,
+      "se": 0.012225173811226243,
+      "p_one_sided": 0.7624366012780015,
+      "p_two_sided": 0.475126797443997
+     }
+    }
+   }
+  },
+  {
+   "a": "B3",
+   "b": "D3",
+   "mean_spearman": 0.1974002520682464,
+   "ic_series_correlation": 0.6916206076898525,
+   "fama_macbeth": {
+    "factors": [
+     "B3",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B3": {
+      "mean_pp": 0.27104941678262934,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.19865884568914205,
+      "se": 0.013643964145788041,
+      "p_one_sided": 0.422037445414466,
+      "p_two_sided": 0.844074890828932
+     },
+     "D3": {
+      "mean_pp": -2.267742672587765,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.0251740009530639,
+      "se": 0.022120563635827033,
+      "p_one_sided": 0.8426374080980303,
+      "p_two_sided": 0.3147251838039392
+     }
+    }
+   }
+  },
+  {
+   "a": "B3",
+   "b": "E1",
+   "mean_spearman": -0.14548887842907587,
+   "ic_series_correlation": -0.5605545297592447,
+   "fama_macbeth": {
+    "factors": [
+     "B3",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B3": {
+      "mean_pp": 0.30232441390234627,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.200238142503213,
+      "se": 0.015098243028173074,
+      "p_one_sided": 0.42142617205386457,
+      "p_two_sided": 0.8428523441077291
+     },
+     "E1": {
+      "mean_pp": 0.14040326357437746,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.09795536141463378,
+      "se": 0.014333392429646255,
+      "p_one_sided": 0.4613595020073147,
+      "p_two_sided": 0.9227190040146294
+     }
+    }
+   }
+  },
+  {
+   "a": "B3",
+   "b": "F1",
+   "mean_spearman": 0.03641436908972789,
+   "ic_series_correlation": -0.0448929864107651,
+   "fama_macbeth": {
+    "factors": [
+     "B3",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "B3": {
+      "mean_pp": -0.5127715746309955,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.33559678702771634,
+      "se": 0.015279394632244994,
+      "p_one_sided": 0.6300660199636505,
+      "p_two_sided": 0.7398679600726988
+     },
+     "F1": {
+      "mean_pp": -1.7350558270252212,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.46526372820391976,
+      "se": 0.03729187817247525,
+      "p_one_sided": 0.6771919399169468,
+      "p_two_sided": 0.6456161201661064
+     }
+    }
+   }
+  },
+  {
+   "a": "C1",
+   "b": "C2",
+   "mean_spearman": 0.5969734452148898,
+   "ic_series_correlation": 0.6816964594692138,
+   "fama_macbeth": {
+    "factors": [
+     "C1",
+     "C2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C1": {
+      "mean_pp": -0.7605119538585187,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.35554506824685983,
+      "se": 0.021390029613080855,
+      "p_one_sided": 0.6374751451487556,
+      "p_two_sided": 0.7250497097024888
+     },
+     "C2": {
+      "mean_pp": 0.035415747460896374,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.019519835387316907,
+      "se": 0.018143466252747143,
+      "p_one_sided": 0.492287721631589,
+      "p_two_sided": 0.984575443263178
+     }
+    }
+   }
+  },
+  {
+   "a": "C1",
+   "b": "C3",
+   "mean_spearman": 0.10075495074407766,
+   "ic_series_correlation": -0.06669137677726954,
+   "fama_macbeth": {
+    "factors": [
+     "C1",
+     "C3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C1": {
+      "mean_pp": -0.7207197592094534,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.38346811518357826,
+      "se": 0.01879477668865434,
+      "p_one_sided": 0.6477547789087732,
+      "p_two_sided": 0.7044904421824535
+     },
+     "C3": {
+      "mean_pp": 2.8123850727515483,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 2.6085249367566097,
+      "se": 0.010781514997699866,
+      "p_one_sided": 0.007437241014681678,
+      "p_two_sided": 0.014874482029363357
+     }
+    }
+   }
+  },
+  {
+   "a": "C1",
+   "b": "D1",
+   "mean_spearman": 0.062301218254695666,
+   "ic_series_correlation": -0.30911693235976967,
+   "fama_macbeth": {
+    "factors": [
+     "C1",
+     "D1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C1": {
+      "mean_pp": -0.43034798182094763,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.22847852661391932,
+      "se": 0.01883537977064012,
+      "p_one_sided": 0.5894691272978456,
+      "p_two_sided": 0.8210617454043087
+     },
+     "D1": {
+      "mean_pp": -2.3863624775176024,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.58170683094043,
+      "se": 0.015087261626724791,
+      "p_one_sided": 0.9370967423288633,
+      "p_two_sided": 0.12580651534227338
+     }
+    }
+   }
+  },
+  {
+   "a": "C1",
+   "b": "D2",
+   "mean_spearman": -0.03607763324803181,
+   "ic_series_correlation": -0.3638537407575195,
+   "fama_macbeth": {
+    "factors": [
+     "C1",
+     "D2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C1": {
+      "mean_pp": -0.7006248097779536,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.3748712731139762,
+      "se": 0.018689743920840128,
+      "p_one_sided": 0.644601645427715,
+      "p_two_sided": 0.7107967091445699
+     },
+     "D2": {
+      "mean_pp": -1.6342099708609221,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.042816201986987,
+      "se": 0.01567112179257563,
+      "p_one_sided": 0.8466833767029207,
+      "p_two_sided": 0.3066332465941587
+     }
+    }
+   }
+  },
+  {
+   "a": "C1",
+   "b": "D3",
+   "mean_spearman": -0.5345679052902291,
+   "ic_series_correlation": -0.7224059283610765,
+   "fama_macbeth": {
+    "factors": [
+     "C1",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C1": {
+      "mean_pp": -2.3728535111519866,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.171811583604383,
+      "se": 0.020249445767154057,
+      "p_one_sided": 0.8740504172008554,
+      "p_two_sided": 0.25189916559828907
+     },
+     "D3": {
+      "mean_pp": -3.5716874105527165,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.4411291628218859,
+      "se": 0.024783950687383,
+      "p_one_sided": 0.9192578315775359,
+      "p_two_sided": 0.16148433684492824
+     }
+    }
+   }
+  },
+  {
+   "a": "C1",
+   "b": "E1",
+   "mean_spearman": 0.09996571276971576,
+   "ic_series_correlation": 0.5956738575371412,
+   "fama_macbeth": {
+    "factors": [
+     "C1",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C1": {
+      "mean_pp": -0.627043974762625,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.33404559995122013,
+      "se": 0.018771208926391805,
+      "p_one_sided": 0.6294876921987763,
+      "p_two_sided": 0.7410246156024474
+     },
+     "E1": {
+      "mean_pp": 0.34953983232175534,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.22820893199866427,
+      "se": 0.015316658697819995,
+      "p_one_sided": 0.4106345540075872,
+      "p_two_sided": 0.8212691080151744
+     }
+    }
+   }
+  },
+  {
+   "a": "C1",
+   "b": "F1",
+   "mean_spearman": -0.060906146110670405,
+   "ic_series_correlation": 0.24743371330423836,
+   "fama_macbeth": {
+    "factors": [
+     "C1",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C1": {
+      "mean_pp": -0.14277077793278573,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.07144032444082454,
+      "se": 0.019984620597719376,
+      "p_one_sided": 0.5282029886979713,
+      "p_two_sided": 0.9435940226040573
+     },
+     "F1": {
+      "mean_pp": -2.7609677050814465,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.7152529633704278,
+      "se": 0.038601276002704916,
+      "p_one_sided": 0.7595865711641236,
+      "p_two_sided": 0.4808268576717528
+     }
+    }
+   }
+  },
+  {
+   "a": "C2",
+   "b": "C3",
+   "mean_spearman": -0.1537132937999997,
+   "ic_series_correlation": -0.08610048051731188,
+   "fama_macbeth": {
+    "factors": [
+     "C2",
+     "C3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C2": {
+      "mean_pp": 0.37563070298192236,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.2246895290287297,
+      "se": 0.016717766270892522,
+      "p_one_sided": 0.4119886577143649,
+      "p_two_sided": 0.8239773154287298
+     },
+     "C3": {
+      "mean_pp": 1.3347691580841785,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.0703479850149484,
+      "se": 0.01247042248662277,
+      "p_one_sided": 0.14714943294305155,
+      "p_two_sided": 0.2942988658861031
+     }
+    }
+   }
+  },
+  {
+   "a": "C2",
+   "b": "D1",
+   "mean_spearman": 0.40846094078582806,
+   "ic_series_correlation": -0.08142191717729545,
+   "fama_macbeth": {
+    "factors": [
+     "C2",
+     "D1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C2": {
+      "mean_pp": 1.1685784536346115,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.5125559118323114,
+      "se": 0.022799043512289553,
+      "p_one_sided": 0.30629458399654486,
+      "p_two_sided": 0.6125891679930897
+     },
+     "D1": {
+      "mean_pp": -2.4662474415212006,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.312812668319317,
+      "se": 0.01878598143540562,
+      "p_one_sided": 0.8996418013970512,
+      "p_two_sided": 0.20071639720589762
+     }
+    }
+   }
+  },
+  {
+   "a": "C2",
+   "b": "D2",
+   "mean_spearman": 0.10187725450878601,
+   "ic_series_correlation": -0.19451962593368347,
+   "fama_macbeth": {
+    "factors": [
+     "C2",
+     "D2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C2": {
+      "mean_pp": 0.2082831295976837,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.11906978587819342,
+      "se": 0.017492525753825927,
+      "p_one_sided": 0.45306765035440366,
+      "p_two_sided": 0.9061353007088073
+     },
+     "D2": {
+      "mean_pp": -0.9670374393179235,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.7223796567712286,
+      "se": 0.013386831014043574,
+      "p_one_sided": 0.7617455621243909,
+      "p_two_sided": 0.47650887575121825
+     }
+    }
+   }
+  },
+  {
+   "a": "C2",
+   "b": "D3",
+   "mean_spearman": -0.5652242016330178,
+   "ic_series_correlation": -0.7693738656697403,
+   "fama_macbeth": {
+    "factors": [
+     "C2",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C2": {
+      "mean_pp": -1.5567335795734814,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.1501541914711804,
+      "se": 0.013534998968983792,
+      "p_one_sided": 0.869725125685515,
+      "p_two_sided": 0.26054974862896996
+     },
+     "D3": {
+      "mean_pp": -3.0274362944206783,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.2473796793813916,
+      "se": 0.024270367270389264,
+      "p_one_sided": 0.888311271706679,
+      "p_two_sided": 0.2233774565866421
+     }
+    }
+   }
+  },
+  {
+   "a": "C2",
+   "b": "E1",
+   "mean_spearman": 0.20239358324383913,
+   "ic_series_correlation": 0.5588795890454795,
+   "fama_macbeth": {
+    "factors": [
+     "C2",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C2": {
+      "mean_pp": 0.16570313111966992,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.10372113285946634,
+      "se": 0.015975831207337865,
+      "p_one_sided": 0.4590932954852214,
+      "p_two_sided": 0.9181865909704428
+     },
+     "E1": {
+      "mean_pp": 0.09409156071559323,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.06886479624676113,
+      "se": 0.013663230829644482,
+      "p_one_sided": 0.47281207128699004,
+      "p_two_sided": 0.9456241425739801
+     }
+    }
+   }
+  },
+  {
+   "a": "C2",
+   "b": "F1",
+   "mean_spearman": 0.08696748291469376,
+   "ic_series_correlation": 0.0051411722773668225,
+   "fama_macbeth": {
+    "factors": [
+     "C2",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C2": {
+      "mean_pp": 0.7160650540447521,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.458518656718355,
+      "se": 0.015616922966006919,
+      "p_one_sided": 0.32519481951339013,
+      "p_two_sided": 0.6503896390267803
+     },
+     "F1": {
+      "mean_pp": -1.8030535808426427,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.483538247312128,
+      "se": 0.037288747909092625,
+      "p_one_sided": 0.6836194811748051,
+      "p_two_sided": 0.6327610376503898
+     }
+    }
+   }
+  },
+  {
+   "a": "C3",
+   "b": "D1",
+   "mean_spearman": -0.21022121284309722,
+   "ic_series_correlation": -0.013746190346128763,
+   "fama_macbeth": {
+    "factors": [
+     "C3",
+     "D1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C3": {
+      "mean_pp": 1.0756704144186655,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.7662417784502458,
+      "se": 0.014038263700450415,
+      "p_one_sided": 0.22521685620192916,
+      "p_two_sided": 0.4504337124038583
+     },
+     "D1": {
+      "mean_pp": -1.55048443188272,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.0908791052861633,
+      "se": 0.014213164633637303,
+      "p_one_sided": 0.8573335860852642,
+      "p_two_sided": 0.28533282782947167
+     }
+    }
+   }
+  },
+  {
+   "a": "C3",
+   "b": "D2",
+   "mean_spearman": 0.22218472850076398,
+   "ic_series_correlation": 0.383276129245578,
+   "fama_macbeth": {
+    "factors": [
+     "C3",
+     "D2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C3": {
+      "mean_pp": 1.4781562002059272,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.2570558792077278,
+      "se": 0.01175887424461632,
+      "p_one_sided": 0.10995452591063043,
+      "p_two_sided": 0.21990905182126086
+     },
+     "D2": {
+      "mean_pp": -1.1129676736793743,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.9337034242072599,
+      "se": 0.011919927086315599,
+      "p_one_sided": 0.8204761045429807,
+      "p_two_sided": 0.3590477909140387
+     }
+    }
+   }
+  },
+  {
+   "a": "C3",
+   "b": "D3",
+   "mean_spearman": -0.028405039317274658,
+   "ic_series_correlation": 0.16924654147598656,
+   "fama_macbeth": {
+    "factors": [
+     "C3",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C3": {
+      "mean_pp": 1.311606967402484,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 1.0506100132736327,
+      "se": 0.012484242019696747,
+      "p_one_sided": 0.15155265722387984,
+      "p_two_sided": 0.3031053144477597
+     },
+     "D3": {
+      "mean_pp": -2.1517411275285547,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.911195196924462,
+      "se": 0.023614491546830815,
+      "p_one_sided": 0.8147181436396365,
+      "p_two_sided": 0.37056371272072697
+     }
+    }
+   }
+  },
+  {
+   "a": "C3",
+   "b": "E1",
+   "mean_spearman": -0.11301803984486093,
+   "ic_series_correlation": -0.20899295233376272,
+   "fama_macbeth": {
+    "factors": [
+     "C3",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C3": {
+      "mean_pp": 1.1065707003262681,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.9260099299023882,
+      "se": 0.011949879419143087,
+      "p_one_sided": 0.18147848935864713,
+      "p_two_sided": 0.36295697871729427
+     },
+     "E1": {
+      "mean_pp": 0.03822116254476431,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.02603289084666449,
+      "se": 0.014681874083784845,
+      "p_one_sided": 0.4897149443902481,
+      "p_two_sided": 0.9794298887804962
+     }
+    }
+   }
+  },
+  {
+   "a": "C3",
+   "b": "F1",
+   "mean_spearman": -0.22042904564964955,
+   "ic_series_correlation": -0.49772488694680833,
+   "fama_macbeth": {
+    "factors": [
+     "C3",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "C3": {
+      "mean_pp": 0.8227540140647209,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.8267428951672935,
+      "se": 0.009951751855070187,
+      "p_one_sided": 0.20795296836461813,
+      "p_two_sided": 0.41590593672923626
+     },
+     "F1": {
+      "mean_pp": -1.5934332785680634,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.4238925305170411,
+      "se": 0.03759050145621769,
+      "p_one_sided": 0.6624346342466347,
+      "p_two_sided": 0.6751307315067306
+     }
+    }
+   }
+  },
+  {
+   "a": "D1",
+   "b": "D2",
+   "mean_spearman": 0.4670638112855313,
+   "ic_series_correlation": 0.7041483200286892,
+   "fama_macbeth": {
+    "factors": [
+     "D1",
+     "D2"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "D1": {
+      "mean_pp": -1.720272744203434,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.3974992360968523,
+      "se": 0.01230965069439374,
+      "p_one_sided": 0.9129622341391248,
+      "p_two_sided": 0.1740755317217504
+     },
+     "D2": {
+      "mean_pp": -0.09357816736533671,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.07359068200947384,
+      "se": 0.012716034803603225,
+      "p_one_sided": 0.5290503333915795,
+      "p_two_sided": 0.9418993332168412
+     }
+    }
+   }
+  },
+  {
+   "a": "D1",
+   "b": "D3",
+   "mean_spearman": 0.17618750608959363,
+   "ic_series_correlation": 0.6044436456273785,
+   "fama_macbeth": {
+    "factors": [
+     "D1",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "D1": {
+      "mean_pp": -1.4638288112541464,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.439813201769608,
+      "se": 0.010166796702898835,
+      "p_one_sided": 0.9190734104984442,
+      "p_two_sided": 0.16185317900311158
+     },
+     "D3": {
+      "mean_pp": -1.880113049240031,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.8313894271480909,
+      "se": 0.022614108236730518,
+      "p_one_sided": 0.7933378955668821,
+      "p_two_sided": 0.4133242088662359
+     }
+    }
+   }
+  },
+  {
+   "a": "D1",
+   "b": "E1",
+   "mean_spearman": -0.004960732677031181,
+   "ic_series_correlation": -0.27254544624301696,
+   "fama_macbeth": {
+    "factors": [
+     "D1",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "D1": {
+      "mean_pp": -1.6449192104465795,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.2571851672565566,
+      "se": 0.013084144271572505,
+      "p_one_sided": 0.890068506341142,
+      "p_two_sided": 0.21986298731771592
+     },
+     "E1": {
+      "mean_pp": -0.09169582251188613,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.06058593313772898,
+      "se": 0.015134837042690348,
+      "p_one_sided": 0.5239238548234533,
+      "p_two_sided": 0.9521522903530935
+     }
+    }
+   }
+  },
+  {
+   "a": "D1",
+   "b": "F1",
+   "mean_spearman": 0.0991218726305263,
+   "ic_series_correlation": -0.1385031946859842,
+   "fama_macbeth": {
+    "factors": [
+     "D1",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "D1": {
+      "mean_pp": -1.8409360080447388,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.4283679141127403,
+      "se": 0.01288838813764781,
+      "p_one_sided": 0.9174552249084014,
+      "p_two_sided": 0.16508955018319715
+     },
+     "F1": {
+      "mean_pp": -1.8838571938646982,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.5024026378310632,
+      "se": 0.03749696064490329,
+      "p_one_sided": 0.6901934386846261,
+      "p_two_sided": 0.6196131226307477
+     }
+    }
+   }
+  },
+  {
+   "a": "D2",
+   "b": "D3",
+   "mean_spearman": 0.1599009353875216,
+   "ic_series_correlation": 0.5290370448540741,
+   "fama_macbeth": {
+    "factors": [
+     "D2",
+     "D3"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "D2": {
+      "mean_pp": -0.6378229646046267,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.5701462889376055,
+      "se": 0.01118700545772433,
+      "p_one_sided": 0.7132635799419962,
+      "p_two_sided": 0.5734728401160077
+     },
+     "D3": {
+      "mean_pp": -1.9592111604561135,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.84270044708722,
+      "se": 0.023249200439231926,
+      "p_one_sided": 0.7964591782326191,
+      "p_two_sided": 0.40708164353476173
+     }
+    }
+   }
+  },
+  {
+   "a": "D2",
+   "b": "E1",
+   "mean_spearman": -0.07016809147490782,
+   "ic_series_correlation": -0.37155672343860136,
+   "fama_macbeth": {
+    "factors": [
+     "D2",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "D2": {
+      "mean_pp": -0.6381100542545184,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.4970725796552103,
+      "se": 0.012837361793264425,
+      "p_one_sided": 0.688342381289856,
+      "p_two_sided": 0.6233152374202879
+     },
+     "E1": {
+      "mean_pp": -0.27781638190893465,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.18291686882985364,
+      "se": 0.015188122543654245,
+      "p_one_sided": 0.5718589334776856,
+      "p_two_sided": 0.8562821330446289
+     }
+    }
+   }
+  },
+  {
+   "a": "D2",
+   "b": "F1",
+   "mean_spearman": -0.05456916074793656,
+   "ic_series_correlation": -0.4059066701966441,
+   "fama_macbeth": {
+    "factors": [
+     "D2",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "D2": {
+      "mean_pp": -0.9592842801347445,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.7797039721382861,
+      "se": 0.0123031857527155,
+      "p_one_sided": 0.7786973335095652,
+      "p_two_sided": 0.4426053329808697
+     },
+     "F1": {
+      "mean_pp": -2.1704689371532226,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.5775262582180442,
+      "se": 0.037582168884410544,
+      "p_one_sided": 0.715723954483545,
+      "p_two_sided": 0.56855209103291
+     }
+    }
+   }
+  },
+  {
+   "a": "D3",
+   "b": "E1",
+   "mean_spearman": -0.16890072233237502,
+   "ic_series_correlation": -0.6622669766860573,
+   "fama_macbeth": {
+    "factors": [
+     "D3",
+     "E1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "D3": {
+      "mean_pp": -2.302151073976166,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.0161536645767846,
+      "se": 0.022655540733939914,
+      "p_one_sided": 0.8405402674097884,
+      "p_two_sided": 0.31891946518042336
+     },
+     "E1": {
+      "mean_pp": -0.5031521728642218,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.3765438470347668,
+      "se": 0.013362379357051743,
+      "p_one_sided": 0.6452159390017829,
+      "p_two_sided": 0.7095681219964343
+     }
+    }
+   }
+  },
+  {
+   "a": "D3",
+   "b": "F1",
+   "mean_spearman": -0.04148071936613711,
+   "ic_series_correlation": -0.18540036268819693,
+   "fama_macbeth": {
+    "factors": [
+     "D3",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "D3": {
+      "mean_pp": -2.6315602506637794,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -1.1857020074261402,
+      "se": 0.02219411145618478,
+      "p_one_sided": 0.8767681955448896,
+      "p_two_sided": 0.2464636089102208
+     },
+     "F1": {
+      "mean_pp": -1.9937266253081116,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.534505866561546,
+      "se": 0.037300369369819494,
+      "p_one_sided": 0.701233427018866,
+      "p_two_sided": 0.5975331459622679
+     }
+    }
+   }
+  },
+  {
+   "a": "E1",
+   "b": "F1",
+   "mean_spearman": 0.06300432852666397,
+   "ic_series_correlation": 0.33794764124354437,
+   "fama_macbeth": {
+    "factors": [
+     "E1",
+     "F1"
+    ],
+    "horizon": 6,
+    "cohorts": 162,
+    "slopes": {
+     "E1": {
+      "mean_pp": 0.7084649357601764,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.643469499749757,
+      "se": 0.011010077960737783,
+      "p_one_sided": 0.26277748401795153,
+      "p_two_sided": 0.5255549680359031
+     },
+     "F1": {
+      "mean_pp": -1.6976544327192398,
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.4637250125690767,
+      "se": 0.03660907621338101,
+      "p_one_sided": 0.6766481367649329,
+      "p_two_sided": 0.6467037264701343
+     }
+    }
+   }
+  }
+ ],
+ "cfo_momentum": {
+  "role": "Fama-MacBeth and blends are descriptive and do not enter the decision",
+  "blends": {
+   "K2": {
+    "weights": {
+     "B1": 0.7,
+     "A1": 0.3
+    },
+    "ic": {
+     "n": 162,
+     "mean": 0.004332814076536484,
+     "sd": 0.15456169905340714,
+     "icir": 0.028032909207599526,
+     "positive_share": 0.5,
+     "hac": {
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.15541911510548825,
+      "se": 0.027878257276112112,
+      "p_one_sided": 0.4388456290294463,
+      "p_two_sided": 0.8776912580588926
+     },
+     "ci95": [
+      -0.03881432461338884,
+      0.04840786133409736
+     ]
+    },
+    "q1_excess_pp_year": 1.5622510934741378,
+    "ic_minus_momentum": {
+     "n": 162,
+     "mean": -0.01521130633505892,
+     "sd": 0.11570292771444227,
+     "icir": -0.13146863813680504,
+     "positive_share": 0.4444444444444444,
+     "hac": {
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.7831978049410062,
+      "se": 0.019422049243619496,
+      "p_one_sided": 0.7797064121039573,
+      "p_two_sided": 0.4405871757920854
+     },
+     "ci95": [
+      -0.0444124930202823,
+      0.014604878403932221
+     ]
+    }
+   },
+   "K3": {
+    "weights": {
+     "B1": 0.5,
+     "A1": 0.5
+    },
+    "ic": {
+     "n": 162,
+     "mean": 0.010491199685168503,
+     "sd": 0.16862151887168272,
+     "icir": 0.062217442680919485,
+     "positive_share": 0.5493827160493827,
+     "hac": {
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.35110337797920604,
+      "se": 0.02988065721711695,
+      "p_one_sided": 0.36416998269195877,
+      "p_two_sided": 0.7283399653839175
+     },
+     "ci95": [
+      -0.035241381983423956,
+      0.05471060663871616
+     ]
+    },
+    "q1_excess_pp_year": 1.6554547557614336,
+    "ic_minus_momentum": {
+     "n": 162,
+     "mean": -0.009052920726426902,
+     "sd": 0.07773805892945651,
+     "icir": -0.11645416480802519,
+     "positive_share": 0.41358024691358025,
+     "hac": {
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.6797517523074806,
+      "se": 0.013317980712364359,
+      "p_one_sided": 0.7486652837483306,
+      "p_two_sided": 0.5026694325033387
+     },
+     "ci95": [
+      -0.028964231812415513,
+      0.011472613815264862
+     ]
+    }
+   },
+   "K4": {
+    "weights": {
+     "B1": 0.3,
+     "A1": 0.7
+    },
+    "ic": {
+     "n": 162,
+     "mean": 0.01598263404869044,
+     "sd": 0.1769087397568711,
+     "icir": 0.09034394835809505,
+     "positive_share": 0.5802469135802469,
+     "hac": {
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": 0.5177566323468704,
+      "se": 0.03086900881644891,
+      "p_one_sided": 0.30450291650934025,
+      "p_two_sided": 0.6090058330186805
+     },
+     "ci95": [
+      -0.032080099023183754,
+      0.06015553337215272
+     ]
+    },
+    "q1_excess_pp_year": 1.4697144053699223,
+    "ic_minus_momentum": {
+     "n": 162,
+     "mean": -0.003561486362904966,
+     "sd": 0.03954503290921653,
+     "icir": -0.09006153493615911,
+     "positive_share": 0.41975308641975306,
+     "hac": {
+      "estimator": "hansen_hodrick",
+      "lags": 5,
+      "df": 26,
+      "t": -0.5185072507434741,
+      "se": 0.0068687301051205026,
+      "p_one_sided": 0.6957552661965283,
+      "p_two_sided": 0.6084894676069433
+     },
+     "ci95": [
+      -0.01371501717890046,
+      0.007077885037223182
+     ]
+    }
+   }
+  },
+  "fama_macbeth": {
+   "factors": [
+    "A1",
+    "B1"
+   ],
+   "horizon": 6,
+   "cohorts": 162,
+   "slopes": {
+    "A1": {
+     "mean_pp": 1.102334343078968,
+     "estimator": "hansen_hodrick",
+     "lags": 5,
+     "df": 26,
+     "t": 0.4927482742918914,
+     "se": 0.022371145686163756,
+     "p_one_sided": 0.313163105383801,
+     "p_two_sided": 0.626326210767602
+    },
+    "B1": {
+     "mean_pp": 0.22545401450050853,
+     "estimator": "hansen_hodrick",
+     "lags": 5,
+     "df": 26,
+     "t": 0.15561165898317875,
+     "se": 0.01448824695872432,
+     "p_one_sided": 0.4387704989703354,
+     "p_two_sided": 0.8775409979406708
+    }
+   }
+  }
+ }
+}
