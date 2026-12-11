@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** fd-04 (comando SEC) e fd-05 (evidência externa)
+- **Next step:** fd-07 (datasets v4 e HIST)
 - **Spec:** missão "Phase 2: Factor Discovery & Sustainable Alpha" (resumo abaixo); decisões confirmadas com o utilizador (abaixo).
 
 ## Missão (condensada)
@@ -265,6 +265,7 @@ A priori, com a potência estatística disponível, STOP ou HOLD são mais prov�
 - **Dividendos:** `adj_close` reinveste no ex-date. Não há impostos (fora de âmbito).
 - **Execução:** o preço de execução é o fecho em unidades de retorno total (F20 mantém-se; documentar). Os custos cobrem comissão e spread de forma agregada (10/25/50 pb).
 - **Achados da fd-03:** 52 séries acabam depois da saída do índice sem liquidação registada (o retorno futuro usa o último preço: entram na sensibilidade das liquidações). A base do `close` deteta-se por evento, porque há `crsp-splice` com closes ajustados (sobretudo antes de 1995). A coluna `dividends` ainda tem o valor da cisão em 7 datas (não somar). `available_date < filed_date` é esperado (aceitação depois das 17h30). DF 2013-05-24 cai 50% sem ação registada.
+- **Sensibilidades obrigatórias da fd-05** (lista em `research/factor-discovery/DATA_INTEGRITY.md`): DF 2013-05-24, DXC e FRC (dia anulado), SIVB/SBNY a zero, liquidações não verificadas e 52 séries a −30%/0%, direitos contingentes ao nominal, F17 com Yahoo, setor atual. Congelam-se no protocolo e a decisão GO tem de resistir a todas.
 - **Disponibilidade do SUE:** conta a data do 10-Q, não a do 8-K 2.02 (conservador; limitação documentada).
 
 ## Fases
@@ -494,10 +495,10 @@ A priori, com a potência estatística disponível, STOP ou HOLD são mais prov�
 | fd-01 CI | Done | 8ca4d1a | PR #11; CI verde no GitHub, 177 testes, 1 saltado |
 | fd-02 Prospetivo v2 da auditoria | Done | — | PR #13 |
 | fd-03 Varrimento de integridade | Done | — | 126 liquidações (115 sem classe), 122 movimentos a verificar desde 2013 |
-| fd-04 Comando SEC | Pending | — | o utilizador corre |
-| fd-05 Evidência externa | Pending | — | não espera pela SEC |
+| fd-04 Comando SEC | Done | — | PR #15; o utilizador ainda não correu o comando |
+| fd-05 Evidência externa | Done | — | PR da fd-05; sensibilidades em DATA_INTEGRITY.md |
 | fd-06 Literatura | Done | — | 14 fatores primários mantidos |
-| fd-07 Datasets v4/HIST | Pending | — | depende de fd-05 |
+| fd-07 Datasets v4/HIST | Next | — | aplicar o override da WBA e o setor UNKNOWN |
 | fd-08 Painel e cobertura | Pending | — | |
 | fd-09 Motor de avaliação | Pending | — | só sintético |
 | fd-10 Congelamento | Pending | — | depende de fd-06, 08, 09 |
