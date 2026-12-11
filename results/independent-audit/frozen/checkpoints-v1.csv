@@ -1,0 +1,1169 @@
+table,strategy,label,universe,window,metric,positions,rebalance,fee_pct,value,value_as_written,dossier_line
+V.1,SPY,SPY,benchmark,2013-2025,cagr_pct,,,0.10,14.55,"14,55",920
+V.1,SPY,SPY,benchmark,2013-2025,delta_vs_spy_pp,,,0.10,0,"0,00",920
+V.1,SPY,SPY,benchmark,2013-2025,delta_vs_qqq_pp,,,0.10,-5.01,"−5,01",920
+V.1,SPY,SPY,benchmark,2013-2025,final_nav_usd,,,0.10,58420.54,"58.420,54",920
+V.1,SPY,SPY,benchmark,2013-2025,max_drawdown_pct,,,0.10,-33.72,"−33,72",920
+V.1,SPY,SPY,benchmark,2013-2025,sharpe,,,0.10,0.89,"0,89",920
+V.1,SPY,SPY,benchmark,Y26N,return_pct,,,0.10,8.01,"+8,01",920
+V.1,QQQ,QQQ,benchmark,2013-2025,cagr_pct,,,0.10,19.56,"19,56",921
+V.1,QQQ,QQQ,benchmark,2013-2025,delta_vs_spy_pp,,,0.10,5.01,"+5,01",921
+V.1,QQQ,QQQ,benchmark,2013-2025,delta_vs_qqq_pp,,,0.10,0,"0,00",921
+V.1,QQQ,QQQ,benchmark,2013-2025,final_nav_usd,,,0.10,101880.2,"101.880,20",921
+V.1,QQQ,QQQ,benchmark,2013-2025,max_drawdown_pct,,,0.10,-35.12,"−35,12",921
+V.1,QQQ,QQQ,benchmark,2013-2025,sharpe,,,0.10,0.96,"0,96",921
+V.1,QQQ,QQQ,benchmark,Y26N,return_pct,,,0.10,7.6,"+7,60",921
+V.1,EqualWeight,Equal universo,common34,2013-2025,cagr_pct,,,0.10,14.5,"14,50",922
+V.1,EqualWeight,Equal universo,common34,2013-2025,delta_vs_spy_pp,,,0.10,-0.05,"−0,05",922
+V.1,EqualWeight,Equal universo,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-5.06,"−5,06",922
+V.1,EqualWeight,Equal universo,common34,2013-2025,final_nav_usd,,,0.10,58107.84,"58.107,84",922
+V.1,EqualWeight,Equal universo,common34,2013-2025,max_drawdown_pct,,,0.10,-35.88,"−35,88",922
+V.1,EqualWeight,Equal universo,common34,2013-2025,sharpe,,,0.10,0.88,"0,88",922
+V.1,EqualWeight,Equal universo,common34,Y26N,return_pct,,,0.10,-0.02,"−0,02",922
+V.1,S01,CFO Growth PO5 5/6M,common34,2013-2025,cagr_pct,,,0.10,20.49,"20,49",923
+V.1,S01,CFO Growth PO5 5/6M,common34,2013-2025,delta_vs_spy_pp,,,0.10,5.94,"+5,94",923
+V.1,S01,CFO Growth PO5 5/6M,common34,2013-2025,delta_vs_qqq_pp,,,0.10,0.93,"+0,93",923
+V.1,S01,CFO Growth PO5 5/6M,common34,2013-2025,final_nav_usd,,,0.10,112633.89,"112.633,89",923
+V.1,S01,CFO Growth PO5 5/6M,common34,2013-2025,max_drawdown_pct,,,0.10,-31.73,"−31,73",923
+V.1,S01,CFO Growth PO5 5/6M,common34,2013-2025,sharpe,,,0.10,1.05,"1,05",923
+V.1,S01,CFO Growth PO5 5/6M,common34,Y26N,return_pct,,,0.10,-6.02,"−6,02",923
+V.1,S02,CFO Blend PO5 5/6M,common34,2013-2025,cagr_pct,,,0.10,20.3,"20,30",924
+V.1,S02,CFO Blend PO5 5/6M,common34,2013-2025,delta_vs_spy_pp,,,0.10,5.75,"+5,75",924
+V.1,S02,CFO Blend PO5 5/6M,common34,2013-2025,delta_vs_qqq_pp,,,0.10,0.74,"+0,74",924
+V.1,S02,CFO Blend PO5 5/6M,common34,2013-2025,final_nav_usd,,,0.10,110369.53,"110.369,53",924
+V.1,S02,CFO Blend PO5 5/6M,common34,2013-2025,max_drawdown_pct,,,0.10,-30.21,"−30,21",924
+V.1,S02,CFO Blend PO5 5/6M,common34,2013-2025,sharpe,,,0.10,1.04,"1,04",924
+V.1,S02,CFO Blend PO5 5/6M,common34,Y26N,return_pct,,,0.10,-3.77,"−3,77",924
+V.1,S03,CFO Growth PO5 5/3M,common34,2013-2025,cagr_pct,,,0.10,19.05,"19,05",925
+V.1,S03,CFO Growth PO5 5/3M,common34,2013-2025,delta_vs_spy_pp,,,0.10,4.5,"+4,50",925
+V.1,S03,CFO Growth PO5 5/3M,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-0.51,"−0,51",925
+V.1,S03,CFO Growth PO5 5/3M,common34,2013-2025,final_nav_usd,,,0.10,96426.59,"96.426,59",925
+V.1,S03,CFO Growth PO5 5/3M,common34,2013-2025,max_drawdown_pct,,,0.10,-27.51,"−27,51",925
+V.1,S03,CFO Growth PO5 5/3M,common34,2013-2025,sharpe,,,0.10,0.97,"0,97",925
+V.1,S03,CFO Growth PO5 5/3M,common34,Y26N,return_pct,,,0.10,-2.24,"−2,24",925
+V.1,S06,CFO Blend PO1 5/3M,common34,2013-2025,cagr_pct,,,0.10,18.64,"18,64",926
+V.1,S06,CFO Blend PO1 5/3M,common34,2013-2025,delta_vs_spy_pp,,,0.10,4.09,"+4,09",926
+V.1,S06,CFO Blend PO1 5/3M,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-0.92,"−0,92",926
+V.1,S06,CFO Blend PO1 5/3M,common34,2013-2025,final_nav_usd,,,0.10,92210.02,"92.210,02",926
+V.1,S06,CFO Blend PO1 5/3M,common34,2013-2025,max_drawdown_pct,,,0.10,-28.86,"−28,86",926
+V.1,S06,CFO Blend PO1 5/3M,common34,2013-2025,sharpe,,,0.10,0.97,"0,97",926
+V.1,S06,CFO Blend PO1 5/3M,common34,Y26N,return_pct,,,0.10,0.41,"+0,41",926
+V.1,S04,E3 Portfolio,common34,2013-2025,cagr_pct,,,0.10,18.38,"18,38",927
+V.1,S04,E3 Portfolio,common34,2013-2025,delta_vs_spy_pp,,,0.10,3.83,"+3,83",927
+V.1,S04,E3 Portfolio,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-1.18,"−1,18",927
+V.1,S04,E3 Portfolio,common34,2013-2025,final_nav_usd,,,0.10,89539.17,"89.539,17",927
+V.1,S04,E3 Portfolio,common34,2013-2025,max_drawdown_pct,,,0.10,-29.97,"−29,97",927
+V.1,S04,E3 Portfolio,common34,2013-2025,sharpe,,,0.10,1.02,"1,02",927
+V.1,S04,E3 Portfolio,common34,Y26N,return_pct,,,0.10,0.45,"+0,45",927
+V.1,E2 Consensus 6M,E2 Consensus 6M,common34,2013-2025,cagr_pct,,,0.10,18.23,"18,23",928
+V.1,E2 Consensus 6M,E2 Consensus 6M,common34,2013-2025,delta_vs_spy_pp,,,0.10,3.68,"+3,68",928
+V.1,E2 Consensus 6M,E2 Consensus 6M,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-1.33,"−1,33",928
+V.1,E2 Consensus 6M,E2 Consensus 6M,common34,2013-2025,final_nav_usd,,,0.10,88127.76,"88.127,76",928
+V.1,E2 Consensus 6M,E2 Consensus 6M,common34,2013-2025,max_drawdown_pct,,,0.10,-32.57,"−32,57",928
+V.1,E2 Consensus 6M,E2 Consensus 6M,common34,2013-2025,sharpe,,,0.10,0.98,"0,98",928
+V.1,E2 Consensus 6M,E2 Consensus 6M,common34,Y26N,return_pct,,,0.10,-3.23,"−3,23",928
+V.1,E3+E4,E3+E4,common34,2013-2025,cagr_pct,,,0.10,17.86,"17,86",929
+V.1,E3+E4,E3+E4,common34,2013-2025,delta_vs_spy_pp,,,0.10,3.31,"+3,31",929
+V.1,E3+E4,E3+E4,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-1.7,"−1,70",929
+V.1,E3+E4,E3+E4,common34,2013-2025,final_nav_usd,,,0.10,84554.11,"84.554,11",929
+V.1,E3+E4,E3+E4,common34,2013-2025,max_drawdown_pct,,,0.10,-29.78,"−29,78",929
+V.1,E3+E4,E3+E4,common34,2013-2025,sharpe,,,0.10,0.99,"0,99",929
+V.1,E3+E4,E3+E4,common34,Y26N,return_pct,,,0.10,-2.23,"−2,23",929
+V.1,S10,Multifactor PO6,common34,2013-2025,cagr_pct,,,0.10,17.35,"17,35",930
+V.1,S10,Multifactor PO6,common34,2013-2025,delta_vs_spy_pp,,,0.10,2.8,"+2,80",930
+V.1,S10,Multifactor PO6,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-2.21,"−2,21",930
+V.1,S10,Multifactor PO6,common34,2013-2025,final_nav_usd,,,0.10,79954.39,"79.954,39",930
+V.1,S10,Multifactor PO6,common34,2013-2025,max_drawdown_pct,,,0.10,-35.15,"−35,15",930
+V.1,S10,Multifactor PO6,common34,2013-2025,sharpe,,,0.10,0.9,"0,90",930
+V.1,S10,Multifactor PO6,common34,Y26N,return_pct,,,0.10,0.34,"+0,34",930
+V.1,S11,E4 Temporal,common34,2013-2025,cagr_pct,,,0.10,17.31,"17,31",931
+V.1,S11,E4 Temporal,common34,2013-2025,delta_vs_spy_pp,,,0.10,2.76,"+2,76",931
+V.1,S11,E4 Temporal,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-2.25,"−2,25",931
+V.1,S11,E4 Temporal,common34,2013-2025,final_nav_usd,,,0.10,79569.05,"79.569,05",931
+V.1,S11,E4 Temporal,common34,2013-2025,max_drawdown_pct,,,0.10,-30.96,"−30,96",931
+V.1,S11,E4 Temporal,common34,2013-2025,sharpe,,,0.10,0.94,"0,94",931
+V.1,S11,E4 Temporal,common34,Y26N,return_pct,,,0.10,-4.9,"−4,90",931
+V.1,S08,Cash Quality PO1 5/3M,common34,2013-2025,cagr_pct,,,0.10,17.25,"17,25",932
+V.1,S08,Cash Quality PO1 5/3M,common34,2013-2025,delta_vs_spy_pp,,,0.10,2.7,"+2,70",932
+V.1,S08,Cash Quality PO1 5/3M,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-2.31,"−2,31",932
+V.1,S08,Cash Quality PO1 5/3M,common34,2013-2025,final_nav_usd,,,0.10,79102.86,"79.102,86",932
+V.1,S08,Cash Quality PO1 5/3M,common34,2013-2025,max_drawdown_pct,,,0.10,-43.79,"−43,79",932
+V.1,S08,Cash Quality PO1 5/3M,common34,2013-2025,sharpe,,,0.10,0.81,"0,81",932
+V.1,S08,Cash Quality PO1 5/3M,common34,Y26N,return_pct,,,0.10,3.18,"+3,18",932
+V.1,E1 Score 6M,E1 Score 6M,common34,2013-2025,cagr_pct,,,0.10,17.16,"17,16",933
+V.1,E1 Score 6M,E1 Score 6M,common34,2013-2025,delta_vs_spy_pp,,,0.10,2.61,"+2,61",933
+V.1,E1 Score 6M,E1 Score 6M,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-2.4,"−2,40",933
+V.1,E1 Score 6M,E1 Score 6M,common34,2013-2025,final_nav_usd,,,0.10,78311.7,"78.311,70",933
+V.1,E1 Score 6M,E1 Score 6M,common34,2013-2025,max_drawdown_pct,,,0.10,-28.86,"−28,86",933
+V.1,E1 Score 6M,E1 Score 6M,common34,2013-2025,sharpe,,,0.10,0.97,"0,97",933
+V.1,E1 Score 6M,E1 Score 6M,common34,Y26N,return_pct,,,0.10,-1.51,"−1,51",933
+V.1,CFO Growth PO1 5/3M,CFO Growth PO1 5/3M,common34,2013-2025,cagr_pct,,,0.10,16.95,"16,95",934
+V.1,CFO Growth PO1 5/3M,CFO Growth PO1 5/3M,common34,2013-2025,delta_vs_spy_pp,,,0.10,2.4,"+2,40",934
+V.1,CFO Growth PO1 5/3M,CFO Growth PO1 5/3M,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-2.61,"−2,61",934
+V.1,CFO Growth PO1 5/3M,CFO Growth PO1 5/3M,common34,2013-2025,final_nav_usd,,,0.10,76478.47,"76.478,47",934
+V.1,CFO Growth PO1 5/3M,CFO Growth PO1 5/3M,common34,2013-2025,max_drawdown_pct,,,0.10,-28.25,"−28,25",934
+V.1,CFO Growth PO1 5/3M,CFO Growth PO1 5/3M,common34,2013-2025,sharpe,,,0.10,0.88,"0,88",934
+V.1,CFO Growth PO1 5/3M,CFO Growth PO1 5/3M,common34,Y26N,return_pct,,,0.10,-2.24,"−2,24",934
+V.1,E4 entrada escalonada,E4 entrada escalonada,common34,2013-2025,cagr_pct,,,0.10,16.85,"16,85",935
+V.1,E4 entrada escalonada,E4 entrada escalonada,common34,2013-2025,delta_vs_spy_pp,,,0.10,2.3,"+2,30",935
+V.1,E4 entrada escalonada,E4 entrada escalonada,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-2.71,"−2,71",935
+V.1,E4 entrada escalonada,E4 entrada escalonada,common34,2013-2025,final_nav_usd,,,0.10,75673.91,"75.673,91",935
+V.1,E4 entrada escalonada,E4 entrada escalonada,common34,2013-2025,max_drawdown_pct,,,0.10,-30.93,"−30,93",935
+V.1,E4 entrada escalonada,E4 entrada escalonada,common34,2013-2025,sharpe,,,0.10,0.92,"0,92",935
+V.1,E4 entrada escalonada,E4 entrada escalonada,common34,Y26N,return_pct,,,0.10,3.96,"+3,96",935
+V.1,E1 Score 3M,E1 Score 3M,common34,2013-2025,cagr_pct,,,0.10,16.69,"16,69",936
+V.1,E1 Score 3M,E1 Score 3M,common34,2013-2025,delta_vs_spy_pp,,,0.10,2.14,"+2,14",936
+V.1,E1 Score 3M,E1 Score 3M,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-2.87,"−2,87",936
+V.1,E1 Score 3M,E1 Score 3M,common34,2013-2025,final_nav_usd,,,0.10,74284.45,"74.284,45",936
+V.1,E1 Score 3M,E1 Score 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-32.83,"−32,83",936
+V.1,E1 Score 3M,E1 Score 3M,common34,2013-2025,sharpe,,,0.10,0.91,"0,91",936
+V.1,E1 Score 3M,E1 Score 3M,common34,Y26N,return_pct,,,0.10,-7.69,"−7,69",936
+V.1,S05,E2 Consensus 3M,common34,2013-2025,cagr_pct,,,0.10,16.58,"16,58",937
+V.1,S05,E2 Consensus 3M,common34,2013-2025,delta_vs_spy_pp,,,0.10,2.03,"+2,03",937
+V.1,S05,E2 Consensus 3M,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-2.98,"−2,98",937
+V.1,S05,E2 Consensus 3M,common34,2013-2025,final_nav_usd,,,0.10,73381.88,"73.381,88",937
+V.1,S05,E2 Consensus 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-27.15,"−27,15",937
+V.1,S05,E2 Consensus 3M,common34,2013-2025,sharpe,,,0.10,0.89,"0,89",937
+V.1,S05,E2 Consensus 3M,common34,Y26N,return_pct,,,0.10,9.79,"+9,79",937
+V.1,S07,Profitability híbrido PO1,common34,2013-2025,cagr_pct,,,0.10,16.57,"16,57",938
+V.1,S07,Profitability híbrido PO1,common34,2013-2025,delta_vs_spy_pp,,,0.10,2.02,"+2,02",938
+V.1,S07,Profitability híbrido PO1,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-2.99,"−2,99",938
+V.1,S07,Profitability híbrido PO1,common34,2013-2025,final_nav_usd,,,0.10,73358.37,"73.358,37",938
+V.1,S07,Profitability híbrido PO1,common34,2013-2025,max_drawdown_pct,,,0.10,-32.59,"−32,59",938
+V.1,S07,Profitability híbrido PO1,common34,2013-2025,sharpe,,,0.10,0.93,"0,93",938
+V.1,S07,Profitability híbrido PO1,common34,Y26N,return_pct,,,0.10,7.07,"+7,07",938
+V.1,EqualFactors 25%,EqualFactors 25%,common34,2013-2025,cagr_pct,,,0.10,16.36,"16,36",939
+V.1,EqualFactors 25%,EqualFactors 25%,common34,2013-2025,delta_vs_spy_pp,,,0.10,1.81,"+1,81",939
+V.1,EqualFactors 25%,EqualFactors 25%,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-3.2,"−3,20",939
+V.1,EqualFactors 25%,EqualFactors 25%,common34,2013-2025,final_nav_usd,,,0.10,71602.65,"71.602,65",939
+V.1,EqualFactors 25%,EqualFactors 25%,common34,2013-2025,max_drawdown_pct,,,0.10,-28.3,"−28,30",939
+V.1,EqualFactors 25%,EqualFactors 25%,common34,2013-2025,sharpe,,,0.10,0.88,"0,88",939
+V.1,EqualFactors 25%,EqualFactors 25%,common34,Y26N,return_pct,,,0.10,3.42,"+3,42",939
+V.1,Dynamic Weighting,Dynamic Weighting,common34,2013-2025,cagr_pct,,,0.10,15,"15,00",940
+V.1,Dynamic Weighting,Dynamic Weighting,common34,2013-2025,delta_vs_spy_pp,,,0.10,0.45,"+0,45",940
+V.1,Dynamic Weighting,Dynamic Weighting,common34,2013-2025,delta_vs_qqq_pp,,,0.10,-4.56,"−4,56",940
+V.1,Dynamic Weighting,Dynamic Weighting,common34,2013-2025,final_nav_usd,,,0.10,61442.8,"61.442,80",940
+V.1,Dynamic Weighting,Dynamic Weighting,common34,2013-2025,max_drawdown_pct,,,0.10,-28.09,"−28,09",940
+V.1,Dynamic Weighting,Dynamic Weighting,common34,2013-2025,sharpe,,,0.10,0.83,"0,83",940
+V.1,Dynamic Weighting,Dynamic Weighting,common34,Y26N,return_pct,,,0.10,3.42,"+3,42",940
+v8-results,SPY,SPY,benchmark,2013-2025,final_nav_usd,,,0.10,58420.54,"58420,54",809
+v8-results,SPY,SPY,benchmark,2013-2025,cagr_pct,,,0.10,14.55,"14,55",809
+v8-results,SPY,SPY,benchmark,2013-2025,max_drawdown_pct,,,0.10,-33.72,"-33,72",809
+v8-results,SPY,SPY,benchmark,2013-2025,sharpe,,,0.10,0.89,"0,89",809
+v8-results,SPY,SPY,benchmark,2013-2025,turnover_annual_v8,,,0.10,0.08,"0,08",809
+v8-results,SPY,SPY,benchmark,2013-2025,mean_positions,,,0.10,1,1,809
+v8-results,QQQ,QQQ,benchmark,2013-2025,final_nav_usd,,,0.10,101880.2,"101880,20",810
+v8-results,QQQ,QQQ,benchmark,2013-2025,cagr_pct,,,0.10,19.56,"19,56",810
+v8-results,QQQ,QQQ,benchmark,2013-2025,max_drawdown_pct,,,0.10,-35.12,"-35,12",810
+v8-results,QQQ,QQQ,benchmark,2013-2025,sharpe,,,0.10,0.96,"0,96",810
+v8-results,QQQ,QQQ,benchmark,2013-2025,turnover_annual_v8,,,0.10,0.08,"0,08",810
+v8-results,QQQ,QQQ,benchmark,2013-2025,mean_positions,,,0.10,1,1,810
+v8-results,EqualWeight,Universe,common34,2013-2025,final_nav_usd,,,0.10,58107.84,"58107,84",811
+v8-results,EqualWeight,Universe,common34,2013-2025,cagr_pct,,,0.10,14.5,"14,50",811
+v8-results,EqualWeight,Universe,common34,2013-2025,max_drawdown_pct,,,0.10,-35.88,"-35,88",811
+v8-results,EqualWeight,Universe,common34,2013-2025,sharpe,,,0.10,0.88,"0,88",811
+v8-results,EqualWeight,Universe,common34,2013-2025,turnover_annual_v8,,,0.10,0.58,"0,58",811
+v8-results,EqualWeight,Universe,common34,2013-2025,mean_positions,,,0.10,21.46,"21,46",811
+v8-results,EqualWeight,Universe,common34,2013-2025,mean_max_weight_pct,,,0.10,5.75,"5,75",811
+v8-results,EqualWeight,Universe,common34,2013-2025,mean_max_group_weight_pct,,,0.10,37.23,"37,23",811
+v8-results,S01,CFOGrowth PO5 6M,common34,2013-2025,final_nav_usd,,,0.10,112633.89,"112633,89",812
+v8-results,S01,CFOGrowth PO5 6M,common34,2013-2025,cagr_pct,,,0.10,20.49,"20,49",812
+v8-results,S01,CFOGrowth PO5 6M,common34,2013-2025,max_drawdown_pct,,,0.10,-31.73,"-31,73",812
+v8-results,S01,CFOGrowth PO5 6M,common34,2013-2025,sharpe,,,0.10,1.05,"1,05",812
+v8-results,S01,CFOGrowth PO5 6M,common34,2013-2025,turnover_annual_v8,,,0.10,2.19,"2,19",812
+v8-results,S01,CFOGrowth PO5 6M,common34,2013-2025,mean_positions,,,0.10,5,5,812
+v8-results,S01,CFOGrowth PO5 6M,common34,2013-2025,mean_max_weight_pct,,,0.10,22.32,"22,32",812
+v8-results,S01,CFOGrowth PO5 6M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,41.09,"41,09",812
+v8-results,S02,CFOBlend PO5 6M,common34,2013-2025,final_nav_usd,,,0.10,110369.53,"110369,53",813
+v8-results,S02,CFOBlend PO5 6M,common34,2013-2025,cagr_pct,,,0.10,20.3,"20,30",813
+v8-results,S02,CFOBlend PO5 6M,common34,2013-2025,max_drawdown_pct,,,0.10,-30.21,"-30,21",813
+v8-results,S02,CFOBlend PO5 6M,common34,2013-2025,sharpe,,,0.10,1.04,"1,04",813
+v8-results,S02,CFOBlend PO5 6M,common34,2013-2025,turnover_annual_v8,,,0.10,2.25,"2,25",813
+v8-results,S02,CFOBlend PO5 6M,common34,2013-2025,mean_positions,,,0.10,5,5,813
+v8-results,S02,CFOBlend PO5 6M,common34,2013-2025,mean_max_weight_pct,,,0.10,22.25,"22,25",813
+v8-results,S02,CFOBlend PO5 6M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,40.6,"40,60",813
+v8-results,S06,CFOBlend PO1 3M,common34,2013-2025,final_nav_usd,,,0.10,92210.02,"92210,02",814
+v8-results,S06,CFOBlend PO1 3M,common34,2013-2025,cagr_pct,,,0.10,18.64,"18,64",814
+v8-results,S06,CFOBlend PO1 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-28.86,"-28,86",814
+v8-results,S06,CFOBlend PO1 3M,common34,2013-2025,sharpe,,,0.10,0.97,"0,97",814
+v8-results,S06,CFOBlend PO1 3M,common34,2013-2025,turnover_annual_v8,,,0.10,3.25,"3,25",814
+v8-results,S06,CFOBlend PO1 3M,common34,2013-2025,mean_positions,,,0.10,5,5,814
+v8-results,S06,CFOBlend PO1 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,21.75,"21,75",814
+v8-results,S06,CFOBlend PO1 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,46,"46,00",814
+v8-results,S07,Profitability PO1 3M,common34,2013-2025,final_nav_usd,,,0.10,73358.37,"73358,37",815
+v8-results,S07,Profitability PO1 3M,common34,2013-2025,cagr_pct,,,0.10,16.57,"16,57",815
+v8-results,S07,Profitability PO1 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-32.59,"-32,59",815
+v8-results,S07,Profitability PO1 3M,common34,2013-2025,sharpe,,,0.10,0.93,"0,93",815
+v8-results,S07,Profitability PO1 3M,common34,2013-2025,turnover_annual_v8,,,0.10,0.92,"0,92",815
+v8-results,S07,Profitability PO1 3M,common34,2013-2025,mean_positions,,,0.10,5,5,815
+v8-results,S07,Profitability PO1 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,21.6,"21,60",815
+v8-results,S07,Profitability PO1 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,48.24,"48,24",815
+v8-results,S10,Multifactor PO6 3M,common34,2013-2025,final_nav_usd,,,0.10,79954.39,"79954,39",816
+v8-results,S10,Multifactor PO6 3M,common34,2013-2025,cagr_pct,,,0.10,17.35,"17,35",816
+v8-results,S10,Multifactor PO6 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-35.15,"-35,15",816
+v8-results,S10,Multifactor PO6 3M,common34,2013-2025,sharpe,,,0.10,0.9,"0,90",816
+v8-results,S10,Multifactor PO6 3M,common34,2013-2025,turnover_annual_v8,,,0.10,1.21,"1,21",816
+v8-results,S10,Multifactor PO6 3M,common34,2013-2025,mean_positions,,,0.10,5,5,816
+v8-results,S10,Multifactor PO6 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,21.76,"21,76",816
+v8-results,S10,Multifactor PO6 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,43.68,"43,68",816
+v8-results,E1 3M,E1 3M,common34,2013-2025,final_nav_usd,,,0.10,74284.45,"74284,45",817
+v8-results,E1 3M,E1 3M,common34,2013-2025,cagr_pct,,,0.10,16.69,"16,69",817
+v8-results,E1 3M,E1 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-32.83,"-32,83",817
+v8-results,E1 3M,E1 3M,common34,2013-2025,sharpe,,,0.10,0.91,"0,91",817
+v8-results,E1 3M,E1 3M,common34,2013-2025,turnover_annual_v8,,,0.10,2.85,"2,85",817
+v8-results,E1 3M,E1 3M,common34,2013-2025,mean_positions,,,0.10,5,5,817
+v8-results,E1 3M,E1 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,21.69,"21,69",817
+v8-results,E1 3M,E1 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,45.86,"45,86",817
+v8-results,S05,E2 3M,common34,2013-2025,final_nav_usd,,,0.10,73381.88,"73381,88",818
+v8-results,S05,E2 3M,common34,2013-2025,cagr_pct,,,0.10,16.58,"16,58",818
+v8-results,S05,E2 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-27.15,"-27,15",818
+v8-results,S05,E2 3M,common34,2013-2025,sharpe,,,0.10,0.89,"0,89",818
+v8-results,S05,E2 3M,common34,2013-2025,turnover_annual_v8,,,0.10,3.12,"3,12",818
+v8-results,S05,E2 3M,common34,2013-2025,mean_positions,,,0.10,5,5,818
+v8-results,S05,E2 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,21.7,"21,70",818
+v8-results,S05,E2 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,44.98,"44,98",818
+v8-results,E1 6M,E1 6M,common34,2013-2025,final_nav_usd,,,0.10,78311.7,"78311,70",819
+v8-results,E1 6M,E1 6M,common34,2013-2025,cagr_pct,,,0.10,17.16,"17,16",819
+v8-results,E1 6M,E1 6M,common34,2013-2025,max_drawdown_pct,,,0.10,-28.86,"-28,86",819
+v8-results,E1 6M,E1 6M,common34,2013-2025,sharpe,,,0.10,0.97,"0,97",819
+v8-results,E1 6M,E1 6M,common34,2013-2025,turnover_annual_v8,,,0.10,1.96,"1,96",819
+v8-results,E1 6M,E1 6M,common34,2013-2025,mean_positions,,,0.10,5,5,819
+v8-results,E1 6M,E1 6M,common34,2013-2025,mean_max_weight_pct,,,0.10,22.09,"22,09",819
+v8-results,E1 6M,E1 6M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,45.38,"45,38",819
+v8-results,E2 6M,E2 6M,common34,2013-2025,final_nav_usd,,,0.10,88127.76,"88127,76",820
+v8-results,E2 6M,E2 6M,common34,2013-2025,cagr_pct,,,0.10,18.23,"18,23",820
+v8-results,E2 6M,E2 6M,common34,2013-2025,max_drawdown_pct,,,0.10,-32.57,"-32,57",820
+v8-results,E2 6M,E2 6M,common34,2013-2025,sharpe,,,0.10,0.98,"0,98",820
+v8-results,E2 6M,E2 6M,common34,2013-2025,turnover_annual_v8,,,0.10,2.03,"2,03",820
+v8-results,E2 6M,E2 6M,common34,2013-2025,mean_positions,,,0.10,5,5,820
+v8-results,E2 6M,E2 6M,common34,2013-2025,mean_max_weight_pct,,,0.10,22.17,"22,17",820
+v8-results,E2 6M,E2 6M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,47.34,"47,34",820
+v8-results,S04,E3,common34,2013-2025,final_nav_usd,,,0.10,89539.17,"89539,17",821
+v8-results,S04,E3,common34,2013-2025,cagr_pct,,,0.10,18.38,"18,38",821
+v8-results,S04,E3,common34,2013-2025,max_drawdown_pct,,,0.10,-29.97,"-29,97",821
+v8-results,S04,E3,common34,2013-2025,sharpe,,,0.10,1.02,"1,02",821
+v8-results,S04,E3,common34,2013-2025,turnover_annual_v8,,,0.10,1.97,"1,97",821
+v8-results,S04,E3,common34,2013-2025,mean_positions,,,0.10,10.08,"10,08",821
+v8-results,S04,E3,common34,2013-2025,mean_max_weight_pct,,,0.10,19.5,"19,50",821
+v8-results,S04,E3,common34,2013-2025,mean_max_group_weight_pct,,,0.10,38.32,"38,32",821
+v8-results,S11,E4,common34,2013-2025,final_nav_usd,,,0.10,79569.05,"79569,05",822
+v8-results,S11,E4,common34,2013-2025,cagr_pct,,,0.10,17.31,"17,31",822
+v8-results,S11,E4,common34,2013-2025,max_drawdown_pct,,,0.10,-30.96,"-30,96",822
+v8-results,S11,E4,common34,2013-2025,sharpe,,,0.10,0.94,"0,94",822
+v8-results,S11,E4,common34,2013-2025,turnover_annual_v8,,,0.10,2.36,"2,36",822
+v8-results,S11,E4,common34,2013-2025,mean_positions,,,0.10,8.39,"8,39",822
+v8-results,S11,E4,common34,2013-2025,mean_max_weight_pct,,,0.10,21.01,"21,01",822
+v8-results,S11,E4,common34,2013-2025,mean_max_group_weight_pct,,,0.10,37.54,"37,54",822
+v8-results,E4_Blend,E4_Blend,common34,2013-2025,final_nav_usd,,,0.10,74677.26,"74677,26",823
+v8-results,E4_Blend,E4_Blend,common34,2013-2025,cagr_pct,,,0.10,16.73,"16,73",823
+v8-results,E4_Blend,E4_Blend,common34,2013-2025,max_drawdown_pct,,,0.10,-32.08,"-32,08",823
+v8-results,E4_Blend,E4_Blend,common34,2013-2025,sharpe,,,0.10,0.91,"0,91",823
+v8-results,E4_Blend,E4_Blend,common34,2013-2025,turnover_annual_v8,,,0.10,2.29,"2,29",823
+v8-results,E4_Blend,E4_Blend,common34,2013-2025,mean_positions,,,0.10,8.76,"8,76",823
+v8-results,E4_Blend,E4_Blend,common34,2013-2025,mean_max_weight_pct,,,0.10,20.7,"20,70",823
+v8-results,E4_Blend,E4_Blend,common34,2013-2025,mean_max_group_weight_pct,,,0.10,36.37,"36,37",823
+v8-results,E4_Staggered,E4_Staggered,common34,2013-2025,final_nav_usd,,,0.10,75673.91,"75673,91",824
+v8-results,E4_Staggered,E4_Staggered,common34,2013-2025,cagr_pct,,,0.10,16.85,"16,85",824
+v8-results,E4_Staggered,E4_Staggered,common34,2013-2025,max_drawdown_pct,,,0.10,-30.93,"-30,93",824
+v8-results,E4_Staggered,E4_Staggered,common34,2013-2025,sharpe,,,0.10,0.92,"0,92",824
+v8-results,E4_Staggered,E4_Staggered,common34,2013-2025,turnover_annual_v8,,,0.10,2.31,"2,31",824
+v8-results,E4_Staggered,E4_Staggered,common34,2013-2025,mean_positions,,,0.10,8.39,"8,39",824
+v8-results,E4_Staggered,E4_Staggered,common34,2013-2025,mean_max_weight_pct,,,0.10,20.69,"20,69",824
+v8-results,E4_Staggered,E4_Staggered,common34,2013-2025,mean_max_group_weight_pct,,,0.10,36.96,"36,96",824
+v8-results,E34,E34,common34,2013-2025,final_nav_usd,,,0.10,84554.11,"84554,11",825
+v8-results,E34,E34,common34,2013-2025,cagr_pct,,,0.10,17.86,"17,86",825
+v8-results,E34,E34,common34,2013-2025,max_drawdown_pct,,,0.10,-29.78,"-29,78",825
+v8-results,E34,E34,common34,2013-2025,sharpe,,,0.10,0.99,"0,99",825
+v8-results,E34,E34,common34,2013-2025,turnover_annual_v8,,,0.10,2.16,"2,16",825
+v8-results,E34,E34,common34,2013-2025,mean_positions,,,0.10,11.48,"11,48",825
+v8-results,E34,E34,common34,2013-2025,mean_max_weight_pct,,,0.10,19.25,"19,25",825
+v8-results,E34,E34,common34,2013-2025,mean_max_group_weight_pct,,,0.10,37.04,"37,04",825
+v8-results,E1 PO5 5 3M,E1 PO5 5 3M,common34,2013-2025,final_nav_usd,,,0.10,74821.61,"74821,61",826
+v8-results,E1 PO5 5 3M,E1 PO5 5 3M,common34,2013-2025,cagr_pct,,,0.10,16.75,"16,75",826
+v8-results,E1 PO5 5 3M,E1 PO5 5 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-30.66,"-30,66",826
+v8-results,E1 PO5 5 3M,E1 PO5 5 3M,common34,2013-2025,sharpe,,,0.10,0.9,"0,90",826
+v8-results,E1 PO5 5 3M,E1 PO5 5 3M,common34,2013-2025,turnover_annual_v8,,,0.10,2.79,"2,79",826
+v8-results,E1 PO5 5 3M,E1 PO5 5 3M,common34,2013-2025,mean_positions,,,0.10,5,5,826
+v8-results,E1 PO5 5 3M,E1 PO5 5 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,21.7,"21,70",826
+v8-results,E1 PO5 5 3M,E1 PO5 5 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,39.95,"39,95",826
+v8-results,E1 PO5 5 6M,E1 PO5 5 6M,common34,2013-2025,final_nav_usd,,,0.10,78164.72,"78164,72",827
+v8-results,E1 PO5 5 6M,E1 PO5 5 6M,common34,2013-2025,cagr_pct,,,0.10,17.15,"17,15",827
+v8-results,E1 PO5 5 6M,E1 PO5 5 6M,common34,2013-2025,max_drawdown_pct,,,0.10,-30.66,"-30,66",827
+v8-results,E1 PO5 5 6M,E1 PO5 5 6M,common34,2013-2025,sharpe,,,0.10,0.95,"0,95",827
+v8-results,E1 PO5 5 6M,E1 PO5 5 6M,common34,2013-2025,turnover_annual_v8,,,0.10,1.91,"1,91",827
+v8-results,E1 PO5 5 6M,E1 PO5 5 6M,common34,2013-2025,mean_positions,,,0.10,5,5,827
+v8-results,E1 PO5 5 6M,E1 PO5 5 6M,common34,2013-2025,mean_max_weight_pct,,,0.10,22.1,"22,10",827
+v8-results,E1 PO5 5 6M,E1 PO5 5 6M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,39.58,"39,58",827
+v8-results,E1 PO5 10 3M,E1 PO5 10 3M,common34,2013-2025,final_nav_usd,,,0.10,67851.51,"67851,51",828
+v8-results,E1 PO5 10 3M,E1 PO5 10 3M,common34,2013-2025,cagr_pct,,,0.10,15.88,"15,88",828
+v8-results,E1 PO5 10 3M,E1 PO5 10 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-34.92,"-34,92",828
+v8-results,E1 PO5 10 3M,E1 PO5 10 3M,common34,2013-2025,sharpe,,,0.10,0.93,"0,93",828
+v8-results,E1 PO5 10 3M,E1 PO5 10 3M,common34,2013-2025,turnover_annual_v8,,,0.10,1.88,"1,88",828
+v8-results,E1 PO5 10 3M,E1 PO5 10 3M,common34,2013-2025,mean_positions,,,0.10,10,10,828
+v8-results,E1 PO5 10 3M,E1 PO5 10 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,11.25,"11,25",828
+v8-results,E1 PO5 10 3M,E1 PO5 10 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,35.89,"35,89",828
+v8-results,E1 PO5 10 6M,E1 PO5 10 6M,common34,2013-2025,final_nav_usd,,,0.10,56409.47,"56409,47",829
+v8-results,E1 PO5 10 6M,E1 PO5 10 6M,common34,2013-2025,cagr_pct,,,0.10,14.24,"14,24",829
+v8-results,E1 PO5 10 6M,E1 PO5 10 6M,common34,2013-2025,max_drawdown_pct,,,0.10,-34.92,"-34,92",829
+v8-results,E1 PO5 10 6M,E1 PO5 10 6M,common34,2013-2025,sharpe,,,0.10,0.86,"0,86",829
+v8-results,E1 PO5 10 6M,E1 PO5 10 6M,common34,2013-2025,turnover_annual_v8,,,0.10,1.34,"1,34",829
+v8-results,E1 PO5 10 6M,E1 PO5 10 6M,common34,2013-2025,mean_positions,,,0.10,10,10,829
+v8-results,E1 PO5 10 6M,E1 PO5 10 6M,common34,2013-2025,mean_max_weight_pct,,,0.10,11.52,"11,52",829
+v8-results,E1 PO5 10 6M,E1 PO5 10 6M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,35.92,"35,92",829
+v8-results,E1 PO1 10 3M,E1 PO1 10 3M,common34,2013-2025,final_nav_usd,,,0.10,69250.28,"69250,28",830
+v8-results,E1 PO1 10 3M,E1 PO1 10 3M,common34,2013-2025,cagr_pct,,,0.10,16.06,"16,06",830
+v8-results,E1 PO1 10 3M,E1 PO1 10 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-34.92,"-34,92",830
+v8-results,E1 PO1 10 3M,E1 PO1 10 3M,common34,2013-2025,sharpe,,,0.10,0.94,"0,94",830
+v8-results,E1 PO1 10 3M,E1 PO1 10 3M,common34,2013-2025,turnover_annual_v8,,,0.10,1.77,"1,77",830
+v8-results,E1 PO1 10 3M,E1 PO1 10 3M,common34,2013-2025,mean_positions,,,0.10,10,10,830
+v8-results,E1 PO1 10 3M,E1 PO1 10 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,11.27,"11,27",830
+v8-results,E1 PO1 10 3M,E1 PO1 10 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,38.85,"38,85",830
+v8-results,E2 PO5 5 3M,E2 PO5 5 3M,common34,2013-2025,final_nav_usd,,,0.10,70951.87,"70951,87",831
+v8-results,E2 PO5 5 3M,E2 PO5 5 3M,common34,2013-2025,cagr_pct,,,0.10,16.28,"16,28",831
+v8-results,E2 PO5 5 3M,E2 PO5 5 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-30.66,"-30,66",831
+v8-results,E2 PO5 5 3M,E2 PO5 5 3M,common34,2013-2025,sharpe,,,0.10,0.87,"0,87",831
+v8-results,E2 PO5 5 3M,E2 PO5 5 3M,common34,2013-2025,turnover_annual_v8,,,0.10,3.09,"3,09",831
+v8-results,E2 PO5 5 3M,E2 PO5 5 3M,common34,2013-2025,mean_positions,,,0.10,5,5,831
+v8-results,E2 PO5 5 3M,E2 PO5 5 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,21.62,"21,62",831
+v8-results,E2 PO5 5 3M,E2 PO5 5 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,39.14,"39,14",831
+v8-results,E2 PO5 5 6M,E2 PO5 5 6M,common34,2013-2025,final_nav_usd,,,0.10,85275.74,"85275,74",832
+v8-results,E2 PO5 5 6M,E2 PO5 5 6M,common34,2013-2025,cagr_pct,,,0.10,17.93,"17,93",832
+v8-results,E2 PO5 5 6M,E2 PO5 5 6M,common34,2013-2025,max_drawdown_pct,,,0.10,-32.57,"-32,57",832
+v8-results,E2 PO5 5 6M,E2 PO5 5 6M,common34,2013-2025,sharpe,,,0.10,0.96,"0,96",832
+v8-results,E2 PO5 5 6M,E2 PO5 5 6M,common34,2013-2025,turnover_annual_v8,,,0.10,2.07,"2,07",832
+v8-results,E2 PO5 5 6M,E2 PO5 5 6M,common34,2013-2025,mean_positions,,,0.10,5,5,832
+v8-results,E2 PO5 5 6M,E2 PO5 5 6M,common34,2013-2025,mean_max_weight_pct,,,0.10,22.02,"22,02",832
+v8-results,E2 PO5 5 6M,E2 PO5 5 6M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,40.22,"40,22",832
+v8-results,E2 PO5 10 3M,E2 PO5 10 3M,common34,2013-2025,final_nav_usd,,,0.10,70527.33,"70527,33",833
+v8-results,E2 PO5 10 3M,E2 PO5 10 3M,common34,2013-2025,cagr_pct,,,0.10,16.22,"16,22",833
+v8-results,E2 PO5 10 3M,E2 PO5 10 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-31.73,"-31,73",833
+v8-results,E2 PO5 10 3M,E2 PO5 10 3M,common34,2013-2025,sharpe,,,0.10,0.95,"0,95",833
+v8-results,E2 PO5 10 3M,E2 PO5 10 3M,common34,2013-2025,turnover_annual_v8,,,0.10,1.94,"1,94",833
+v8-results,E2 PO5 10 3M,E2 PO5 10 3M,common34,2013-2025,mean_positions,,,0.10,10,10,833
+v8-results,E2 PO5 10 3M,E2 PO5 10 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,11.27,"11,27",833
+v8-results,E2 PO5 10 3M,E2 PO5 10 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,35.69,"35,69",833
+v8-results,E2 PO5 10 6M,E2 PO5 10 6M,common34,2013-2025,final_nav_usd,,,0.10,57954.84,"57954,84",834
+v8-results,E2 PO5 10 6M,E2 PO5 10 6M,common34,2013-2025,cagr_pct,,,0.10,14.48,"14,48",834
+v8-results,E2 PO5 10 6M,E2 PO5 10 6M,common34,2013-2025,max_drawdown_pct,,,0.10,-31.73,"-31,73",834
+v8-results,E2 PO5 10 6M,E2 PO5 10 6M,common34,2013-2025,sharpe,,,0.10,0.88,"0,88",834
+v8-results,E2 PO5 10 6M,E2 PO5 10 6M,common34,2013-2025,turnover_annual_v8,,,0.10,1.42,"1,42",834
+v8-results,E2 PO5 10 6M,E2 PO5 10 6M,common34,2013-2025,mean_positions,,,0.10,10,10,834
+v8-results,E2 PO5 10 6M,E2 PO5 10 6M,common34,2013-2025,mean_max_weight_pct,,,0.10,11.56,"11,56",834
+v8-results,E2 PO5 10 6M,E2 PO5 10 6M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,36.11,"36,11",834
+v8-results,E2 PO1 10 3M,E2 PO1 10 3M,common34,2013-2025,final_nav_usd,,,0.10,71535.63,"71535,63",835
+v8-results,E2 PO1 10 3M,E2 PO1 10 3M,common34,2013-2025,cagr_pct,,,0.10,16.35,"16,35",835
+v8-results,E2 PO1 10 3M,E2 PO1 10 3M,common34,2013-2025,max_drawdown_pct,,,0.10,-31.73,"-31,73",835
+v8-results,E2 PO1 10 3M,E2 PO1 10 3M,common34,2013-2025,sharpe,,,0.10,0.96,"0,96",835
+v8-results,E2 PO1 10 3M,E2 PO1 10 3M,common34,2013-2025,turnover_annual_v8,,,0.10,1.8,"1,80",835
+v8-results,E2 PO1 10 3M,E2 PO1 10 3M,common34,2013-2025,mean_positions,,,0.10,10,10,835
+v8-results,E2 PO1 10 3M,E2 PO1 10 3M,common34,2013-2025,mean_max_weight_pct,,,0.10,11.29,"11,29",835
+v8-results,E2 PO1 10 3M,E2 PO1 10 3M,common34,2013-2025,mean_max_group_weight_pct,,,0.10,38.66,"38,66",835
+v8-subperiods,SPY,SPY,benchmark,2013-2016,cagr_pct,,,0.10,13.5,"13,50",840
+v8-subperiods,SPY,SPY,benchmark,2017-2020,cagr_pct,,,0.10,15.67,"15,67",840
+v8-subperiods,SPY,SPY,benchmark,2021-2025,cagr_pct,,,0.10,14.66,"14,66",840
+v8-subperiods,SPY,SPY,benchmark,Y26N,return_pct,,,0.10,8.01,"8,01",840
+v8-subperiods,QQQ,QQQ,benchmark,2013-2016,cagr_pct,,,0.10,16.63,"16,63",841
+v8-subperiods,QQQ,QQQ,benchmark,2017-2020,cagr_pct,,,0.10,28.32,"28,32",841
+v8-subperiods,QQQ,QQQ,benchmark,2021-2025,cagr_pct,,,0.10,15.42,"15,42",841
+v8-subperiods,QQQ,QQQ,benchmark,Y26N,return_pct,,,0.10,7.6,"7,60",841
+v8-subperiods,EqualWeight,Universe,common34,2013-2016,cagr_pct,,,0.10,14.09,"14,09",842
+v8-subperiods,EqualWeight,Universe,common34,2017-2020,cagr_pct,,,0.10,18.18,"18,18",842
+v8-subperiods,EqualWeight,Universe,common34,2021-2025,cagr_pct,,,0.10,12.02,"12,02",842
+v8-subperiods,EqualWeight,Universe,common34,Y26N,return_pct,,,0.10,-0.02,"-0,02",842
+v8-subperiods,S01,CFOGrowth PO5 6M,common34,2013-2016,cagr_pct,,,0.10,14.91,"14,91",843
+v8-subperiods,S01,CFOGrowth PO5 6M,common34,2017-2020,cagr_pct,,,0.10,24.67,"24,67",843
+v8-subperiods,S01,CFOGrowth PO5 6M,common34,2021-2025,cagr_pct,,,0.10,21.97,"21,97",843
+v8-subperiods,S01,CFOGrowth PO5 6M,common34,Y26N,return_pct,,,0.10,-6.02,"-6,02",843
+v8-subperiods,S02,CFOBlend PO5 6M,common34,2013-2016,cagr_pct,,,0.10,14.99,"14,99",844
+v8-subperiods,S02,CFOBlend PO5 6M,common34,2017-2020,cagr_pct,,,0.10,20.37,"20,37",844
+v8-subperiods,S02,CFOBlend PO5 6M,common34,2021-2025,cagr_pct,,,0.10,24.61,"24,61",844
+v8-subperiods,S02,CFOBlend PO5 6M,common34,Y26N,return_pct,,,0.10,-3.77,"-3,77",844
+v8-subperiods,S06,CFOBlend PO1 3M,common34,2013-2016,cagr_pct,,,0.10,18.88,"18,88",845
+v8-subperiods,S06,CFOBlend PO1 3M,common34,2017-2020,cagr_pct,,,0.10,22.38,"22,38",845
+v8-subperiods,S06,CFOBlend PO1 3M,common34,2021-2025,cagr_pct,,,0.10,15.6,"15,60",845
+v8-subperiods,S06,CFOBlend PO1 3M,common34,Y26N,return_pct,,,0.10,0.41,"0,41",845
+v8-subperiods,S07,Profitability PO1 3M,common34,2013-2016,cagr_pct,,,0.10,9.86,"9,86",846
+v8-subperiods,S07,Profitability PO1 3M,common34,2017-2020,cagr_pct,,,0.10,21.63,"21,63",846
+v8-subperiods,S07,Profitability PO1 3M,common34,2021-2025,cagr_pct,,,0.10,18.55,"18,55",846
+v8-subperiods,S07,Profitability PO1 3M,common34,Y26N,return_pct,,,0.10,7.07,"7,07",846
+v8-subperiods,S10,Multifactor PO6 3M,common34,2013-2016,cagr_pct,,,0.10,15.27,"15,27",847
+v8-subperiods,S10,Multifactor PO6 3M,common34,2017-2020,cagr_pct,,,0.10,19.32,"19,32",847
+v8-subperiods,S10,Multifactor PO6 3M,common34,2021-2025,cagr_pct,,,0.10,16.96,"16,96",847
+v8-subperiods,S10,Multifactor PO6 3M,common34,Y26N,return_pct,,,0.10,0.34,"0,34",847
+v8-subperiods,E1 3M,E1 3M,common34,2013-2016,cagr_pct,,,0.10,16.4,"16,40",848
+v8-subperiods,E1 3M,E1 3M,common34,2017-2020,cagr_pct,,,0.10,19.37,"19,37",848
+v8-subperiods,E1 3M,E1 3M,common34,2021-2025,cagr_pct,,,0.10,15.05,"15,05",848
+v8-subperiods,E1 3M,E1 3M,common34,Y26N,return_pct,,,0.10,-7.69,"-7,69",848
+v8-subperiods,S05,E2 3M,common34,2013-2016,cagr_pct,,,0.10,13.38,"13,38",849
+v8-subperiods,S05,E2 3M,common34,2017-2020,cagr_pct,,,0.10,17.26,"17,26",849
+v8-subperiods,S05,E2 3M,common34,2021-2025,cagr_pct,,,0.10,18.89,"18,89",849
+v8-subperiods,S05,E2 3M,common34,Y26N,return_pct,,,0.10,9.79,"9,79",849
+v8-subperiods,E1 6M,E1 6M,common34,2013-2016,cagr_pct,,,0.10,14.81,"14,81",850
+v8-subperiods,E1 6M,E1 6M,common34,2017-2020,cagr_pct,,,0.10,23.96,"23,96",850
+v8-subperiods,E1 6M,E1 6M,common34,2021-2025,cagr_pct,,,0.10,13.98,"13,98",850
+v8-subperiods,E1 6M,E1 6M,common34,Y26N,return_pct,,,0.10,-1.51,"-1,51",850
+v8-subperiods,E2 6M,E2 6M,common34,2013-2016,cagr_pct,,,0.10,13.3,"13,30",851
+v8-subperiods,E2 6M,E2 6M,common34,2017-2020,cagr_pct,,,0.10,21.32,"21,32",851
+v8-subperiods,E2 6M,E2 6M,common34,2021-2025,cagr_pct,,,0.10,19.97,"19,97",851
+v8-subperiods,E2 6M,E2 6M,common34,Y26N,return_pct,,,0.10,-3.23,"-3,23",851
+v8-subperiods,S04,E3,common34,2013-2016,cagr_pct,,,0.10,14.87,"14,87",852
+v8-subperiods,S04,E3,common34,2017-2020,cagr_pct,,,0.10,22.04,"22,04",852
+v8-subperiods,S04,E3,common34,2021-2025,cagr_pct,,,0.10,18.37,"18,37",852
+v8-subperiods,S04,E3,common34,Y26N,return_pct,,,0.10,0.45,"0,45",852
+v8-subperiods,S11,E4,common34,2013-2016,cagr_pct,,,0.10,12.76,"12,76",853
+v8-subperiods,S11,E4,common34,2017-2020,cagr_pct,,,0.10,24,"24,00",853
+v8-subperiods,S11,E4,common34,2021-2025,cagr_pct,,,0.10,17.39,"17,39",853
+v8-subperiods,S11,E4,common34,Y26N,return_pct,,,0.10,-4.9,"-4,90",853
+v8-subperiods,E4_Blend,E4_Blend,common34,2013-2016,cagr_pct,,,0.10,10.53,"10,53",854
+v8-subperiods,E4_Blend,E4_Blend,common34,2017-2020,cagr_pct,,,0.10,23.05,"23,05",854
+v8-subperiods,E4_Blend,E4_Blend,common34,2021-2025,cagr_pct,,,0.10,17.69,"17,69",854
+v8-subperiods,E4_Blend,E4_Blend,common34,Y26N,return_pct,,,0.10,-4.31,"-4,31",854
+v8-subperiods,E4_Staggered,E4_Staggered,common34,2013-2016,cagr_pct,,,0.10,11.22,"11,22",855
+v8-subperiods,E4_Staggered,E4_Staggered,common34,2017-2020,cagr_pct,,,0.10,22.23,"22,23",855
+v8-subperiods,E4_Staggered,E4_Staggered,common34,2021-2025,cagr_pct,,,0.10,14.94,"14,94",855
+v8-subperiods,E4_Staggered,E4_Staggered,common34,Y26N,return_pct,,,0.10,3.96,"3,96",855
+v8-subperiods,E34,E34,common34,2013-2016,cagr_pct,,,0.10,13.83,"13,83",856
+v8-subperiods,E34,E34,common34,2017-2020,cagr_pct,,,0.10,23.03,"23,03",856
+v8-subperiods,E34,E34,common34,2021-2025,cagr_pct,,,0.10,17.88,"17,88",856
+v8-subperiods,E34,E34,common34,Y26N,return_pct,,,0.10,-2.23,"-2,23",856
+v8-costs,E1 3M,E1 3M,common34,2013-2025,cagr_pct,,,0,17.02,"17,02",861
+v8-costs,E1 3M,E1 3M,common34,2013-2025,cagr_pct,,,0.10,16.69,"16,69",861
+v8-costs,E1 3M,E1 3M,common34,2013-2025,cagr_pct,,,0.25,16.19,"16,19",861
+v8-costs,E1 3M,E1 3M,common34,2013-2025,cagr_pct,,,0.50,15.36,"15,36",861
+v8-costs,E1 6M,E1 6M,common34,2013-2025,cagr_pct,,,0,17.39,"17,39",862
+v8-costs,E1 6M,E1 6M,common34,2013-2025,cagr_pct,,,0.10,17.16,"17,16",862
+v8-costs,E1 6M,E1 6M,common34,2013-2025,cagr_pct,,,0.25,16.82,"16,82",862
+v8-costs,E1 6M,E1 6M,common34,2013-2025,cagr_pct,,,0.50,16.24,"16,24",862
+v8-costs,S05,E2 3M,common34,2013-2025,cagr_pct,,,0,16.94,"16,94",863
+v8-costs,S05,E2 3M,common34,2013-2025,cagr_pct,,,0.10,16.58,"16,58",863
+v8-costs,S05,E2 3M,common34,2013-2025,cagr_pct,,,0.25,16.03,"16,03",863
+v8-costs,S05,E2 3M,common34,2013-2025,cagr_pct,,,0.50,15.13,"15,13",863
+v8-costs,E2 6M,E2 6M,common34,2013-2025,cagr_pct,,,0,18.47,"18,47",864
+v8-costs,E2 6M,E2 6M,common34,2013-2025,cagr_pct,,,0.10,18.23,"18,23",864
+v8-costs,E2 6M,E2 6M,common34,2013-2025,cagr_pct,,,0.25,17.87,"17,87",864
+v8-costs,E2 6M,E2 6M,common34,2013-2025,cagr_pct,,,0.50,17.27,"17,27",864
+v8-costs,S04,E3,common34,2013-2025,cagr_pct,,,0,18.61,"18,61",865
+v8-costs,S04,E3,common34,2013-2025,cagr_pct,,,0.10,18.38,"18,38",865
+v8-costs,S04,E3,common34,2013-2025,cagr_pct,,,0.25,18.03,"18,03",865
+v8-costs,S04,E3,common34,2013-2025,cagr_pct,,,0.50,17.45,"17,45",865
+v8-costs,S11,E4,common34,2013-2025,cagr_pct,,,0,17.58,"17,58",866
+v8-costs,S11,E4,common34,2013-2025,cagr_pct,,,0.10,17.31,"17,31",866
+v8-costs,S11,E4,common34,2013-2025,cagr_pct,,,0.25,16.89,"16,89",866
+v8-costs,S11,E4,common34,2013-2025,cagr_pct,,,0.50,16.21,"16,21",866
+v8-costs,E4_Blend,E4_Blend,common34,2013-2025,cagr_pct,,,0,17,"17,00",867
+v8-costs,E4_Blend,E4_Blend,common34,2013-2025,cagr_pct,,,0.10,16.73,"16,73",867
+v8-costs,E4_Blend,E4_Blend,common34,2013-2025,cagr_pct,,,0.25,16.33,"16,33",867
+v8-costs,E4_Blend,E4_Blend,common34,2013-2025,cagr_pct,,,0.50,15.66,"15,66",867
+v8-costs,E4_Staggered,E4_Staggered,common34,2013-2025,cagr_pct,,,0,17.12,"17,12",868
+v8-costs,E4_Staggered,E4_Staggered,common34,2013-2025,cagr_pct,,,0.10,16.85,"16,85",868
+v8-costs,E4_Staggered,E4_Staggered,common34,2013-2025,cagr_pct,,,0.25,16.45,"16,45",868
+v8-costs,E4_Staggered,E4_Staggered,common34,2013-2025,cagr_pct,,,0.50,15.78,"15,78",868
+v8-costs,E34,E34,common34,2013-2025,cagr_pct,,,0,18.11,"18,11",869
+v8-costs,E34,E34,common34,2013-2025,cagr_pct,,,0.10,17.86,"17,86",869
+v8-costs,E34,E34,common34,2013-2025,cagr_pct,,,0.25,17.48,"17,48",869
+v8-costs,E34,E34,common34,2013-2025,cagr_pct,,,0.50,16.85,"16,85",869
+v8-annual,SPY,SPY,benchmark,2013,return_pct,,,0.10,28.872,"28,872",896
+v8-annual,QQQ,QQQ,benchmark,2013,return_pct,,,0.10,32.293,"32,293",896
+v8-annual,S01,CFOGrowth PO5 6M,common34,2013,return_pct,,,0.10,19.109,"19,109",896
+v8-annual,S04,E3,common34,2013,return_pct,,,0.10,36.703,"36,703",896
+v8-annual,S11,E4,common34,2013,return_pct,,,0.10,26.335,"26,335",896
+v8-annual,S05,E2 3M,common34,2013,return_pct,,,0.10,40.531,"40,531",896
+v8-annual,SPY,SPY,benchmark,2014,return_pct,,,0.10,13.464,"13,464",897
+v8-annual,QQQ,QQQ,benchmark,2014,return_pct,,,0.10,19.181,"19,181",897
+v8-annual,S01,CFOGrowth PO5 6M,common34,2014,return_pct,,,0.10,13.223,"13,223",897
+v8-annual,S04,E3,common34,2014,return_pct,,,0.10,10.078,"10,078",897
+v8-annual,S11,E4,common34,2014,return_pct,,,0.10,3.721,"3,721",897
+v8-annual,S05,E2 3M,common34,2014,return_pct,,,0.10,7.345,"7,345",897
+v8-annual,SPY,SPY,benchmark,2015,return_pct,,,0.10,1.234,"1,234",898
+v8-annual,QQQ,QQQ,benchmark,2015,return_pct,,,0.10,9.436,"9,436",898
+v8-annual,S01,CFOGrowth PO5 6M,common34,2015,return_pct,,,0.10,24.079,"24,079",898
+v8-annual,S04,E3,common34,2015,return_pct,,,0.10,14.2,"14,200",898
+v8-annual,S11,E4,common34,2015,return_pct,,,0.10,14.98,"14,980",898
+v8-annual,S05,E2 3M,common34,2015,return_pct,,,0.10,3.544,"3,544",898
+v8-annual,SPY,SPY,benchmark,2016,return_pct,,,0.10,11.998,"11,998",899
+v8-annual,QQQ,QQQ,benchmark,2016,return_pct,,,0.10,7.098,"7,098",899
+v8-annual,S01,CFOGrowth PO5 6M,common34,2016,return_pct,,,0.10,4.087,"4,087",899
+v8-annual,S04,E3,common34,2016,return_pct,,,0.10,1.186,"1,186",899
+v8-annual,S11,E4,common34,2016,return_pct,,,0.10,7.181,"7,181",899
+v8-annual,S05,E2 3M,common34,2016,return_pct,,,0.10,5.697,"5,697",899
+v8-annual,SPY,SPY,benchmark,2017,return_pct,,,0.10,21.705,"21,705",900
+v8-annual,QQQ,QQQ,benchmark,2017,return_pct,,,0.10,32.664,"32,664",900
+v8-annual,S01,CFOGrowth PO5 6M,common34,2017,return_pct,,,0.10,27,"27,000",900
+v8-annual,S04,E3,common34,2017,return_pct,,,0.10,26.225,"26,225",900
+v8-annual,S11,E4,common34,2017,return_pct,,,0.10,25.304,"25,304",900
+v8-annual,S05,E2 3M,common34,2017,return_pct,,,0.10,18.747,"18,747",900
+v8-annual,SPY,SPY,benchmark,2018,return_pct,,,0.10,-4.569,"-4,569",901
+v8-annual,QQQ,QQQ,benchmark,2018,return_pct,,,0.10,-0.126,"-0,126",901
+v8-annual,S01,CFOGrowth PO5 6M,common34,2018,return_pct,,,0.10,0.57,"0,570",901
+v8-annual,S04,E3,common34,2018,return_pct,,,0.10,2.489,"2,489",901
+v8-annual,S11,E4,common34,2018,return_pct,,,0.10,5.091,"5,091",901
+v8-annual,S05,E2 3M,common34,2018,return_pct,,,0.10,-10.974,"-10,974",901
+v8-annual,SPY,SPY,benchmark,2019,return_pct,,,0.10,31.224,"31,224",902
+v8-annual,QQQ,QQQ,benchmark,2019,return_pct,,,0.10,38.962,"38,962",902
+v8-annual,S01,CFOGrowth PO5 6M,common34,2019,return_pct,,,0.10,36.819,"36,819",902
+v8-annual,S04,E3,common34,2019,return_pct,,,0.10,38.071,"38,071",902
+v8-annual,S11,E4,common34,2019,return_pct,,,0.10,37.655,"37,655",902
+v8-annual,S05,E2 3M,common34,2019,return_pct,,,0.10,41.513,"41,513",902
+v8-annual,SPY,SPY,benchmark,2020,return_pct,,,0.10,18.332,"18,332",903
+v8-annual,QQQ,QQQ,benchmark,2020,return_pct,,,0.10,48.406,"48,406",903
+v8-annual,S01,CFOGrowth PO5 6M,common34,2020,return_pct,,,0.10,40.301,"40,301",903
+v8-annual,S04,E3,common34,2020,return_pct,,,0.10,26.567,"26,567",903
+v8-annual,S11,E4,common34,2020,return_pct,,,0.10,31.747,"31,747",903
+v8-annual,S05,E2 3M,common34,2020,return_pct,,,0.10,28.013,"28,013",903
+v8-annual,SPY,SPY,benchmark,2021,return_pct,,,0.10,28.729,"28,729",904
+v8-annual,QQQ,QQQ,benchmark,2021,return_pct,,,0.10,27.42,"27,420",904
+v8-annual,S01,CFOGrowth PO5 6M,common34,2021,return_pct,,,0.10,45.943,"45,943",904
+v8-annual,S04,E3,common34,2021,return_pct,,,0.10,37.073,"37,073",904
+v8-annual,S11,E4,common34,2021,return_pct,,,0.10,35.771,"35,771",904
+v8-annual,S05,E2 3M,common34,2021,return_pct,,,0.10,41.547,"41,547",904
+v8-annual,SPY,SPY,benchmark,2022,return_pct,,,0.10,-18.175,"-18,175",905
+v8-annual,QQQ,QQQ,benchmark,2022,return_pct,,,0.10,-32.577,"-32,577",905
+v8-annual,S01,CFOGrowth PO5 6M,common34,2022,return_pct,,,0.10,-25.178,"-25,178",905
+v8-annual,S04,E3,common34,2022,return_pct,,,0.10,-18.334,"-18,334",905
+v8-annual,S11,E4,common34,2022,return_pct,,,0.10,-23.499,"-23,499",905
+v8-annual,S05,E2 3M,common34,2022,return_pct,,,0.10,-16.901,"-16,901",905
+v8-annual,SPY,SPY,benchmark,2023,return_pct,,,0.10,26.176,"26,176",906
+v8-annual,QQQ,QQQ,benchmark,2023,return_pct,,,0.10,54.856,"54,856",906
+v8-annual,S01,CFOGrowth PO5 6M,common34,2023,return_pct,,,0.10,20.45,"20,450",906
+v8-annual,S04,E3,common34,2023,return_pct,,,0.10,16.608,"16,608",906
+v8-annual,S11,E4,common34,2023,return_pct,,,0.10,16.396,"16,396",906
+v8-annual,S05,E2 3M,common34,2023,return_pct,,,0.10,11.25,"11,250",906
+v8-annual,SPY,SPY,benchmark,2024,return_pct,,,0.10,24.886,"24,886",907
+v8-annual,QQQ,QQQ,benchmark,2024,return_pct,,,0.10,25.578,"25,578",907
+v8-annual,S01,CFOGrowth PO5 6M,common34,2024,return_pct,,,0.10,23.272,"23,272",907
+v8-annual,S04,E3,common34,2024,return_pct,,,0.10,22.31,"22,310",907
+v8-annual,S11,E4,common34,2024,return_pct,,,0.10,18.89,"18,890",907
+v8-annual,S05,E2 3M,common34,2024,return_pct,,,0.10,17.005,"17,005",907
+v8-annual,SPY,SPY,benchmark,2025,return_pct,,,0.10,17.719,"17,719",908
+v8-annual,QQQ,QQQ,benchmark,2025,return_pct,,,0.10,20.773,"20,773",908
+v8-annual,S01,CFOGrowth PO5 6M,common34,2025,return_pct,,,0.10,62.683,"62,683",908
+v8-annual,S04,E3,common34,2025,return_pct,,,0.10,42.664,"42,664",908
+v8-annual,S11,E4,common34,2025,return_pct,,,0.10,43.546,"43,546",908
+v8-annual,S05,E2 3M,common34,2025,return_pct,,,0.10,51.587,"51,587",908
+v7-po-quarterly,S06,CFOBlend PO1,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,18.64,"18,64",734
+v7-po-quarterly,CFOBlend/PO2/N5/3M,CFOBlend PO2,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,18.58,"18,58",734
+v7-po-quarterly,CFOBlend/PO3/N5/3M,CFOBlend PO3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17.79,"17,79",734
+v7-po-quarterly,CFOBlend/PO4/N5/3M,CFOBlend PO4,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17.62,"17,62",734
+v7-po-quarterly,CFOBlend/PO5/N5/3M,CFOBlend PO5,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17.89,"17,89",734
+v7-po-quarterly,CFOBlend/PO6/N5/3M,CFOBlend PO6,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.67,"16,67",734
+v7-po-quarterly,S07,Profitability PO1,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.57,"16,57",735
+v7-po-quarterly,Profitability/PO2/N5/3M,Profitability PO2,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.67,"16,67",735
+v7-po-quarterly,Profitability/PO3/N5/3M,Profitability PO3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.53,"16,53",735
+v7-po-quarterly,Profitability/PO4/N5/3M,Profitability PO4,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.65,"16,65",735
+v7-po-quarterly,Profitability/PO5/N5/3M,Profitability PO5,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,15.14,"15,14",735
+v7-po-quarterly,Profitability/PO6/N5/3M,Profitability PO6,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,13.02,"13,02",735
+v7-po-quarterly,EqualFactors/PO1/N5/3M,EqualFactors PO1,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.36,"16,36",736
+v7-po-quarterly,EqualFactors/PO2/N5/3M,EqualFactors PO2,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.42,"16,42",736
+v7-po-quarterly,EqualFactors/PO3/N5/3M,EqualFactors PO3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,14.95,"14,95",736
+v7-po-quarterly,EqualFactors/PO4/N5/3M,EqualFactors PO4,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,15.03,"15,03",736
+v7-po-quarterly,EqualFactors/PO5/N5/3M,EqualFactors PO5,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,14.68,"14,68",736
+v7-po-quarterly,S10,EqualFactors PO6,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17.35,"17,35",736
+v7-po-quarterly,CFOGrowth/PO1/N5/3M,CFOGrowth PO1,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.95,"16,95",737
+v7-po-quarterly,CFOGrowth/PO2/N5/3M,CFOGrowth PO2,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17,"17,00",737
+v7-po-quarterly,CFOGrowth/PO3/N5/3M,CFOGrowth PO3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,15.43,"15,43",737
+v7-po-quarterly,CFOGrowth/PO4/N5/3M,CFOGrowth PO4,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,15.41,"15,41",737
+v7-po-quarterly,S03,CFOGrowth PO5,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,19.05,"19,05",737
+v7-po-quarterly,CFOGrowth/PO6/N5/3M,CFOGrowth PO6,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,14.15,"14,15",737
+v7-frequency,CFOBlend/PO1/N5/1M,CFOBlend PO1,common34,2013-2025,cagr_pct,5,monthly,0.10,15.41,"15,41",743
+v7-frequency,S06,CFOBlend PO1,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,18.64,"18,64",743
+v7-frequency,CFOBlend/PO1/N5/6M,CFOBlend PO1,common34,2013-2025,cagr_pct,5,1/7,0.10,20.23,"20,23",743
+v7-frequency,CFOBlend/PO1/N5/12M,CFOBlend PO1,common34,2013-2025,cagr_pct,5,1,0.10,16.41,"16,41",743
+v7-frequency,CFOBlend/PO2/N5/1M,CFOBlend PO2,common34,2013-2025,cagr_pct,5,monthly,0.10,15.55,"15,55",743
+v7-frequency,CFOBlend/PO2/N5/3M,CFOBlend PO2,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,18.58,"18,58",743
+v7-frequency,CFOBlend/PO2/N5/6M,CFOBlend PO2,common34,2013-2025,cagr_pct,5,1/7,0.10,20.13,"20,13",743
+v7-frequency,CFOBlend/PO2/N5/12M,CFOBlend PO2,common34,2013-2025,cagr_pct,5,1,0.10,16.53,"16,53",743
+v7-frequency,CFOBlend/PO3/N5/1M,CFOBlend PO3,common34,2013-2025,cagr_pct,5,monthly,0.10,14.7,"14,70",743
+v7-frequency,CFOBlend/PO3/N5/3M,CFOBlend PO3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17.79,"17,79",743
+v7-frequency,CFOBlend/PO3/N5/6M,CFOBlend PO3,common34,2013-2025,cagr_pct,5,1/7,0.10,18.84,"18,84",743
+v7-frequency,CFOBlend/PO3/N5/12M,CFOBlend PO3,common34,2013-2025,cagr_pct,5,1,0.10,16.4,"16,40",743
+v7-frequency,CFOBlend/PO4/N5/1M,CFOBlend PO4,common34,2013-2025,cagr_pct,5,monthly,0.10,14.85,"14,85",743
+v7-frequency,CFOBlend/PO4/N5/3M,CFOBlend PO4,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17.62,"17,62",743
+v7-frequency,CFOBlend/PO4/N5/6M,CFOBlend PO4,common34,2013-2025,cagr_pct,5,1/7,0.10,18.69,"18,69",743
+v7-frequency,CFOBlend/PO4/N5/12M,CFOBlend PO4,common34,2013-2025,cagr_pct,5,1,0.10,16.48,"16,48",743
+v7-frequency,CFOBlend/PO5/N5/1M,CFOBlend PO5,common34,2013-2025,cagr_pct,5,monthly,0.10,17.72,"17,72",743
+v7-frequency,CFOBlend/PO5/N5/3M,CFOBlend PO5,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17.89,"17,89",743
+v7-frequency,S02,CFOBlend PO5,common34,2013-2025,cagr_pct,5,1/7,0.10,20.3,"20,30",743
+v7-frequency,CFOBlend/PO5/N5/12M,CFOBlend PO5,common34,2013-2025,cagr_pct,5,1,0.10,17.7,"17,70",743
+v7-frequency,CFOBlend/PO6/N5/1M,CFOBlend PO6,common34,2013-2025,cagr_pct,5,monthly,0.10,16.64,"16,64",743
+v7-frequency,CFOBlend/PO6/N5/3M,CFOBlend PO6,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.67,"16,67",743
+v7-frequency,CFOBlend/PO6/N5/6M,CFOBlend PO6,common34,2013-2025,cagr_pct,5,1/7,0.10,17.65,"17,65",743
+v7-frequency,CFOBlend/PO6/N5/12M,CFOBlend PO6,common34,2013-2025,cagr_pct,5,1,0.10,16.51,"16,51",743
+v7-frequency,Profitability/PO1/N5/1M,Profitability PO1,common34,2013-2025,cagr_pct,5,monthly,0.10,16.54,"16,54",744
+v7-frequency,S07,Profitability PO1,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.57,"16,57",744
+v7-frequency,Profitability/PO1/N5/6M,Profitability PO1,common34,2013-2025,cagr_pct,5,1/7,0.10,14.13,"14,13",744
+v7-frequency,Profitability/PO1/N5/12M,Profitability PO1,common34,2013-2025,cagr_pct,5,1,0.10,14.44,"14,44",744
+v7-frequency,Profitability/PO2/N5/1M,Profitability PO2,common34,2013-2025,cagr_pct,5,monthly,0.10,16.58,"16,58",744
+v7-frequency,Profitability/PO2/N5/3M,Profitability PO2,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.67,"16,67",744
+v7-frequency,Profitability/PO2/N5/6M,Profitability PO2,common34,2013-2025,cagr_pct,5,1/7,0.10,14.4,"14,40",744
+v7-frequency,Profitability/PO2/N5/12M,Profitability PO2,common34,2013-2025,cagr_pct,5,1,0.10,14.63,"14,63",744
+v7-frequency,Profitability/PO3/N5/1M,Profitability PO3,common34,2013-2025,cagr_pct,5,monthly,0.10,16.67,"16,67",744
+v7-frequency,Profitability/PO3/N5/3M,Profitability PO3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.53,"16,53",744
+v7-frequency,Profitability/PO3/N5/6M,Profitability PO3,common34,2013-2025,cagr_pct,5,1/7,0.10,13.98,"13,98",744
+v7-frequency,Profitability/PO3/N5/12M,Profitability PO3,common34,2013-2025,cagr_pct,5,1,0.10,14.35,"14,35",744
+v7-frequency,Profitability/PO4/N5/1M,Profitability PO4,common34,2013-2025,cagr_pct,5,monthly,0.10,16.7,"16,70",744
+v7-frequency,Profitability/PO4/N5/3M,Profitability PO4,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.65,"16,65",744
+v7-frequency,Profitability/PO4/N5/6M,Profitability PO4,common34,2013-2025,cagr_pct,5,1/7,0.10,14.19,"14,19",744
+v7-frequency,Profitability/PO4/N5/12M,Profitability PO4,common34,2013-2025,cagr_pct,5,1,0.10,14.48,"14,48",744
+v7-frequency,Profitability/PO5/N5/1M,Profitability PO5,common34,2013-2025,cagr_pct,5,monthly,0.10,14.85,"14,85",744
+v7-frequency,Profitability/PO5/N5/3M,Profitability PO5,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,15.14,"15,14",744
+v7-frequency,Profitability/PO5/N5/6M,Profitability PO5,common34,2013-2025,cagr_pct,5,1/7,0.10,14.32,"14,32",744
+v7-frequency,Profitability/PO5/N5/12M,Profitability PO5,common34,2013-2025,cagr_pct,5,1,0.10,14.73,"14,73",744
+v7-frequency,Profitability/PO6/N5/1M,Profitability PO6,common34,2013-2025,cagr_pct,5,monthly,0.10,14.19,"14,19",744
+v7-frequency,Profitability/PO6/N5/3M,Profitability PO6,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,13.02,"13,02",744
+v7-frequency,Profitability/PO6/N5/6M,Profitability PO6,common34,2013-2025,cagr_pct,5,1/7,0.10,13.4,"13,40",744
+v7-frequency,Profitability/PO6/N5/12M,Profitability PO6,common34,2013-2025,cagr_pct,5,1,0.10,15.04,"15,04",744
+v7-frequency,EqualFactors/PO1/N5/1M,EqualFactors PO1,common34,2013-2025,cagr_pct,5,monthly,0.10,14.34,"14,34",745
+v7-frequency,EqualFactors/PO1/N5/3M,EqualFactors PO1,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.36,"16,36",745
+v7-frequency,EqualFactors/PO1/N5/6M,EqualFactors PO1,common34,2013-2025,cagr_pct,5,1/7,0.10,15.63,"15,63",745
+v7-frequency,EqualFactors/PO1/N5/12M,EqualFactors PO1,common34,2013-2025,cagr_pct,5,1,0.10,15.84,"15,84",745
+v7-frequency,EqualFactors/PO2/N5/1M,EqualFactors PO2,common34,2013-2025,cagr_pct,5,monthly,0.10,14.33,"14,33",745
+v7-frequency,EqualFactors/PO2/N5/3M,EqualFactors PO2,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.42,"16,42",745
+v7-frequency,EqualFactors/PO2/N5/6M,EqualFactors PO2,common34,2013-2025,cagr_pct,5,1/7,0.10,15.71,"15,71",745
+v7-frequency,EqualFactors/PO2/N5/12M,EqualFactors PO2,common34,2013-2025,cagr_pct,5,1,0.10,15.88,"15,88",745
+v7-frequency,EqualFactors/PO3/N5/1M,EqualFactors PO3,common34,2013-2025,cagr_pct,5,monthly,0.10,13.9,"13,90",745
+v7-frequency,EqualFactors/PO3/N5/3M,EqualFactors PO3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,14.95,"14,95",745
+v7-frequency,EqualFactors/PO3/N5/6M,EqualFactors PO3,common34,2013-2025,cagr_pct,5,1/7,0.10,14.56,"14,56",745
+v7-frequency,EqualFactors/PO3/N5/12M,EqualFactors PO3,common34,2013-2025,cagr_pct,5,1,0.10,16.43,"16,43",745
+v7-frequency,EqualFactors/PO4/N5/1M,EqualFactors PO4,common34,2013-2025,cagr_pct,5,monthly,0.10,14.08,"14,08",745
+v7-frequency,EqualFactors/PO4/N5/3M,EqualFactors PO4,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,15.03,"15,03",745
+v7-frequency,EqualFactors/PO4/N5/6M,EqualFactors PO4,common34,2013-2025,cagr_pct,5,1/7,0.10,14.59,"14,59",745
+v7-frequency,EqualFactors/PO4/N5/12M,EqualFactors PO4,common34,2013-2025,cagr_pct,5,1,0.10,16.52,"16,52",745
+v7-frequency,EqualFactors/PO5/N5/1M,EqualFactors PO5,common34,2013-2025,cagr_pct,5,monthly,0.10,15,"15,00",745
+v7-frequency,EqualFactors/PO5/N5/3M,EqualFactors PO5,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,14.68,"14,68",745
+v7-frequency,EqualFactors/PO5/N5/6M,EqualFactors PO5,common34,2013-2025,cagr_pct,5,1/7,0.10,13.76,"13,76",745
+v7-frequency,EqualFactors/PO5/N5/12M,EqualFactors PO5,common34,2013-2025,cagr_pct,5,1,0.10,14.14,"14,14",745
+v7-frequency,EqualFactors/PO6/N5/1M,EqualFactors PO6,common34,2013-2025,cagr_pct,5,monthly,0.10,15.48,"15,48",745
+v7-frequency,S10,EqualFactors PO6,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17.35,"17,35",745
+v7-frequency,EqualFactors/PO6/N5/6M,EqualFactors PO6,common34,2013-2025,cagr_pct,5,1/7,0.10,14.8,"14,80",745
+v7-frequency,EqualFactors/PO6/N5/12M,EqualFactors PO6,common34,2013-2025,cagr_pct,5,1,0.10,12.91,"12,91",745
+v7-frequency,CFOGrowth/PO1/N5/1M,CFOGrowth PO1,common34,2013-2025,cagr_pct,5,monthly,0.10,17.64,"17,64",746
+v7-frequency,CFOGrowth/PO1/N5/3M,CFOGrowth PO1,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.95,"16,95",746
+v7-frequency,CFOGrowth/PO1/N5/6M,CFOGrowth PO1,common34,2013-2025,cagr_pct,5,1/7,0.10,18.4,"18,40",746
+v7-frequency,CFOGrowth/PO1/N5/12M,CFOGrowth PO1,common34,2013-2025,cagr_pct,5,1,0.10,17.18,"17,18",746
+v7-frequency,CFOGrowth/PO2/N5/1M,CFOGrowth PO2,common34,2013-2025,cagr_pct,5,monthly,0.10,17.69,"17,69",746
+v7-frequency,CFOGrowth/PO2/N5/3M,CFOGrowth PO2,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17,"17,00",746
+v7-frequency,CFOGrowth/PO2/N5/6M,CFOGrowth PO2,common34,2013-2025,cagr_pct,5,1/7,0.10,18.39,"18,39",746
+v7-frequency,CFOGrowth/PO2/N5/12M,CFOGrowth PO2,common34,2013-2025,cagr_pct,5,1,0.10,17.02,"17,02",746
+v7-frequency,CFOGrowth/PO3/N5/1M,CFOGrowth PO3,common34,2013-2025,cagr_pct,5,monthly,0.10,17.32,"17,32",746
+v7-frequency,CFOGrowth/PO3/N5/3M,CFOGrowth PO3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,15.43,"15,43",746
+v7-frequency,CFOGrowth/PO3/N5/6M,CFOGrowth PO3,common34,2013-2025,cagr_pct,5,1/7,0.10,16.69,"16,69",746
+v7-frequency,CFOGrowth/PO3/N5/12M,CFOGrowth PO3,common34,2013-2025,cagr_pct,5,1,0.10,16.81,"16,81",746
+v7-frequency,CFOGrowth/PO4/N5/1M,CFOGrowth PO4,common34,2013-2025,cagr_pct,5,monthly,0.10,17.31,"17,31",746
+v7-frequency,CFOGrowth/PO4/N5/3M,CFOGrowth PO4,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,15.41,"15,41",746
+v7-frequency,CFOGrowth/PO4/N5/6M,CFOGrowth PO4,common34,2013-2025,cagr_pct,5,1/7,0.10,16.75,"16,75",746
+v7-frequency,CFOGrowth/PO4/N5/12M,CFOGrowth PO4,common34,2013-2025,cagr_pct,5,1,0.10,16.75,"16,75",746
+v7-frequency,CFOGrowth/PO5/N5/1M,CFOGrowth PO5,common34,2013-2025,cagr_pct,5,monthly,0.10,18.79,"18,79",746
+v7-frequency,S03,CFOGrowth PO5,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,19.05,"19,05",746
+v7-frequency,S01,CFOGrowth PO5,common34,2013-2025,cagr_pct,5,1/7,0.10,20.49,"20,49",746
+v7-frequency,CFOGrowth/PO5/N5/12M,CFOGrowth PO5,common34,2013-2025,cagr_pct,5,1,0.10,16.66,"16,66",746
+v7-frequency,CFOGrowth/PO6/N5/1M,CFOGrowth PO6,common34,2013-2025,cagr_pct,5,monthly,0.10,15,"15,00",746
+v7-frequency,CFOGrowth/PO6/N5/3M,CFOGrowth PO6,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,14.15,"14,15",746
+v7-frequency,CFOGrowth/PO6/N5/6M,CFOGrowth PO6,common34,2013-2025,cagr_pct,5,1/7,0.10,16.37,"16,37",746
+v7-frequency,CFOGrowth/PO6/N5/12M,CFOGrowth PO6,common34,2013-2025,cagr_pct,5,1,0.10,16.84,"16,84",746
+v7-size,CFOBlend/PO1/N10/3M,CFOBlend PO1,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,15.28,"15,28",751
+v7-size,CFOBlend/PO1/N15/3M,CFOBlend PO1,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,12.78,"12,78",751
+v7-size,CFOBlend/PO2/N10/3M,CFOBlend PO2,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,15.88,"15,88",751
+v7-size,CFOBlend/PO2/N15/3M,CFOBlend PO2,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.25,"14,25",751
+v7-size,CFOBlend/PO3/N10/3M,CFOBlend PO3,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,14.27,"14,27",751
+v7-size,CFOBlend/PO3/N15/3M,CFOBlend PO3,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,12.23,"12,23",751
+v7-size,CFOBlend/PO4/N10/3M,CFOBlend PO4,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,14.76,"14,76",751
+v7-size,CFOBlend/PO4/N15/3M,CFOBlend PO4,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,13.32,"13,32",751
+v7-size,CFOBlend/PO5/N10/3M,CFOBlend PO5,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,15.56,"15,56",751
+v7-size,CFOBlend/PO5/N15/3M,CFOBlend PO5,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,13.34,"13,34",751
+v7-size,CFOBlend/PO6/N10/3M,CFOBlend PO6,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,13.81,"13,81",751
+v7-size,CFOBlend/PO6/N15/3M,CFOBlend PO6,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,13.58,"13,58",751
+v7-size,Profitability/PO1/N10/3M,Profitability PO1,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,12.09,"12,09",752
+v7-size,Profitability/PO1/N15/3M,Profitability PO1,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.35,"14,35",752
+v7-size,Profitability/PO2/N10/3M,Profitability PO2,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,12.68,"12,68",752
+v7-size,Profitability/PO2/N15/3M,Profitability PO2,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,13.68,"13,68",752
+v7-size,Profitability/PO3/N10/3M,Profitability PO3,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,12.68,"12,68",752
+v7-size,Profitability/PO3/N15/3M,Profitability PO3,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,13.43,"13,43",752
+v7-size,Profitability/PO4/N10/3M,Profitability PO4,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,13.3,"13,30",752
+v7-size,Profitability/PO4/N15/3M,Profitability PO4,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,13.33,"13,33",752
+v7-size,Profitability/PO5/N10/3M,Profitability PO5,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,13.4,"13,40",752
+v7-size,Profitability/PO5/N15/3M,Profitability PO5,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.65,"14,65",752
+v7-size,Profitability/PO6/N10/3M,Profitability PO6,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,14.63,"14,63",752
+v7-size,Profitability/PO6/N15/3M,Profitability PO6,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.21,"14,21",752
+v7-size,EqualFactors/PO1/N10/3M,EqualFactors PO1,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,14.86,"14,86",753
+v7-size,EqualFactors/PO1/N15/3M,EqualFactors PO1,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.4,"14,40",753
+v7-size,EqualFactors/PO2/N10/3M,EqualFactors PO2,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,14.91,"14,91",753
+v7-size,EqualFactors/PO2/N15/3M,EqualFactors PO2,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.5,"14,50",753
+v7-size,EqualFactors/PO3/N10/3M,EqualFactors PO3,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,14.27,"14,27",753
+v7-size,EqualFactors/PO3/N15/3M,EqualFactors PO3,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.22,"14,22",753
+v7-size,EqualFactors/PO4/N10/3M,EqualFactors PO4,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,14.28,"14,28",753
+v7-size,EqualFactors/PO4/N15/3M,EqualFactors PO4,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.16,"14,16",753
+v7-size,EqualFactors/PO5/N10/3M,EqualFactors PO5,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,15.2,"15,20",753
+v7-size,EqualFactors/PO5/N15/3M,EqualFactors PO5,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.48,"14,48",753
+v7-size,EqualFactors/PO6/N10/3M,EqualFactors PO6,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,13.98,"13,98",753
+v7-size,EqualFactors/PO6/N15/3M,EqualFactors PO6,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.16,"14,16",753
+v7-size,CFOGrowth/PO1/N10/3M,CFOGrowth PO1,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,16.39,"16,39",754
+v7-size,CFOGrowth/PO1/N15/3M,CFOGrowth PO1,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,12.89,"12,89",754
+v7-size,CFOGrowth/PO2/N10/3M,CFOGrowth PO2,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,16.47,"16,47",754
+v7-size,CFOGrowth/PO2/N15/3M,CFOGrowth PO2,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,14.37,"14,37",754
+v7-size,CFOGrowth/PO3/N10/3M,CFOGrowth PO3,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,15.32,"15,32",754
+v7-size,CFOGrowth/PO3/N15/3M,CFOGrowth PO3,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,11.62,"11,62",754
+v7-size,CFOGrowth/PO4/N10/3M,CFOGrowth PO4,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,15.38,"15,38",754
+v7-size,CFOGrowth/PO4/N15/3M,CFOGrowth PO4,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,13.11,"13,11",754
+v7-size,CFOGrowth/PO5/N10/3M,CFOGrowth PO5,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,16.88,"16,88",754
+v7-size,CFOGrowth/PO5/N15/3M,CFOGrowth PO5,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,13.45,"13,45",754
+v7-size,CFOGrowth/PO6/N10/3M,CFOGrowth PO6,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,14.64,"14,64",754
+v7-size,CFOGrowth/PO6/N15/3M,CFOGrowth PO6,common34,2013-2025,cagr_pct,15,1/4/7/10,0.10,12.79,"12,79",754
+v7-configs,S01,CFOGrowth/PO5/5/6,common34,2013-2025,final_nav_usd,5,1/7,0.10,112633.91,"112633,91",759
+v7-configs,S01,CFOGrowth/PO5/5/6,common34,2013-2025,cagr_pct,5,1/7,0.10,20.49,"20,49",759
+v7-configs,S01,CFOGrowth/PO5/5/6,common34,2013-2025,max_drawdown_pct,5,1/7,0.10,-31.73,"-31,73",759
+v7-configs,S01,CFOGrowth/PO5/5/6,common34,2013-2025,sharpe,5,1/7,0.10,1.05,"1,05",759
+v7-configs,S01,CFOGrowth/PO5/5/6,common34,2013-2025,turnover_annual_v7,5,1/7,0.10,2.18,"2,18",759
+v7-configs,S01,CFOGrowth/PO5/5/6,common34,2013-2016,cagr_pct,5,1/7,0.10,14.91,"14,91",759
+v7-configs,S01,CFOGrowth/PO5/5/6,common34,2017-2020,cagr_pct,5,1/7,0.10,24.67,"24,67",759
+v7-configs,S01,CFOGrowth/PO5/5/6,common34,2021-2025,cagr_pct,5,1/7,0.10,21.97,"21,97",759
+v7-configs,S01,CFOGrowth/PO5/5/6,common34,Y26N,return_pct,5,1/7,0.10,-6.02,"-6,02",759
+v7-configs,S02,CFOBlend/PO5/5/6,common34,2013-2025,final_nav_usd,5,1/7,0.10,110369.56,"110369,56",760
+v7-configs,S02,CFOBlend/PO5/5/6,common34,2013-2025,cagr_pct,5,1/7,0.10,20.3,"20,30",760
+v7-configs,S02,CFOBlend/PO5/5/6,common34,2013-2025,max_drawdown_pct,5,1/7,0.10,-30.21,"-30,21",760
+v7-configs,S02,CFOBlend/PO5/5/6,common34,2013-2025,sharpe,5,1/7,0.10,1.04,"1,04",760
+v7-configs,S02,CFOBlend/PO5/5/6,common34,2013-2025,turnover_annual_v7,5,1/7,0.10,2.24,"2,24",760
+v7-configs,S02,CFOBlend/PO5/5/6,common34,2013-2016,cagr_pct,5,1/7,0.10,14.99,"14,99",760
+v7-configs,S02,CFOBlend/PO5/5/6,common34,2017-2020,cagr_pct,5,1/7,0.10,20.37,"20,37",760
+v7-configs,S02,CFOBlend/PO5/5/6,common34,2021-2025,cagr_pct,5,1/7,0.10,24.61,"24,61",760
+v7-configs,S02,CFOBlend/PO5/5/6,common34,Y26N,return_pct,5,1/7,0.10,-3.77,"-3,77",760
+v7-configs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2013-2025,final_nav_usd,5,1/7,0.10,109526.68,"109526,68",761
+v7-configs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2013-2025,cagr_pct,5,1/7,0.10,20.23,"20,23",761
+v7-configs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2013-2025,max_drawdown_pct,5,1/7,0.10,-35.28,"-35,28",761
+v7-configs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2013-2025,sharpe,5,1/7,0.10,1.04,"1,04",761
+v7-configs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2013-2025,turnover_annual_v7,5,1/7,0.10,2.22,"2,22",761
+v7-configs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2013-2016,cagr_pct,5,1/7,0.10,17.21,"17,21",761
+v7-configs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2017-2020,cagr_pct,5,1/7,0.10,22.67,"22,67",761
+v7-configs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2021-2025,cagr_pct,5,1/7,0.10,20.82,"20,82",761
+v7-configs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,Y26N,return_pct,5,1/7,0.10,-3.77,"-3,77",761
+v7-configs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2013-2025,final_nav_usd,5,1/7,0.10,108348.14,"108348,14",762
+v7-configs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2013-2025,cagr_pct,5,1/7,0.10,20.13,"20,13",762
+v7-configs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2013-2025,max_drawdown_pct,5,1/7,0.10,-35.64,"-35,64",762
+v7-configs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2013-2025,sharpe,5,1/7,0.10,1.03,"1,03",762
+v7-configs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2013-2025,turnover_annual_v7,5,1/7,0.10,2.2,"2,20",762
+v7-configs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2013-2016,cagr_pct,5,1/7,0.10,16.05,"16,05",762
+v7-configs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2017-2020,cagr_pct,5,1/7,0.10,23.73,"23,73",762
+v7-configs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2021-2025,cagr_pct,5,1/7,0.10,20.71,"20,71",762
+v7-configs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,Y26N,return_pct,5,1/7,0.10,-5.24,"-5,24",762
+v7-configs,S03,CFOGrowth/PO5/5/3,common34,2013-2025,final_nav_usd,5,1/4/7/10,0.10,96426.59,"96426,59",763
+v7-configs,S03,CFOGrowth/PO5/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,19.05,"19,05",763
+v7-configs,S03,CFOGrowth/PO5/5/3,common34,2013-2025,max_drawdown_pct,5,1/4/7/10,0.10,-27.51,"-27,51",763
+v7-configs,S03,CFOGrowth/PO5/5/3,common34,2013-2025,sharpe,5,1/4/7/10,0.10,0.97,"0,97",763
+v7-configs,S03,CFOGrowth/PO5/5/3,common34,2013-2025,turnover_annual_v7,5,1/4/7/10,0.10,3.33,"3,33",763
+v7-configs,S03,CFOGrowth/PO5/5/3,common34,2013-2016,cagr_pct,5,1/4/7/10,0.10,18.04,"18,04",763
+v7-configs,S03,CFOGrowth/PO5/5/3,common34,2017-2020,cagr_pct,5,1/4/7/10,0.10,22.14,"22,14",763
+v7-configs,S03,CFOGrowth/PO5/5/3,common34,2021-2025,cagr_pct,5,1/4/7/10,0.10,17.62,"17,62",763
+v7-configs,S03,CFOGrowth/PO5/5/3,common34,Y26N,return_pct,5,1/4/7/10,0.10,-2.24,"-2,24",763
+v7-configs,S06,CFOBlend/PO1/5/3,common34,2013-2025,final_nav_usd,5,1/4/7/10,0.10,92209.99,"92209,99",764
+v7-configs,S06,CFOBlend/PO1/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,18.64,"18,64",764
+v7-configs,S06,CFOBlend/PO1/5/3,common34,2013-2025,max_drawdown_pct,5,1/4/7/10,0.10,-28.86,"-28,86",764
+v7-configs,S06,CFOBlend/PO1/5/3,common34,2013-2025,sharpe,5,1/4/7/10,0.10,0.97,"0,97",764
+v7-configs,S06,CFOBlend/PO1/5/3,common34,2013-2025,turnover_annual_v7,5,1/4/7/10,0.10,3.25,"3,25",764
+v7-configs,S06,CFOBlend/PO1/5/3,common34,2013-2016,cagr_pct,5,1/4/7/10,0.10,18.88,"18,88",764
+v7-configs,S06,CFOBlend/PO1/5/3,common34,2017-2020,cagr_pct,5,1/4/7/10,0.10,22.38,"22,38",764
+v7-configs,S06,CFOBlend/PO1/5/3,common34,2021-2025,cagr_pct,5,1/4/7/10,0.10,15.6,"15,60",764
+v7-configs,S06,CFOBlend/PO1/5/3,common34,Y26N,return_pct,5,1/4/7/10,0.10,0.41,"+0,41",764
+v7-configs,CFOGrowth/PO5/N10/3M,CFOGrowth/PO5/10/3,common34,2013-2025,final_nav_usd,10,1/4/7/10,0.10,75918.59,"75918,59",765
+v7-configs,CFOGrowth/PO5/N10/3M,CFOGrowth/PO5/10/3,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,16.88,"16,88",765
+v7-configs,CFOGrowth/PO5/N10/3M,CFOGrowth/PO5/10/3,common34,2013-2025,max_drawdown_pct,10,1/4/7/10,0.10,-27.44,"-27,44",765
+v7-configs,CFOGrowth/PO5/N10/3M,CFOGrowth/PO5/10/3,common34,2013-2025,sharpe,10,1/4/7/10,0.10,0.96,"0,96",765
+v7-configs,CFOGrowth/PO5/N10/3M,CFOGrowth/PO5/10/3,common34,2013-2025,turnover_annual_v7,10,1/4/7/10,0.10,2.2,"2,20",765
+v7-configs,CFOGrowth/PO5/N10/3M,CFOGrowth/PO5/10/3,common34,2013-2016,cagr_pct,10,1/4/7/10,0.10,17.25,"17,25",765
+v7-configs,CFOGrowth/PO5/N10/3M,CFOGrowth/PO5/10/3,common34,2017-2020,cagr_pct,10,1/4/7/10,0.10,23.79,"23,79",765
+v7-configs,CFOGrowth/PO5/N10/3M,CFOGrowth/PO5/10/3,common34,2021-2025,cagr_pct,10,1/4/7/10,0.10,11.5,"11,50",765
+v7-configs,CFOGrowth/PO5/N10/3M,CFOGrowth/PO5/10/3,common34,Y26N,return_pct,10,1/4/7/10,0.10,-4.82,"-4,82",765
+v7-configs,S10,EqualFactors/PO6/5/3,common34,2013-2025,final_nav_usd,5,1/4/7/10,0.10,79954.41,"79954,41",766
+v7-configs,S10,EqualFactors/PO6/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17.35,"17,35",766
+v7-configs,S10,EqualFactors/PO6/5/3,common34,2013-2025,max_drawdown_pct,5,1/4/7/10,0.10,-35.15,"-35,15",766
+v7-configs,S10,EqualFactors/PO6/5/3,common34,2013-2025,sharpe,5,1/4/7/10,0.10,0.9,"0,90",766
+v7-configs,S10,EqualFactors/PO6/5/3,common34,2013-2025,turnover_annual_v7,5,1/4/7/10,0.10,1.21,"1,21",766
+v7-configs,S10,EqualFactors/PO6/5/3,common34,2013-2016,cagr_pct,5,1/4/7/10,0.10,15.27,"15,27",766
+v7-configs,S10,EqualFactors/PO6/5/3,common34,2017-2020,cagr_pct,5,1/4/7/10,0.10,19.32,"19,32",766
+v7-configs,S10,EqualFactors/PO6/5/3,common34,2021-2025,cagr_pct,5,1/4/7/10,0.10,16.96,"16,96",766
+v7-configs,S10,EqualFactors/PO6/5/3,common34,Y26N,return_pct,5,1/4/7/10,0.10,0.34,"+0,34",766
+v7-configs,S07,Profitability/PO1/5/3,common34,2013-2025,final_nav_usd,5,1/4/7/10,0.10,73358.36,"73358,36",767
+v7-configs,S07,Profitability/PO1/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.57,"16,57",767
+v7-configs,S07,Profitability/PO1/5/3,common34,2013-2025,max_drawdown_pct,5,1/4/7/10,0.10,-32.59,"-32,59",767
+v7-configs,S07,Profitability/PO1/5/3,common34,2013-2025,sharpe,5,1/4/7/10,0.10,0.93,"0,93",767
+v7-configs,S07,Profitability/PO1/5/3,common34,2013-2025,turnover_annual_v7,5,1/4/7/10,0.10,0.92,"0,92",767
+v7-configs,S07,Profitability/PO1/5/3,common34,2013-2016,cagr_pct,5,1/4/7/10,0.10,9.86,"9,86",767
+v7-configs,S07,Profitability/PO1/5/3,common34,2017-2020,cagr_pct,5,1/4/7/10,0.10,21.63,"21,63",767
+v7-configs,S07,Profitability/PO1/5/3,common34,2021-2025,cagr_pct,5,1/4/7/10,0.10,18.55,"18,55",767
+v7-configs,S07,Profitability/PO1/5/3,common34,Y26N,return_pct,5,1/4/7/10,0.10,7.07,"+7,07",767
+v7-configs,CFOGrowth/PO1/N10/3M,CFOGrowth/PO1/10/3,common34,2013-2025,final_nav_usd,10,1/4/7/10,0.10,71861.57,"71861,57",768
+v7-configs,CFOGrowth/PO1/N10/3M,CFOGrowth/PO1/10/3,common34,2013-2025,cagr_pct,10,1/4/7/10,0.10,16.39,"16,39",768
+v7-configs,CFOGrowth/PO1/N10/3M,CFOGrowth/PO1/10/3,common34,2013-2025,max_drawdown_pct,10,1/4/7/10,0.10,-27.44,"-27,44",768
+v7-configs,CFOGrowth/PO1/N10/3M,CFOGrowth/PO1/10/3,common34,2013-2025,sharpe,10,1/4/7/10,0.10,0.95,"0,95",768
+v7-configs,CFOGrowth/PO1/N10/3M,CFOGrowth/PO1/10/3,common34,2013-2025,turnover_annual_v7,10,1/4/7/10,0.10,2.22,"2,22",768
+v7-configs,CFOGrowth/PO1/N10/3M,CFOGrowth/PO1/10/3,common34,2013-2016,cagr_pct,10,1/4/7/10,0.10,15.86,"15,86",768
+v7-configs,CFOGrowth/PO1/N10/3M,CFOGrowth/PO1/10/3,common34,2017-2020,cagr_pct,10,1/4/7/10,0.10,23,"23,00",768
+v7-configs,CFOGrowth/PO1/N10/3M,CFOGrowth/PO1/10/3,common34,2021-2025,cagr_pct,10,1/4/7/10,0.10,11.83,"11,83",768
+v7-configs,CFOGrowth/PO1/N10/3M,CFOGrowth/PO1/10/3,common34,Y26N,return_pct,10,1/4/7/10,0.10,-2.16,"-2,16",768
+v7-configs,CFOBlend/PO6/N5/3M,CFOBlend/PO6/5/3,common34,2013-2025,final_nav_usd,5,1/4/7/10,0.10,74137.77,"74137,77",769
+v7-configs,CFOBlend/PO6/N5/3M,CFOBlend/PO6/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,16.67,"16,67",769
+v7-configs,CFOBlend/PO6/N5/3M,CFOBlend/PO6/5/3,common34,2013-2025,max_drawdown_pct,5,1/4/7/10,0.10,-33.27,"-33,27",769
+v7-configs,CFOBlend/PO6/N5/3M,CFOBlend/PO6/5/3,common34,2013-2025,sharpe,5,1/4/7/10,0.10,0.88,"0,88",769
+v7-configs,CFOBlend/PO6/N5/3M,CFOBlend/PO6/5/3,common34,2013-2025,turnover_annual_v7,5,1/4/7/10,0.10,1.9,"1,90",769
+v7-configs,CFOBlend/PO6/N5/3M,CFOBlend/PO6/5/3,common34,2013-2016,cagr_pct,5,1/4/7/10,0.10,14.69,"14,69",769
+v7-configs,CFOBlend/PO6/N5/3M,CFOBlend/PO6/5/3,common34,2017-2020,cagr_pct,5,1/4/7/10,0.10,21.54,"21,54",769
+v7-configs,CFOBlend/PO6/N5/3M,CFOBlend/PO6/5/3,common34,2021-2025,cagr_pct,5,1/4/7/10,0.10,12.14,"12,14",769
+v7-configs,CFOBlend/PO6/N5/3M,CFOBlend/PO6/5/3,common34,Y26N,return_pct,5,1/4/7/10,0.10,-4.75,"-4,75",769
+v7-configs,SPY,SPY,benchmark,2013-2025,final_nav_usd,,,0.10,58420.54,"58420,54",770
+v7-configs,SPY,SPY,benchmark,2013-2025,cagr_pct,,,0.10,14.55,"14,55",770
+v7-configs,SPY,SPY,benchmark,2013-2025,max_drawdown_pct,,,0.10,-33.72,"-33,72",770
+v7-configs,SPY,SPY,benchmark,2013-2025,sharpe,,,0.10,0.89,"0,89",770
+v7-configs,SPY,SPY,benchmark,2013-2025,turnover_annual_v7,,,0.10,0.08,"0,08",770
+v7-configs,SPY,SPY,benchmark,2013-2016,cagr_pct,,,0.10,13.5,"13,50",770
+v7-configs,SPY,SPY,benchmark,2017-2020,cagr_pct,,,0.10,15.67,"15,67",770
+v7-configs,SPY,SPY,benchmark,2021-2025,cagr_pct,,,0.10,14.66,"14,66",770
+v7-configs,SPY,SPY,benchmark,Y26N,return_pct,,,0.10,8.01,"+8,01",770
+v7-configs,QQQ,QQQ,benchmark,2013-2025,final_nav_usd,,,0.10,101880.22,"101880,22",771
+v7-configs,QQQ,QQQ,benchmark,2013-2025,cagr_pct,,,0.10,19.56,"19,56",771
+v7-configs,QQQ,QQQ,benchmark,2013-2025,max_drawdown_pct,,,0.10,-35.12,"-35,12",771
+v7-configs,QQQ,QQQ,benchmark,2013-2025,sharpe,,,0.10,0.96,"0,96",771
+v7-configs,QQQ,QQQ,benchmark,2013-2025,turnover_annual_v7,,,0.10,0.08,"0,08",771
+v7-configs,QQQ,QQQ,benchmark,2013-2016,cagr_pct,,,0.10,16.63,"16,63",771
+v7-configs,QQQ,QQQ,benchmark,2017-2020,cagr_pct,,,0.10,28.32,"28,32",771
+v7-configs,QQQ,QQQ,benchmark,2021-2025,cagr_pct,,,0.10,15.42,"15,42",771
+v7-configs,QQQ,QQQ,benchmark,Y26N,return_pct,,,0.10,7.6,"+7,60",771
+v7-costs,S01,CFOGrowth/PO5/5/6,common34,2013-2025,cagr_pct,5,1/7,0,20.75,"20,75",775
+v7-costs,S01,CFOGrowth/PO5/5/6,common34,2013-2025,cagr_pct,5,1/7,0.10,20.49,"20,49",775
+v7-costs,S01,CFOGrowth/PO5/5/6,common34,2013-2025,cagr_pct,5,1/7,0.25,20.09,"20,09",775
+v7-costs,S01,CFOGrowth/PO5/5/6,common34,2013-2025,cagr_pct,5,1/7,0.50,19.43,"19,43",775
+v7-costs,S02,CFOBlend/PO5/5/6,common34,2013-2025,cagr_pct,5,1/7,0,20.57,"20,57",776
+v7-costs,S02,CFOBlend/PO5/5/6,common34,2013-2025,cagr_pct,5,1/7,0.10,20.3,"20,30",776
+v7-costs,S02,CFOBlend/PO5/5/6,common34,2013-2025,cagr_pct,5,1/7,0.25,19.89,"19,89",776
+v7-costs,S02,CFOBlend/PO5/5/6,common34,2013-2025,cagr_pct,5,1/7,0.50,19.22,"19,22",776
+v7-costs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2013-2025,cagr_pct,5,1/7,0,20.49,"20,49",777
+v7-costs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2013-2025,cagr_pct,5,1/7,0.10,20.23,"20,23",777
+v7-costs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2013-2025,cagr_pct,5,1/7,0.25,19.83,"19,83",777
+v7-costs,CFOBlend/PO1/N5/6M,CFOBlend/PO1/5/6,common34,2013-2025,cagr_pct,5,1/7,0.50,19.16,"19,16",777
+v7-costs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2013-2025,cagr_pct,5,1/7,0,20.39,"20,39",778
+v7-costs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2013-2025,cagr_pct,5,1/7,0.10,20.13,"20,13",778
+v7-costs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2013-2025,cagr_pct,5,1/7,0.25,19.73,"19,73",778
+v7-costs,CFOBlend/PO2/N5/6M,CFOBlend/PO2/5/6,common34,2013-2025,cagr_pct,5,1/7,0.50,19.07,"19,07",778
+v7-costs,S03,CFOGrowth/PO5/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0,19.45,"19,45",779
+v7-costs,S03,CFOGrowth/PO5/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,19.05,"19,05",779
+v7-costs,S03,CFOGrowth/PO5/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.25,18.46,"18,46",779
+v7-costs,S03,CFOGrowth/PO5/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.50,17.47,"17,47",779
+v7-costs,S06,CFOBlend/PO1/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0,19.03,"19,03",780
+v7-costs,S06,CFOBlend/PO1/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,18.64,"18,64",780
+v7-costs,S06,CFOBlend/PO1/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.25,18.07,"18,07",780
+v7-costs,S06,CFOBlend/PO1/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.50,17.11,"17,11",780
+v7-costs,S10,EqualFactors/PO6/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0,17.49,"17,49",781
+v7-costs,S10,EqualFactors/PO6/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.10,17.35,"17,35",781
+v7-costs,S10,EqualFactors/PO6/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.25,17.14,"17,14",781
+v7-costs,S10,EqualFactors/PO6/5/3,common34,2013-2025,cagr_pct,5,1/4/7/10,0.50,16.78,"16,78",781
+v7-calendar,S01,CFOGrowth PO5 Jan/Jul,common34,2013-2025,cagr_pct,5,1/7,0.10,20.49,"20,49",787
+v7-calendar,S01,CFOGrowth PO5 Jan/Jul,common34,2013-2025,max_drawdown_pct,5,1/7,0.10,-31.73,"-31,73",787
+v7-calendar,S02,CFOBlend PO5 Jan/Jul,common34,2013-2025,cagr_pct,5,1/7,0.10,20.3,"20,30",787
+v7-calendar,S02,CFOBlend PO5 Jan/Jul,common34,2013-2025,max_drawdown_pct,5,1/7,0.10,-30.21,"-30,21",787
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Jan/Jul,common34,2013-2025,cagr_pct,5,1/7,0.10,20.23,"20,23",787
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Jan/Jul,common34,2013-2025,max_drawdown_pct,5,1/7,0.10,-35.28,"-35,28",787
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 Fev/Ago,common34,2013-2025,cagr_pct,5,2/8,0.10,17.95,"17,95",788
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 Fev/Ago,common34,2013-2025,max_drawdown_pct,5,2/8,0.10,-33.24,"-33,24",788
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 Fev/Ago,common34,2013-2025,cagr_pct,5,2/8,0.10,17.06,"17,06",788
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 Fev/Ago,common34,2013-2025,max_drawdown_pct,5,2/8,0.10,-30.34,"-30,34",788
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Fev/Ago,common34,2013-2025,cagr_pct,5,2/8,0.10,17.44,"17,44",788
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Fev/Ago,common34,2013-2025,max_drawdown_pct,5,2/8,0.10,-30.31,"-30,31",788
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 Mar/Set,common34,2013-2025,cagr_pct,5,3/9,0.10,15.02,"15,02",789
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 Mar/Set,common34,2013-2025,max_drawdown_pct,5,3/9,0.10,-35.32,"-35,32",789
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 Mar/Set,common34,2013-2025,cagr_pct,5,3/9,0.10,15.13,"15,13",789
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 Mar/Set,common34,2013-2025,max_drawdown_pct,5,3/9,0.10,-33.94,"-33,94",789
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Mar/Set,common34,2013-2025,cagr_pct,5,3/9,0.10,16.48,"16,48",789
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Mar/Set,common34,2013-2025,max_drawdown_pct,5,3/9,0.10,-33.94,"-33,94",789
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 Abr/Out,common34,2013-2025,cagr_pct,5,4/10,0.10,13.8,"13,80",790
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 Abr/Out,common34,2013-2025,max_drawdown_pct,5,4/10,0.10,-33.65,"-33,65",790
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 Abr/Out,common34,2013-2025,cagr_pct,5,4/10,0.10,12.06,"12,06",790
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 Abr/Out,common34,2013-2025,max_drawdown_pct,5,4/10,0.10,-36.78,"-36,78",790
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Abr/Out,common34,2013-2025,cagr_pct,5,4/10,0.10,13.02,"13,02",790
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Abr/Out,common34,2013-2025,max_drawdown_pct,5,4/10,0.10,-36.78,"-36,78",790
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 Mai/Nov,common34,2013-2025,cagr_pct,5,5/11,0.10,16.91,"16,91",791
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 Mai/Nov,common34,2013-2025,max_drawdown_pct,5,5/11,0.10,-27.73,"-27,73",791
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 Mai/Nov,common34,2013-2025,cagr_pct,5,5/11,0.10,17.45,"17,45",791
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 Mai/Nov,common34,2013-2025,max_drawdown_pct,5,5/11,0.10,-32.55,"-32,55",791
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Mai/Nov,common34,2013-2025,cagr_pct,5,5/11,0.10,14.34,"14,34",791
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Mai/Nov,common34,2013-2025,max_drawdown_pct,5,5/11,0.10,-34.92,"-34,92",791
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 Jun/Dez,common34,2013-2025,cagr_pct,5,6/12,0.10,18.21,"18,21",792
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 Jun/Dez,common34,2013-2025,max_drawdown_pct,5,6/12,0.10,-36.16,"-36,16",792
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 Jun/Dez,common34,2013-2025,cagr_pct,5,6/12,0.10,16.54,"16,54",792
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 Jun/Dez,common34,2013-2025,max_drawdown_pct,5,6/12,0.10,-38.79,"-38,79",792
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Jun/Dez,common34,2013-2025,cagr_pct,5,6/12,0.10,14.37,"14,37",792
+v7-calendar,CFOBlend/PO1/N5/6M,CFOBlend PO1 Jun/Dez,common34,2013-2025,max_drawdown_pct,5,6/12,0.10,-41.53,"-41,53",792
+v7-calendar,CFOGrowth/PO5/N5/6M,CFOGrowth PO5 mean of six phases,common34,2013-2025,mean_phase_cagr_pct,5,,0.10,17.06,"17,06",793
+v7-calendar,CFOBlend/PO5/N5/6M,CFOBlend PO5 mean of six phases,common34,2013-2025,mean_phase_cagr_pct,5,,0.10,16.42,"16,42",793
+v6-results,SPY,SPY,benchmark,2013-2025,final_nav_usd,,,0.10,58420.55,"58420,55",668
+v6-results,SPY,SPY,benchmark,2013-2025,cagr_pct,,,0.10,14.55,"14,55",668
+v6-results,SPY,SPY,benchmark,2013-2025,max_drawdown_pct,,,0.10,-33.72,"-33,72",668
+v6-results,SPY,SPY,benchmark,2013-2025,sharpe,,,0.10,0.89,"0,89",668
+v6-results,SPY,SPY,benchmark,2013-2025,turnover_annual_v6,,,0.10,0.08,"0,08",668
+v6-results,SPY,SPY,benchmark,Y26N,return_pct,,,0.10,8.01,"8,01",668
+v6-results,QQQ,QQQ,benchmark,2013-2025,final_nav_usd,,,0.10,101880.17,"101880,17",669
+v6-results,QQQ,QQQ,benchmark,2013-2025,cagr_pct,,,0.10,19.56,"19,56",669
+v6-results,QQQ,QQQ,benchmark,2013-2025,max_drawdown_pct,,,0.10,-35.12,"-35,12",669
+v6-results,QQQ,QQQ,benchmark,2013-2025,sharpe,,,0.10,0.96,"0,96",669
+v6-results,QQQ,QQQ,benchmark,2013-2025,turnover_annual_v6,,,0.10,0.08,"0,08",669
+v6-results,QQQ,QQQ,benchmark,Y26N,return_pct,,,0.10,7.6,"7,60",669
+v6-results,EqualWeight,Equal,common34,2013-2025,final_nav_usd,,,0.10,58107.84,"58107,84",670
+v6-results,EqualWeight,Equal,common34,2013-2025,cagr_pct,,,0.10,14.5,"14,50",670
+v6-results,EqualWeight,Equal,common34,2013-2025,max_drawdown_pct,,,0.10,-35.88,"-35,88",670
+v6-results,EqualWeight,Equal,common34,2013-2025,sharpe,,,0.10,0.88,"0,88",670
+v6-results,EqualWeight,Equal,common34,2013-2025,turnover_annual_v6,,,0.10,0.56,"0,56",670
+v6-results,EqualWeight,Equal,common34,Y26N,return_pct,,,0.10,-0.02,"-0,02",670
+v6-results,v6:Static,Static,common34,2013-2025,final_nav_usd,,,0.10,68971.79,"68971,79",671
+v6-results,v6:Static,Static,common34,2013-2025,cagr_pct,,,0.10,16.02,"16,02",671
+v6-results,v6:Static,Static,common34,2013-2025,max_drawdown_pct,,,0.10,-28.14,"-28,14",671
+v6-results,v6:Static,Static,common34,2013-2025,sharpe,,,0.10,0.89,"0,89",671
+v6-results,v6:Static,Static,common34,2013-2025,turnover_annual_v6,,,0.10,2.41,"2,41",671
+v6-results,v6:Static,Static,common34,Y26N,return_pct,,,0.10,3.42,"3,42",671
+v6-results,v6:EqualFactors,EqualFactors,common34,2013-2025,final_nav_usd,,,0.10,71602.65,"71602,65",672
+v6-results,v6:EqualFactors,EqualFactors,common34,2013-2025,cagr_pct,,,0.10,16.36,"16,36",672
+v6-results,v6:EqualFactors,EqualFactors,common34,2013-2025,max_drawdown_pct,,,0.10,-28.3,"-28,30",672
+v6-results,v6:EqualFactors,EqualFactors,common34,2013-2025,sharpe,,,0.10,0.88,"0,88",672
+v6-results,v6:EqualFactors,EqualFactors,common34,2013-2025,turnover_annual_v6,,,0.10,2.63,"2,63",672
+v6-results,v6:EqualFactors,EqualFactors,common34,Y26N,return_pct,,,0.10,3.42,"3,42",672
+v6-results,v6:Dynamic,Dynamic,common34,2013-2025,final_nav_usd,,,0.10,61442.8,"61442,80",673
+v6-results,v6:Dynamic,Dynamic,common34,2013-2025,cagr_pct,,,0.10,15,"15,00",673
+v6-results,v6:Dynamic,Dynamic,common34,2013-2025,max_drawdown_pct,,,0.10,-28.09,"-28,09",673
+v6-results,v6:Dynamic,Dynamic,common34,2013-2025,sharpe,,,0.10,0.83,"0,83",673
+v6-results,v6:Dynamic,Dynamic,common34,2013-2025,turnover_annual_v6,,,0.10,2.49,"2,49",673
+v6-results,v6:Dynamic,Dynamic,common34,Y26N,return_pct,,,0.10,3.42,"3,42",673
+v6-results,S08,CashQuality,common34,2013-2025,final_nav_usd,,,0.10,79102.86,"79102,86",674
+v6-results,S08,CashQuality,common34,2013-2025,cagr_pct,,,0.10,17.25,"17,25",674
+v6-results,S08,CashQuality,common34,2013-2025,max_drawdown_pct,,,0.10,-43.79,"-43,79",674
+v6-results,S08,CashQuality,common34,2013-2025,sharpe,,,0.10,0.81,"0,81",674
+v6-results,S08,CashQuality,common34,2013-2025,turnover_annual_v6,,,0.10,1.91,"1,91",674
+v6-results,S08,CashQuality,common34,Y26N,return_pct,,,0.10,3.18,"3,18",674
+v6-results,S07,Profitability,common34,2013-2025,final_nav_usd,,,0.10,73358.34,"73358,34",675
+v6-results,S07,Profitability,common34,2013-2025,cagr_pct,,,0.10,16.57,"16,57",675
+v6-results,S07,Profitability,common34,2013-2025,max_drawdown_pct,,,0.10,-32.59,"-32,59",675
+v6-results,S07,Profitability,common34,2013-2025,sharpe,,,0.10,0.93,"0,93",675
+v6-results,S07,Profitability,common34,2013-2025,turnover_annual_v6,,,0.10,0.92,"0,92",675
+v6-results,S07,Profitability,common34,Y26N,return_pct,,,0.10,7.07,"7,07",675
+v6-results,v6:ROIC,ROIC,common34,2013-2025,final_nav_usd,,,0.10,49067.61,"49067,61",676
+v6-results,v6:ROIC,ROIC,common34,2013-2025,cagr_pct,,,0.10,13.02,"13,02",676
+v6-results,v6:ROIC,ROIC,common34,2013-2025,max_drawdown_pct,,,0.10,-41.21,"-41,21",676
+v6-results,v6:ROIC,ROIC,common34,2013-2025,sharpe,,,0.10,0.74,"0,74",676
+v6-results,v6:ROIC,ROIC,common34,2013-2025,turnover_annual_v6,,,0.10,0.79,"0,79",676
+v6-results,v6:ROIC,ROIC,common34,Y26N,return_pct,,,0.10,6.19,"6,19",676
+v6-results,v6:CFOGrowth,CFOGrowth,common34,2013-2025,final_nav_usd,,,0.10,76478.47,"76478,47",677
+v6-results,v6:CFOGrowth,CFOGrowth,common34,2013-2025,cagr_pct,,,0.10,16.95,"16,95",677
+v6-results,v6:CFOGrowth,CFOGrowth,common34,2013-2025,max_drawdown_pct,,,0.10,-28.25,"-28,25",677
+v6-results,v6:CFOGrowth,CFOGrowth,common34,2013-2025,sharpe,,,0.10,0.88,"0,88",677
+v6-results,v6:CFOGrowth,CFOGrowth,common34,2013-2025,turnover_annual_v6,,,0.10,3.26,"3,26",677
+v6-results,v6:CFOGrowth,CFOGrowth,common34,Y26N,return_pct,,,0.10,-2.24,"-2,24",677
+v6-results,v6:RevenueGrowth,RevenueGrowth,common34,2013-2025,final_nav_usd,,,0.10,52008.3,"52008,30",678
+v6-results,v6:RevenueGrowth,RevenueGrowth,common34,2013-2025,cagr_pct,,,0.10,13.53,"13,53",678
+v6-results,v6:RevenueGrowth,RevenueGrowth,common34,2013-2025,max_drawdown_pct,,,0.10,-35.19,"-35,19",678
+v6-results,v6:RevenueGrowth,RevenueGrowth,common34,2013-2025,sharpe,,,0.10,0.71,"0,71",678
+v6-results,v6:RevenueGrowth,RevenueGrowth,common34,2013-2025,turnover_annual_v6,,,0.10,1.72,"1,72",678
+v6-results,v6:RevenueGrowth,RevenueGrowth,common34,Y26N,return_pct,,,0.10,-1.32,"-1,32",678
+v6-results,S06,CFOBlend,common34,2013-2025,final_nav_usd,,,0.10,92210.01,"92210,01",679
+v6-results,S06,CFOBlend,common34,2013-2025,cagr_pct,,,0.10,18.64,"18,64",679
+v6-results,S06,CFOBlend,common34,2013-2025,max_drawdown_pct,,,0.10,-28.86,"-28,86",679
+v6-results,S06,CFOBlend,common34,2013-2025,sharpe,,,0.10,0.97,"0,97",679
+v6-results,S06,CFOBlend,common34,2013-2025,turnover_annual_v6,,,0.10,3.25,"3,25",679
+v6-results,S06,CFOBlend,common34,Y26N,return_pct,,,0.10,0.41,"0,41",679
+v6-results,v6:M12,M12,common34,2013-2025,final_nav_usd,,,0.10,42967.04,"42967,04",680
+v6-results,v6:M12,M12,common34,2013-2025,cagr_pct,,,0.10,11.87,"11,87",680
+v6-results,v6:M12,M12,common34,2013-2025,max_drawdown_pct,,,0.10,-29.13,"-29,13",680
+v6-results,v6:M12,M12,common34,2013-2025,sharpe,,,0.10,0.66,"0,66",680
+v6-results,v6:M12,M12,common34,2013-2025,turnover_annual_v6,,,0.10,3.52,"3,52",680
+v6-results,v6:M12,M12,common34,Y26N,return_pct,,,0.10,-7.73,"-7,73",680
+v6-subperiods,SPY,SPY,benchmark,2013-2016,cagr_pct,,,0.10,13.5,"13,50",685
+v6-subperiods,SPY,SPY,benchmark,2017-2020,cagr_pct,,,0.10,15.67,"15,67",685
+v6-subperiods,SPY,SPY,benchmark,2021-2025,cagr_pct,,,0.10,14.66,"14,66",685
+v6-n10,SPY,SPY,benchmark,2013-2025,cagr_pct,10,,0.10,14.55,"14,55",685
+v6-n10,SPY,SPY,benchmark,2013-2025,max_drawdown_pct,10,,0.10,-33.72,"-33,72",685
+v6-subperiods,QQQ,QQQ,benchmark,2013-2016,cagr_pct,,,0.10,16.63,"16,63",686
+v6-subperiods,QQQ,QQQ,benchmark,2017-2020,cagr_pct,,,0.10,28.32,"28,32",686
+v6-subperiods,QQQ,QQQ,benchmark,2021-2025,cagr_pct,,,0.10,15.42,"15,42",686
+v6-n10,QQQ,QQQ,benchmark,2013-2025,cagr_pct,10,,0.10,19.56,"19,56",686
+v6-n10,QQQ,QQQ,benchmark,2013-2025,max_drawdown_pct,10,,0.10,-35.12,"-35,12",686
+v6-subperiods,EqualWeight,Equal,common34,2013-2016,cagr_pct,,,0.10,14.09,"14,09",687
+v6-subperiods,EqualWeight,Equal,common34,2017-2020,cagr_pct,,,0.10,18.18,"18,18",687
+v6-subperiods,EqualWeight,Equal,common34,2021-2025,cagr_pct,,,0.10,12.02,"12,02",687
+v6-n10,EqualWeight,Equal,common34,2013-2025,cagr_pct,10,,0.10,14.5,"14,50",687
+v6-n10,EqualWeight,Equal,common34,2013-2025,max_drawdown_pct,10,,0.10,-35.88,"-35,88",687
+v6-subperiods,v6:Static,Static,common34,2013-2016,cagr_pct,,,0.10,11.71,"11,71",688
+v6-subperiods,v6:Static,Static,common34,2017-2020,cagr_pct,,,0.10,18.61,"18,61",688
+v6-subperiods,v6:Static,Static,common34,2021-2025,cagr_pct,,,0.10,17.6,"17,60",688
+v6-n10,v6:Static/N10,Static,common34,2013-2025,cagr_pct,10,,0.10,14.33,"14,33",688
+v6-n10,v6:Static/N10,Static,common34,2013-2025,max_drawdown_pct,10,,0.10,-31.73,"-31,73",688
+v6-subperiods,v6:EqualFactors,EqualFactors,common34,2013-2016,cagr_pct,,,0.10,13.86,"13,86",689
+v6-subperiods,v6:EqualFactors,EqualFactors,common34,2017-2020,cagr_pct,,,0.10,18.18,"18,18",689
+v6-subperiods,v6:EqualFactors,EqualFactors,common34,2021-2025,cagr_pct,,,0.10,17.06,"17,06",689
+v6-n10,v6:EqualFactors/N10,EqualFactors,common34,2013-2025,cagr_pct,10,,0.10,14.86,"14,86",689
+v6-n10,v6:EqualFactors/N10,EqualFactors,common34,2013-2025,max_drawdown_pct,10,,0.10,-31.84,"-31,84",689
+v6-subperiods,v6:Dynamic,Dynamic,common34,2013-2016,cagr_pct,,,0.10,12.97,"12,97",690
+v6-subperiods,v6:Dynamic,Dynamic,common34,2017-2020,cagr_pct,,,0.10,17.71,"17,71",690
+v6-subperiods,v6:Dynamic,Dynamic,common34,2021-2025,cagr_pct,,,0.10,14.6,"14,60",690
+v6-n10,v6:Dynamic/N10,Dynamic,common34,2013-2025,cagr_pct,10,,0.10,15.33,"15,33",690
+v6-n10,v6:Dynamic/N10,Dynamic,common34,2013-2025,max_drawdown_pct,10,,0.10,-33.35,"-33,35",690
+v6-subperiods,S08,CashQuality,common34,2013-2016,cagr_pct,,,0.10,14.78,"14,78",691
+v6-subperiods,S08,CashQuality,common34,2017-2020,cagr_pct,,,0.10,22.26,"22,26",691
+v6-subperiods,S08,CashQuality,common34,2021-2025,cagr_pct,,,0.10,14.78,"14,78",691
+v6-n10,v6:CashQuality/N10,CashQuality,common34,2013-2025,cagr_pct,10,,0.10,15.28,"15,28",691
+v6-n10,v6:CashQuality/N10,CashQuality,common34,2013-2025,max_drawdown_pct,10,,0.10,-37.85,"-37,85",691
+v6-subperiods,S07,Profitability,common34,2013-2016,cagr_pct,,,0.10,9.86,"9,86",692
+v6-subperiods,S07,Profitability,common34,2017-2020,cagr_pct,,,0.10,21.63,"21,63",692
+v6-subperiods,S07,Profitability,common34,2021-2025,cagr_pct,,,0.10,18.55,"18,55",692
+v6-n10,v6:Profitability/N10,Profitability,common34,2013-2025,cagr_pct,10,,0.10,12.09,"12,09",692
+v6-n10,v6:Profitability/N10,Profitability,common34,2013-2025,max_drawdown_pct,10,,0.10,-37.57,"-37,57",692
+v6-subperiods,v6:ROIC,ROIC,common34,2013-2016,cagr_pct,,,0.10,8.99,"8,99",693
+v6-subperiods,v6:ROIC,ROIC,common34,2017-2020,cagr_pct,,,0.10,10.63,"10,63",693
+v6-subperiods,v6:ROIC,ROIC,common34,2021-2025,cagr_pct,,,0.10,18.65,"18,65",693
+v6-n10,v6:ROIC/N10,ROIC,common34,2013-2025,cagr_pct,10,,0.10,13.54,"13,54",693
+v6-n10,v6:ROIC/N10,ROIC,common34,2013-2025,max_drawdown_pct,10,,0.10,-39.5,"-39,50",693
+v6-subperiods,v6:CFOGrowth,CFOGrowth,common34,2013-2016,cagr_pct,,,0.10,16.44,"16,44",694
+v6-subperiods,v6:CFOGrowth,CFOGrowth,common34,2017-2020,cagr_pct,,,0.10,20.9,"20,90",694
+v6-subperiods,v6:CFOGrowth,CFOGrowth,common34,2021-2025,cagr_pct,,,0.10,14.44,"14,44",694
+v6-n10,v6:CFOGrowth/N10,CFOGrowth,common34,2013-2025,cagr_pct,10,,0.10,16.39,"16,39",694
+v6-n10,v6:CFOGrowth/N10,CFOGrowth,common34,2013-2025,max_drawdown_pct,10,,0.10,-27.44,"-27,44",694
+v6-subperiods,v6:RevenueGrowth,RevenueGrowth,common34,2013-2016,cagr_pct,,,0.10,8.88,"8,88",695
+v6-subperiods,v6:RevenueGrowth,RevenueGrowth,common34,2017-2020,cagr_pct,,,0.10,20.28,"20,28",695
+v6-subperiods,v6:RevenueGrowth,RevenueGrowth,common34,2021-2025,cagr_pct,,,0.10,11.98,"11,98",695
+v6-n10,v6:RevenueGrowth/N10,RevenueGrowth,common34,2013-2025,cagr_pct,10,,0.10,15.62,"15,62",695
+v6-n10,v6:RevenueGrowth/N10,RevenueGrowth,common34,2013-2025,max_drawdown_pct,10,,0.10,-30.46,"-30,46",695
+v6-subperiods,S06,CFOBlend,common34,2013-2016,cagr_pct,,,0.10,18.88,"18,88",696
+v6-subperiods,S06,CFOBlend,common34,2017-2020,cagr_pct,,,0.10,22.38,"22,38",696
+v6-subperiods,S06,CFOBlend,common34,2021-2025,cagr_pct,,,0.10,15.6,"15,60",696
+v6-n10,v6:CFOBlend/N10,CFOBlend,common34,2013-2025,cagr_pct,10,,0.10,15.28,"15,28",696
+v6-n10,v6:CFOBlend/N10,CFOBlend,common34,2013-2025,max_drawdown_pct,10,,0.10,-31.85,"-31,85",696
+v6-subperiods,v6:M12,M12,common34,2013-2016,cagr_pct,,,0.10,5.08,"5,08",697
+v6-subperiods,v6:M12,M12,common34,2017-2020,cagr_pct,,,0.10,19.86,"19,86",697
+v6-subperiods,v6:M12,M12,common34,2021-2025,cagr_pct,,,0.10,10.67,"10,67",697
+v6-n10,v6:M12/N10,M12,common34,2013-2025,cagr_pct,10,,0.10,14.01,"14,01",697
+v6-n10,v6:M12/N10,M12,common34,2013-2025,max_drawdown_pct,10,,0.10,-36.04,"-36,04",697
+v6-costs,v6:Static,Static,common34,2013-2025,cagr_pct,5,,0,16.3,"16,30",699
+v6-costs,v6:Static,Static,common34,2013-2025,cagr_pct,5,,0.10,16.02,"16,02",699
+v6-costs,v6:Static,Static,common34,2013-2025,cagr_pct,5,,0.25,15.6,"15,60",699
+v6-costs,v6:Static,Static,common34,2013-2025,cagr_pct,5,,0.50,14.91,"14,91",699
+v6-costs,v6:EqualFactors,EqualFactors,common34,2013-2025,cagr_pct,5,,0,16.66,"16,66",699
+v6-costs,v6:EqualFactors,EqualFactors,common34,2013-2025,cagr_pct,5,,0.10,16.36,"16,36",699
+v6-costs,v6:EqualFactors,EqualFactors,common34,2013-2025,cagr_pct,5,,0.25,15.9,"15,90",699
+v6-costs,v6:EqualFactors,EqualFactors,common34,2013-2025,cagr_pct,5,,0.50,15.14,"15,14",699
+v6-costs,v6:Dynamic,Dynamic,common34,2013-2025,cagr_pct,5,,0,15.28,"15,28",699
+v6-costs,v6:Dynamic,Dynamic,common34,2013-2025,cagr_pct,5,,0.10,15,"15,00",699
+v6-costs,v6:Dynamic,Dynamic,common34,2013-2025,cagr_pct,5,,0.25,14.57,"14,57",699
+v6-costs,v6:Dynamic,Dynamic,common34,2013-2025,cagr_pct,5,,0.50,13.85,"13,85",699
+v6-costs,S06,CFOBlend,common34,2013-2025,cagr_pct,5,,0,19.03,"19,03",699
+v6-costs,S06,CFOBlend,common34,2013-2025,cagr_pct,5,,0.10,18.64,"18,64",699
+v6-costs,S06,CFOBlend,common34,2013-2025,cagr_pct,5,,0.25,18.07,"18,07",699
+v6-costs,S06,CFOBlend,common34,2013-2025,cagr_pct,5,,0.50,17.11,"17,11",699
+qarp-results,SPY,SPY,benchmark,2013-2025,final_nav_usd,,,0.10,58469,58.469 $,301
+qarp-results,SPY,SPY,benchmark,2013-2025,cagr_pct,,,0.10,14.56,"14,56%",301
+qarp-results,SPY,SPY,benchmark,2013-2025,max_drawdown_pct,,,0.10,-33.7,"−33,70%",301
+qarp-results,SPY,SPY,benchmark,2013-2025,sharpe,,,0.10,0.89,"0,89",301
+qarp-results,QQQ,QQQ,benchmark,2013-2025,final_nav_usd,,,0.10,101888,101.888 $,302
+qarp-results,QQQ,QQQ,benchmark,2013-2025,cagr_pct,,,0.10,19.56,"19,56%",302
+qarp-results,QQQ,QQQ,benchmark,2013-2025,max_drawdown_pct,,,0.10,-35.12,"−35,12%",302
+qarp-results,QQQ,QQQ,benchmark,2013-2025,sharpe,,,0.10,0.96,"0,96",302
+qarp-results,EqualWeight,Equal Weight,independent150_qarp,2013-2025,final_nav_usd,,,0.10,54451,54.451 $,303
+qarp-results,EqualWeight,Equal Weight,independent150_qarp,2013-2025,cagr_pct,,,0.10,13.93,"13,93%",303
+qarp-results,EqualWeight,Equal Weight,independent150_qarp,2013-2025,max_drawdown_pct,,,0.10,-39.36,"−39,36%",303
+qarp-results,EqualWeight,Equal Weight,independent150_qarp,2013-2025,sharpe,,,0.10,0.87,"0,87",303
+qarp-results,ROIC,ROIC,independent150_qarp,2013-2025,final_nav_usd,,,0.10,44957,44.957 $,304
+qarp-results,ROIC,ROIC,independent150_qarp,2013-2025,cagr_pct,,,0.10,12.26,"12,26%",304
+qarp-results,ROIC,ROIC,independent150_qarp,2013-2025,max_drawdown_pct,,,0.10,-39.17,"−39,17%",304
+qarp-results,ROIC,ROIC,independent150_qarp,2013-2025,sharpe,,,0.10,0.73,"0,73",304
+qarp-results,QARP1,QARP 1,independent150_qarp,2013-2025,final_nav_usd,,,0.10,49768,49.768 $,305
+qarp-results,QARP1,QARP 1,independent150_qarp,2013-2025,cagr_pct,,,0.10,13.15,"13,15%",305
+qarp-results,QARP1,QARP 1,independent150_qarp,2013-2025,max_drawdown_pct,,,0.10,-44.11,"−44,11%",305
+qarp-results,QARP1,QARP 1,independent150_qarp,2013-2025,sharpe,,,0.10,0.74,"0,74",305
+qarp-results,QARP2,QARP 2,independent150_qarp,2013-2025,final_nav_usd,,,0.10,36748,36.748 $,306
+qarp-results,QARP2,QARP 2,independent150_qarp,2013-2025,cagr_pct,,,0.10,10.54,"10,54%",306
+qarp-results,QARP2,QARP 2,independent150_qarp,2013-2025,max_drawdown_pct,,,0.10,-50.39,"−50,39%",306
+qarp-results,QARP2,QARP 2,independent150_qarp,2013-2025,sharpe,,,0.10,0.61,"0,61",306
+qarp-results,QARP3,QARP 3,independent150_qarp,2013-2025,final_nav_usd,,,0.10,52632,52.632 $,307
+qarp-results,QARP3,QARP 3,independent150_qarp,2013-2025,cagr_pct,,,0.10,13.63,"13,63%",307
+qarp-results,QARP3,QARP 3,independent150_qarp,2013-2025,max_drawdown_pct,,,0.10,-44.11,"−44,11%",307
+qarp-results,QARP3,QARP 3,independent150_qarp,2013-2025,sharpe,,,0.10,0.75,"0,75",307
+qarp-results,S09,QARP 4,independent150_qarp,2013-2025,final_nav_usd,,,0.10,70434,70.434 $,308
+qarp-results,S09,QARP 4,independent150_qarp,2013-2025,cagr_pct,,,0.10,16.21,"16,21%",308
+qarp-results,S09,QARP 4,independent150_qarp,2013-2025,max_drawdown_pct,,,0.10,-35.11,"−35,11%",308
+qarp-results,S09,QARP 4,independent150_qarp,2013-2025,sharpe,,,0.10,0.9,"0,90",308
+qarp-subperiods,SPY,SPY,benchmark,2013-2016,cagr_pct,,,0.10,13.51,"13,51%",312
+qarp-subperiods,SPY,SPY,benchmark,2017-2020,cagr_pct,,,0.10,15.68,"15,68%",312
+qarp-subperiods,SPY,SPY,benchmark,2021-2025,cagr_pct,,,0.10,14.67,"14,67%",312
+qarp-subperiods,SPY,SPY,benchmark,Y26N,return_pct,,,0.10,8.01,"8,01%",312
+qarp-subperiods,QQQ,QQQ,benchmark,2013-2016,cagr_pct,,,0.10,16.63,"16,63%",313
+qarp-subperiods,QQQ,QQQ,benchmark,2017-2020,cagr_pct,,,0.10,28.32,"28,32%",313
+qarp-subperiods,QQQ,QQQ,benchmark,2021-2025,cagr_pct,,,0.10,15.41,"15,41%",313
+qarp-subperiods,QQQ,QQQ,benchmark,Y26N,return_pct,,,0.10,7.6,"7,60%",313
+qarp-subperiods,EqualWeight,Equal Weight,independent150_qarp,2013-2016,cagr_pct,,,0.10,17.36,"17,36%",314
+qarp-subperiods,EqualWeight,Equal Weight,independent150_qarp,2017-2020,cagr_pct,,,0.10,13.29,"13,29%",314
+qarp-subperiods,EqualWeight,Equal Weight,independent150_qarp,2021-2025,cagr_pct,,,0.10,12.06,"12,06%",314
+qarp-subperiods,EqualWeight,Equal Weight,independent150_qarp,Y26N,return_pct,,,0.10,11.2,"11,20%",314
+qarp-subperiods,ROIC,ROIC,independent150_qarp,2013-2016,cagr_pct,,,0.10,18.03,"18,03%",315
+qarp-subperiods,ROIC,ROIC,independent150_qarp,2017-2020,cagr_pct,,,0.10,4.95,"4,95%",315
+qarp-subperiods,ROIC,ROIC,independent150_qarp,2021-2025,cagr_pct,,,0.10,14.1,"14,10%",315
+qarp-subperiods,ROIC,ROIC,independent150_qarp,Y26N,return_pct,,,0.10,12.58,"12,58%",315
+qarp-subperiods,QARP1,QARP 1,independent150_qarp,2013-2016,cagr_pct,,,0.10,19.28,"19,28%",316
+qarp-subperiods,QARP1,QARP 1,independent150_qarp,2017-2020,cagr_pct,,,0.10,6.03,"6,03%",316
+qarp-subperiods,QARP1,QARP 1,independent150_qarp,2021-2025,cagr_pct,,,0.10,14.68,"14,68%",316
+qarp-subperiods,QARP1,QARP 1,independent150_qarp,Y26N,return_pct,,,0.10,20.89,"20,89%",316
+qarp-subperiods,QARP2,QARP 2,independent150_qarp,2013-2016,cagr_pct,,,0.10,18.47,"18,47%",317
+qarp-subperiods,QARP2,QARP 2,independent150_qarp,2017-2020,cagr_pct,,,0.10,2.51,"2,51%",317
+qarp-subperiods,QARP2,QARP 2,independent150_qarp,2021-2025,cagr_pct,,,0.10,11.52,"11,52%",317
+qarp-subperiods,QARP2,QARP 2,independent150_qarp,Y26N,return_pct,,,0.10,24.72,"24,72%",317
+qarp-subperiods,QARP3,QARP 3,independent150_qarp,2013-2016,cagr_pct,,,0.10,20.71,"20,71%",318
+qarp-subperiods,QARP3,QARP 3,independent150_qarp,2017-2020,cagr_pct,,,0.10,6.14,"6,14%",318
+qarp-subperiods,QARP3,QARP 3,independent150_qarp,2021-2025,cagr_pct,,,0.10,14.84,"14,84%",318
+qarp-subperiods,QARP3,QARP 3,independent150_qarp,Y26N,return_pct,,,0.10,23.76,"23,76%",318
+qarp-subperiods,S09,QARP 4,independent150_qarp,2013-2016,cagr_pct,,,0.10,17.29,"17,29%",319
+qarp-subperiods,S09,QARP 4,independent150_qarp,2017-2020,cagr_pct,,,0.10,11.62,"11,62%",319
+qarp-subperiods,S09,QARP 4,independent150_qarp,2021-2025,cagr_pct,,,0.10,19.33,"19,33%",319
+qarp-subperiods,S09,QARP 4,independent150_qarp,Y26N,return_pct,,,0.10,10.36,"10,36%",319
+qarp-sensitivity,ROIC,ROIC,independent150_qarp,2013-2025,cagr_pct,10,1/4/7/10,0.10,12.26,"12,26%",331
+qarp-sensitivity,ROIC/N10/1/7,ROIC,independent150_qarp,2013-2025,cagr_pct,10,1/7,0.10,11.98,"11,98%",331
+qarp-sensitivity,ROIC/N20/1/4/7/10,ROIC,independent150_qarp,2013-2025,cagr_pct,20,1/4/7/10,0.10,13.49,"13,49%",331
+qarp-sensitivity,ROIC/N20/1/7,ROIC,independent150_qarp,2013-2025,cagr_pct,20,1/7,0.10,13.53,"13,53%",331
+qarp-sensitivity,QARP1,QARP 1,independent150_qarp,2013-2025,cagr_pct,10,1/4/7/10,0.10,13.15,"13,15%",332
+qarp-sensitivity,QARP1/N10/1/7,QARP 1,independent150_qarp,2013-2025,cagr_pct,10,1/7,0.10,12.02,"12,02%",332
+qarp-sensitivity,QARP1/N20/1/4/7/10,QARP 1,independent150_qarp,2013-2025,cagr_pct,20,1/4/7/10,0.10,15.88,"15,88%",332
+qarp-sensitivity,QARP1/N20/1/7,QARP 1,independent150_qarp,2013-2025,cagr_pct,20,1/7,0.10,15.88,"15,88%",332
+qarp-sensitivity,QARP2,QARP 2,independent150_qarp,2013-2025,cagr_pct,10,1/4/7/10,0.10,10.54,"10,54%",333
+qarp-sensitivity,QARP2/N10/1/7,QARP 2,independent150_qarp,2013-2025,cagr_pct,10,1/7,0.10,10.78,"10,78%",333
+qarp-sensitivity,QARP2/N20/1/4/7/10,QARP 2,independent150_qarp,2013-2025,cagr_pct,20,1/4/7/10,0.10,14.11,"14,11%",333
+qarp-sensitivity,QARP2/N20/1/7,QARP 2,independent150_qarp,2013-2025,cagr_pct,20,1/7,0.10,14.7,"14,70%",333
+qarp-sensitivity,QARP3,QARP 3,independent150_qarp,2013-2025,cagr_pct,10,1/4/7/10,0.10,13.63,"13,63%",334
+qarp-sensitivity,QARP3/N10/1/7,QARP 3,independent150_qarp,2013-2025,cagr_pct,10,1/7,0.10,12.68,"12,68%",334
+qarp-sensitivity,QARP3/N20/1/4/7/10,QARP 3,independent150_qarp,2013-2025,cagr_pct,20,1/4/7/10,0.10,14.77,"14,77%",334
+qarp-sensitivity,QARP3/N20/1/7,QARP 3,independent150_qarp,2013-2025,cagr_pct,20,1/7,0.10,14.36,"14,36%",334
+qarp-sensitivity,S09,QARP 4,independent150_qarp,2013-2025,cagr_pct,10,1/4/7/10,0.10,16.21,"16,21%",335
+qarp-sensitivity,QARP4/N10/1/7,QARP 4,independent150_qarp,2013-2025,cagr_pct,10,1/7,0.10,14.5,"14,50%",335
+qarp-sensitivity,QARP4/N20/1/4/7/10,QARP 4,independent150_qarp,2013-2025,cagr_pct,20,1/4/7/10,0.10,14.69,"14,69%",335
+qarp-sensitivity,QARP4/N20/1/7,QARP 4,independent150_qarp,2013-2025,cagr_pct,20,1/7,0.10,14.19,"14,19%",335
+structural,structural,monthly_signals,common34,structural,monthly_signals,,,,167,167,459
+structural,structural,eligible_min,common34,structural,eligible_min,,,,15,15,459
+structural,structural,eligible_max,common34,structural,eligible_max,,,,27,27,459
+structural,structural,eligible_mean,common34,structural,eligible_mean,,,,21.75,"21,75",459
+structural,structural,yahoo_sessions,common34,structural,yahoo_sessions,,,,4505,4.505,459
+structural,structural,yahoo_sessions_dg,common34,structural,yahoo_sessions_dg,,,,4286,4.286,459
+structural,structural,quarterly_evaluations,common34,structural,quarterly_evaluations,,,,56,56,658
+structural,structural,quarterly_evaluations_2013_2025,common34,structural,quarterly_evaluations_2013_2025,,,,52,52,658
+structural,structural,eligible_mean_quarterly,common34,structural,eligible_mean_quarterly,,,,21.7,"21,7",658
+structural,structural,Cnsmr,common34,structural,ff5_count,,,,11,11,457
+structural,structural,Other,common34,structural,ff5_count,,,,8,8,457
+structural,structural,Manuf,common34,structural,ff5_count,,,,6,6,457
+structural,structural,HiTec,common34,structural,ff5_count,,,,6,6,457
+structural,structural,Hlth,common34,structural,ff5_count,,,,3,3,457
+structural,structural,BusEq,common34,structural,ff12_count,,,,6,6,457
+structural,structural,NoDur,common34,structural,ff12_count,,,,6,6,457
+structural,structural,Shops,common34,structural,ff12_count,,,,5,5,457
+structural,structural,Other,common34,structural,ff12_count,,,,4,4,457
+structural,structural,Money,common34,structural,ff12_count,,,,4,4,457
+structural,structural,Utils,common34,structural,ff12_count,,,,3,3,457
+structural,structural,Hlth,common34,structural,ff12_count,,,,3,3,457
+structural,structural,Manuf,common34,structural,ff12_count,,,,2,2,457
+structural,structural,Enrgy,common34,structural,ff12_count,,,,1,1,457
+structural,structural,members_2013,independent150,structural,members_2013,,,,500,500,382
+structural,structural,sample_selected,independent150,structural,sample_selected,,,,150,150,382
+structural,structural,sample_mapped,independent150,structural,sample_mapped,,,,110,110,382
+structural,structural,sample_ebit_history,independent150,structural,sample_ebit_history,,,,76,76,382
+structural,structural,roic_eligible_min,independent150,structural,roic_eligible_min,,,,53,53,382
+structural,structural,roic_eligible_max,independent150,structural,roic_eligible_max,,,,68,68,382
+structural,structural,qarp_eligible_min,independent150_qarp,structural,qarp_eligible_min,,,,39,39,297
+structural,structural,qarp_eligible_max,independent150_qarp,structural,qarp_eligible_max,,,,50,50,297
+structural,structural,qarp_eligible_mean,independent150_qarp,structural,qarp_eligible_mean,,,,45.4,"45,4",297
+structural,structural,qarp_monthly_signals,independent150_qarp,structural,qarp_monthly_signals,,,,167,167,297
