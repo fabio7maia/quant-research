@@ -1,9 +1,9 @@
 # Plan — Independent quantitative audit
 
 - **Date:** 2026-12-11
-- **Status:** In progress
+- **Status:** Done
 - **Resume prompt:** ask
-- **Next step:** Phase 11: add `validation/report_template.md`, run `python -m validation.final_report`, commit `REPORT.md`.
+- **Next step:** None. Follow-ups (CI for Python tests, prospective observation) need a new decision by the user.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -294,7 +294,7 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | 8 — Corrected evaluation (periods, universes, latest session) | Done | `613b11d`, `83566d1`, this commit | dataset v3; run `corrected-v3` (1176 runs, 0 failed); statuses provisional |
 | 9 — Robustness and random portfolios | Done | `eb79591`, this commit | run `robustness-v3`; 45 sets of 1,000 random portfolios, 0 failed runs |
 | 10 — Search-space inference, walk-forward, factor regressions | Done | `5eaaf2c`, `bfd70d2`, `cc64a77`, `529bfab` | run `inference-v3`; Reality Check and SPA p >= 0.31; no strategy passes Holm |
-| 11 — Final report, verdicts, scores | In progress | `083f926`, `9d89ba9` | verdicts, scores and report builder done; `REPORT.md` not written |
+| 11 — Final report, verdicts, scores | Done | `083f926`, `9d89ba9`, this commit | `REPORT.md` rendered and checked; 6 refuted, 5 inconclusive, 0 supported |
 
 Statuses: `Pending`, `Next`, `In progress`, `Done`, `Blocked`. `Done` only when every exit
 criterion is validated.
@@ -598,9 +598,9 @@ criterion is validated.
   probabilities; what could not be confirmed and why; follow-ups (CI for Python tests F16, prospective
   test protocol).
 - Exit criteria:
-  - [ ] Every number in REPORT.md traces to a committed aggregate with run_id + run.json sha256.
+  - [x] Every number in REPORT.md traces to a committed aggregate with run_id + run.json sha256.
   - [x] Every strategy S01–S11 has legacy status, corrected status, final verdict and five scores.
-  - [ ] Blocks and unconfirmed items listed explicitly.
+  - [x] Blocks and unconfirmed items listed explicitly.
 - Validation: standard commands; a script check that every run_id cited exists in
   `results/independent-audit/**`.
 
@@ -866,3 +866,4 @@ publishing any raw or derived market/fundamental data.
   to write the report template, so it was handed back to the orchestrator; the four `ReportTests` are
   skipped until it exists. Then: render, run the tests, update the two "report not written" sentences
   (audit README, root README), tick the Phase 11 criteria and set the status to Done.
+- 2026-12-11 — Phase 11 closed by the orchestrator: report template written from the sub-agent hand-back, `REPORT.md` rendered and checked, 177 tests pass. The number checker now ignores section numbers and dated security labels. Unmet mission items are listed in REPORT.md section 17 (data end 2026-12-09, S09 not reproduced, no PRs, no CI, no human review).

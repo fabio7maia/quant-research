@@ -25,5 +25,5 @@ of every strategy, with their inputs; `frozen/prospective-v1.json` freezes the r
 prospective observation (a record only, no paper trading). Both are written by
 `python -m validation.final_report`.
 
-The final report is not written yet: its template (`validation/report_template.md`) is missing, so
-`REPORT.md` does not exist. Nothing here is a validation of any strategy.
+[REPORT.md](REPORT.md) is the final report (European Portuguese), rendered from
+`validation/report_template.md`; do not edit it by hand. Nothing here is a validation of any strategy.

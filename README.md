@@ -34,7 +34,7 @@ Only run acquisition after reviewing provider terms. All raw and normalized data
 
 ## Next milestone
 
-Finish the audit's final report, then follow the frozen rules on future data only
+Read the [final audit report](research/independent-audit/REPORT.md); then follow the frozen rules on future data only
 ([prospective record](results/independent-audit/frozen/prospective-v1.json)). No deployment, integration or
 paper trading is planned. Open follow-up: run the Python tests in CI.
 

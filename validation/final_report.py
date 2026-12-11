@@ -681,6 +681,9 @@ CONSTANTS = {"100", "144", "150", "252", "500", "1000", "5000"} | {str(y) for y 
 def hand_typed_numbers(template):
     """Decimals and large integers typed into the template instead of coming from an aggregate."""
     text = re.sub(r"\{\{[^{}]+\}\}", " ", template)
+    # Section numbers and dated security labels (BBBY-202305) are names, not results.
+    text = re.sub(r"(?m)^#{1,6} \d+(?:\.\d+)*", " ", text)
+    text = re.sub(r"\b[A-Z]+-\d{6}\b", " ", text)
     decimals = re.findall(r"(?<![\w.])\d+[.,]\d+(?![\w])", text)
     integers = [n for n in re.findall(r"(?<![\w.,])\d{3,}(?![\w])", text) if n not in CONSTANTS]
     return decimals + integers
