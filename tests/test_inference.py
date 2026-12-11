@@ -5,6 +5,7 @@ import statistics as st
 import unittest
 
 from validation import inference as inf
+from validation import inference_run as runner
 from validation import ranking_ic as ic
 
 D = dt.date
@@ -177,6 +178,20 @@ class RankingTests(unittest.TestCase):
         self.assertAlmostEqual(c["top_minus_universe"], 0.07 - 0.045)
         s = ic.summarize([c, c])
         self.assertEqual((s["cohorts"], s["ic"]["n"]), (2, 2))
+
+
+class RunnerTests(unittest.TestCase):
+    def test_grid_has_the_144_documented_configurations(self):
+        self.assertEqual(len(runner.GRID), 144)
+        self.assertTrue(set(runner.SAME_AS.values()) <= set(runner.GRID))
+
+    def test_holm_needs_both_block_lengths(self):
+        tests = {(f, s, b): dict(p_raw=0.0001 if s == "S01" or (s == "S02" and b == 21) else 0.5,
+                                 observed_annualized_geometric_relative_pct=1.0)
+                 for f in runner.FAMILIES for s in runner.RANKED for b in runner.BLOCKS}
+        cells = runner.multiplicity(tests)[runner.PRIMARY]["strategies"]
+        self.assertTrue(cells["S01"]["holm_below_0_05_both_blocks"])
+        self.assertFalse(cells["S02"]["holm_below_0_05_both_blocks"])
 
 
 if __name__ == "__main__":
