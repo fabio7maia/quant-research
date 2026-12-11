@@ -1,0 +1,5 @@
+event_id,label,settlement_session,value_per_share_usd,contingent_nominal_usd,source_url
+settlement:WBA:2025-08-28,WBA,2025-08-28,11.45,3.00,https://www.sec.gov/Archives/edgar/data/1618921/000119312525190603/d87240d8k.htm
+settlement:ANSS:2025-07-17,ANSS,2025-07-17,394.0609,0.00,https://www.sec.gov/Archives/edgar/data/1013462/000114036125026141/ef20052066_8k.htm
+settlement:CCE:2016-05-31,CCE,2016-05-31,53.31,0.00,https://www.sec.gov/Archives/edgar/data/1491675/000119312516610069/d201852d8k.htm
+settlement:HES:2025-07-18,HES,2025-07-18,155.1645,0.00,https://www.sec.gov/Archives/edgar/data/4447/000095014225001950/eh250651090_8k.htm

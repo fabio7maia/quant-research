@@ -4,6 +4,8 @@ Data: 2026-12-11. Plano operacional completo, com o estado de cada fase:
 [docs/plans/factor-discovery-and-sustainable-alpha.md](../../docs/plans/factor-discovery-and-sustainable-alpha.md).
 Não é aconselhamento de investimento e não autoriza ordens.
 
+**Estado (2026-12-11): concluído com STOP.** Ver [FINAL_REPORT.md](FINAL_REPORT.md).
+
 ## Pergunta
 
 Existe um método quantitativo simples, robusto, economicamente fundamentado e reprodutível que apresente

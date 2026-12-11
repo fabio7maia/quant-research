@@ -1,0 +1,392 @@
+{
+ "by_signal_year": {
+  "2012": {
+   "priced": 493,
+   "settlement": 6
+  },
+  "2013": {
+   "last_price": 11,
+   "priced": 5918,
+   "settlement": 71
+  },
+  "2014": {
+   "last_price": 14,
+   "no_entry_price": 2,
+   "priced": 5877,
+   "settlement": 107
+  },
+  "2015": {
+   "no_entry_price": 1,
+   "priced": 5750,
+   "settlement": 247,
+   "terminal_at_signal": 1
+  },
+  "2016": {
+   "last_price": 27,
+   "no_entry_price": 6,
+   "priced": 5802,
+   "settlement": 164
+  },
+  "2017": {
+   "last_price": 21,
+   "no_entry_price": 2,
+   "priced": 5862,
+   "settlement": 113,
+   "terminal_at_signal": 1
+  },
+  "2018": {
+   "no_entry_price": 2,
+   "priced": 5849,
+   "settlement": 146,
+   "terminal_at_signal": 2
+  },
+  "2019": {
+   "no_entry_price": 1,
+   "priced": 5903,
+   "settlement": 96
+  },
+  "2020": {
+   "priced": 5922,
+   "settlement": 78
+  },
+  "2021": {
+   "priced": 5916,
+   "settlement": 84
+  },
+  "2022": {
+   "last_price": 1,
+   "no_entry_price": 1,
+   "priced": 5917,
+   "settlement": 78,
+   "terminal_at_signal": 3
+  },
+  "2023": {
+   "last_price": 5,
+   "priced": 5965,
+   "settlement": 30
+  },
+  "2024": {
+   "priced": 5935,
+   "settlement": 65
+  },
+  "2025": {
+   "horizon_beyond_data": 500,
+   "priced": 5412,
+   "settlement": 87
+  },
+  "2026": {
+   "horizon_beyond_data": 5500
+  }
+ },
+ "by_status": {
+  "horizon_beyond_data": 6000,
+  "last_price": 79,
+  "no_entry_price": 15,
+  "priced": 76521,
+  "settlement": 1372,
+  "terminal_at_signal": 7
+ },
+ "definition": "status of the 12 month forward return of every member at every monthly signal; no value",
+ "exceptions": [
+  {
+   "first_signal": "2016-04-29",
+   "label": "ADT-201604",
+   "last_price_date": "2016-04-29",
+   "last_signal": "2016-04-29",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2018-11-30",
+   "label": "AET-201811",
+   "last_price_date": "2018-11-28",
+   "last_signal": "2018-11-30",
+   "reason": "settled_before_signal",
+   "signals": 1,
+   "status": "terminal_at_signal"
+  },
+  {
+   "first_signal": "2018-09-28",
+   "label": "ANDV-201809",
+   "last_price_date": "2018-09-28",
+   "last_signal": "2018-09-28",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2016-07-29",
+   "label": "BBBY-202305",
+   "last_price_date": "2018-03-07",
+   "last_signal": "2017-01-31",
+   "reason": "end_session_unpriced",
+   "signals": 7,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2017-03-31",
+   "label": "BBBY-202305",
+   "last_price_date": "2018-03-07",
+   "last_signal": "2017-06-30",
+   "reason": "series_ends_after_index_removal_without_settlement",
+   "signals": 4,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2017-12-29",
+   "label": "BCR-201712",
+   "last_price_date": "2017-12-28",
+   "last_signal": "2017-12-29",
+   "reason": "settled_before_signal",
+   "signals": 1,
+   "status": "terminal_at_signal"
+  },
+  {
+   "first_signal": "2014-04-30",
+   "label": "BEAM-201404",
+   "last_price_date": "2014-04-30",
+   "last_signal": "2014-04-30",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2016-01-29",
+   "label": "BRCM-201601",
+   "last_price_date": "2016-01-29",
+   "last_signal": "2016-01-29",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2018-11-30",
+   "label": "COL-201811",
+   "last_price_date": "2018-11-26",
+   "last_signal": "2018-11-30",
+   "reason": "settled_before_signal",
+   "signals": 1,
+   "status": "terminal_at_signal"
+  },
+  {
+   "first_signal": "2016-06-30",
+   "label": "CPGX-201606",
+   "last_price_date": "2016-06-30",
+   "last_signal": "2016-06-30",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2022-09-30",
+   "label": "CTXS",
+   "last_price_date": "2022-09-29",
+   "last_signal": "2022-09-30",
+   "reason": "settled_before_signal",
+   "signals": 1,
+   "status": "terminal_at_signal"
+  },
+  {
+   "first_signal": "2017-08-31",
+   "label": "DD-201708",
+   "last_price_date": "2017-08-31",
+   "last_signal": "2017-08-31",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2022-12-30",
+   "label": "DISH",
+   "last_price_date": "2023-12-29",
+   "last_signal": "2023-05-31",
+   "reason": "series_ends_after_index_removal_without_settlement",
+   "signals": 6,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2016-04-29",
+   "label": "DNB",
+   "last_price_date": "2018-03-07",
+   "last_signal": "2017-01-31",
+   "reason": "end_session_unpriced",
+   "signals": 10,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2017-03-31",
+   "label": "DNB",
+   "last_price_date": "2018-03-07",
+   "last_signal": "2017-03-31",
+   "reason": "series_ends_after_index_removal_without_settlement",
+   "signals": 1,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2017-08-31",
+   "label": "DOW-201708",
+   "last_price_date": "2017-08-31",
+   "last_signal": "2017-08-31",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2022-09-30",
+   "label": "DRE",
+   "last_price_date": "2022-09-30",
+   "last_signal": "2022-09-30",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2014-06-30",
+   "label": "FRX-201406",
+   "last_price_date": "2014-06-30",
+   "last_signal": "2014-06-30",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2016-04-29",
+   "label": "FTR",
+   "last_price_date": "2018-03-07",
+   "last_signal": "2017-01-31",
+   "reason": "end_session_unpriced",
+   "signals": 10,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2016-06-30",
+   "label": "GAS-201606",
+   "last_price_date": "2016-06-30",
+   "last_signal": "2016-06-30",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2015-10-30",
+   "label": "HCBK-201510",
+   "last_price_date": "2015-10-30",
+   "last_signal": "2015-10-30",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2014-04-30",
+   "label": "IGT-201504",
+   "last_price_date": "2015-04-06",
+   "last_signal": "2014-05-30",
+   "reason": "series_ends_after_index_removal_without_settlement",
+   "signals": 2,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2022-02-28",
+   "label": "INFO-202203",
+   "last_price_date": "2022-02-25",
+   "last_signal": "2022-02-28",
+   "reason": "settled_before_signal",
+   "signals": 1,
+   "status": "terminal_at_signal"
+  },
+  {
+   "first_signal": "2013-02-28",
+   "label": "LIFE-201402",
+   "last_price_date": "2014-02-03",
+   "last_signal": "2013-12-31",
+   "reason": "series_ends_after_index_removal_without_settlement",
+   "signals": 11,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2019-06-28",
+   "label": "LLL",
+   "last_price_date": "2019-06-28",
+   "last_signal": "2019-06-28",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2016-10-31",
+   "label": "LVLT-201710",
+   "last_price_date": "2017-10-31",
+   "last_signal": "2017-09-29",
+   "reason": "series_ends_after_index_removal_without_settlement",
+   "signals": 12,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2017-03-31",
+   "label": "MNK",
+   "last_price_date": "2018-03-27",
+   "last_signal": "2017-06-30",
+   "reason": "series_ends_after_index_removal_without_settlement",
+   "signals": 4,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2016-01-29",
+   "label": "PCP-201601",
+   "last_price_date": "2016-01-29",
+   "last_signal": "2016-01-29",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2018-12-31",
+   "label": "SCG-201812",
+   "last_price_date": "2018-12-31",
+   "last_signal": "2018-12-31",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2014-01-31",
+   "label": "SWY-201501",
+   "last_price_date": "2015-01-29",
+   "last_signal": "2014-12-31",
+   "reason": "series_ends_after_index_removal_without_settlement",
+   "signals": 12,
+   "status": "last_price"
+  },
+  {
+   "first_signal": "2016-06-30",
+   "label": "TE-201606",
+   "last_price_date": "2016-06-30",
+   "last_signal": "2016-06-30",
+   "reason": "settled_at_entry",
+   "signals": 1,
+   "status": "no_entry_price"
+  },
+  {
+   "first_signal": "2015-06-30",
+   "label": "TEG-201506",
+   "last_price_date": "2015-06-29",
+   "last_signal": "2015-06-30",
+   "reason": "settled_before_signal",
+   "signals": 1,
+   "status": "terminal_at_signal"
+  },
+  {
+   "first_signal": "2022-10-31",
+   "label": "TWTR",
+   "last_price_date": "2022-10-27",
+   "last_signal": "2022-10-31",
+   "reason": "settled_before_signal",
+   "signals": 1,
+   "status": "terminal_at_signal"
+  }
+ ],
+ "horizon_months": 12,
+ "member_dates": 83994,
+ "unexplained": 0
+}

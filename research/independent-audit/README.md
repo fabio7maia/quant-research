@@ -27,3 +27,7 @@ prospective observation (a record only, no paper trading). Both are written by
 
 [REPORT.md](REPORT.md) is the final report (European Portuguese), rendered from
 `validation/report_template.md`; do not edit it by hand. Nothing here is a validation of any strategy.
+
+`frozen/prospective-v2.json` supersedes `prospective-v1.json`, which is kept byte-identical (v2 records its
+sha256). It only clarifies the universe: v1 names U34 (S09: U150) in each strategy and U_PIT in its rules;
+U_PIT applies, and the original value is kept in `original_universe`. No other rule or parameter changes.

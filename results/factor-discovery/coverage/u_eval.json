@@ -1,0 +1,106 @@
+{
+  "required_factors": [
+    "A1",
+    "A2",
+    "A3",
+    "B1",
+    "B2",
+    "B3",
+    "C2",
+    "C3",
+    "D1",
+    "D2",
+    "D3",
+    "E1",
+    "F1"
+  ],
+  "dropped_factors": [
+    "C1"
+  ],
+  "min_mean_u_eval": 250,
+  "rule": "validation.factor_eval.coverage_rule on the exploratory signals with a complete 6M horizon",
+  "signals": 162,
+  "first_signal": "2012-12-31",
+  "last_signal": "2026-05-29",
+  "u_eval": {
+    "mean": 275.1296296296296,
+    "min": 212,
+    "median": 286.0,
+    "max": 307
+  },
+  "coverage": {
+    "A1": {
+      "name": "MOM_12_1",
+      "mean_names": 397.821
+    },
+    "A2": {
+      "name": "MOM_6_1",
+      "mean_names": 398.895
+    },
+    "A3": {
+      "name": "RESMOM_12_1",
+      "mean_names": 393.809
+    },
+    "B1": {
+      "name": "CFO_GROWTH",
+      "mean_names": 385.58
+    },
+    "B2": {
+      "name": "REV_GROWTH",
+      "mean_names": 369.593
+    },
+    "B3": {
+      "name": "ASSET_GROWTH",
+      "mean_names": 396.679
+    },
+    "C1": {
+      "name": "GP_A",
+      "mean_names": 280.735
+    },
+    "C2": {
+      "name": "OP_A",
+      "mean_names": 340.623
+    },
+    "C3": {
+      "name": "ACCRUALS",
+      "mean_names": 395.617
+    },
+    "D1": {
+      "name": "EBIT_EV",
+      "mean_names": 332.994
+    },
+    "D2": {
+      "name": "FCF_YIELD",
+      "mean_names": 388.383
+    },
+    "D3": {
+      "name": "BM",
+      "mean_names": 372.019
+    },
+    "E1": {
+      "name": "SUE",
+      "mean_names": 389.031
+    },
+    "F1": {
+      "name": "LOW_VOL",
+      "mean_names": 397.87
+    }
+  },
+  "history": [
+    {
+      "factors": 14,
+      "mean_u_eval": 200.64197530864197,
+      "dropped": "C1"
+    },
+    {
+      "factors": 13,
+      "mean_u_eval": 275.1296296296296
+    }
+  ],
+  "inputs": {
+    "pit": "f5de1b20c634fe6d13216773a7c1bae65244186b33d663ab655cea32c9ca9592",
+    "hist": "5bcbfbcdd5e2c637fab8f7e1573311a8e35a65730237c80a9721b200a990f513",
+    "panel": "f29ba8fedce9a1ab2508f4c4492887416009826af09cfb891472a9f05fa92a7d",
+    "panel_hist": "3c3cc4a05c0340c3773675600c9dfa516ef49b369b7cd686955d85759c7e1f14"
+  }
+}

@@ -1,0 +1,234 @@
+{
+ "data_end": "2026-12-09",
+ "extreme_moves": {
+  "from_2013": {
+   "by_class": {
+    "filing_same_day": 153,
+    "needs_external_check": 122,
+    "second_source_agrees": 18
+   },
+   "by_class_over_40pct": {
+    "filing_same_day": 14,
+    "needs_external_check": 14,
+    "second_source_agrees": 2
+   },
+   "by_source": {
+    "archive-patch": 1,
+    "crsp": 2,
+    "kaggle": 1,
+    "tiingo": 58,
+    "wiki": 9,
+    "yahoo": 222
+   },
+   "from_2025": 42,
+   "over_25pct": 293,
+   "over_40pct": 30,
+   "reverted_within_5_sessions": 26,
+   "second_source_same_provider": 18
+  },
+  "years_1995_2012": {
+   "by_class": {
+    "booked_action": 1,
+    "filing_same_day": 137,
+    "needs_external_check": 823,
+    "second_source_agrees": 5
+   },
+   "by_class_over_40pct": {
+    "filing_same_day": 25,
+    "needs_external_check": 163
+   },
+   "by_source": {
+    "archive-patch": 1,
+    "crsp": 366,
+    "crsp-patch": 20,
+    "crsp-splice": 4,
+    "tiingo": 156,
+    "wiki": 39,
+    "yahoo": 380
+   },
+   "from_2025": 0,
+   "over_25pct": 966,
+   "over_40pct": 188,
+   "reverted_within_5_sessions": 155,
+   "second_source_same_provider": 5
+  }
+ },
+ "forward_status": {
+  "by_status": {
+   "horizon_beyond_data": 6000,
+   "last_price": 79,
+   "no_entry_price": 15,
+   "priced": 76521,
+   "settlement": 1372,
+   "terminal_at_signal": 7
+  },
+  "last_price_by_reason": {
+   "end_session_unpriced": 27,
+   "series_ends_after_index_removal_without_settlement": 52
+  },
+  "unexplained": 0
+ },
+ "identity_review": {
+  "duplicate_share_class": 7,
+  "failed_successor_link": 3,
+  "named_case": 3,
+  "never_covered": 11,
+  "unverified_identity": 7
+ },
+ "inputs": {
+  "data/derived/security-master-v3/acceptance.parquet": "de7e899d899853608221c465f81378511fda3d39245a7b06101d2392eba39e7f",
+  "data/derived/security-master-v3/successor_links.parquet": "9b486c01c3f143abdd324c5f4236fd8691335dd096a0508a41f0fba89aaf9b73",
+  "data/normalized/sp500-v1/manifest.json": "517494f0516301ed39257a83a2d8cd5f3d97f49f3b01104539ee8f532568130d",
+  "data/pit/sp500pit-v3/manifest.json": "539239096098967a40ac1b1297f880a5234d0c460ed54f35141b98091baf63b7",
+  "data/raw/market34-v2/manifest.json": "310173c3fde398265f7cb7230238a51c76912991f358e05fc300260844ca304e",
+  "data/raw/sec-submissions-v2/manifest.json": "98ef3735a2968cb651988d0796a4560809efe1246a9a72a39bc3a1a0b67be1ee",
+  "data/raw/sp500-v1/manifest.json": "ba8d06576a8d0719e294a0d01a8a474444a751db9b045ae5bf1f35fb3988dce5",
+  "results/independent-audit/coverage/dataset-v3/pit_coverage_by_name.csv": "4afdc74bee30467e99b547d464d40387c69cebb1908241ad7e48b8476f8012c2",
+  "results/independent-audit/coverage/dataset-v3/successor_links.csv": "0e3c9f5efb7093f940fb3061304f27bc33672edaa09b417a6e4fbada52936daf"
+ },
+ "mrna": {
+  "eight_k_aug_sep": [
+   {
+    "accepted": "2026-09-01",
+    "accession": "0001193125-26-378505",
+    "items": "1.01,2.03,3.02,8.01,9.01"
+   },
+   {
+    "accepted": "2026-09-30",
+    "accession": "0001193125-26-408289",
+    "items": "5.02,7.01,9.01"
+   }
+  ],
+  "jump_row": {
+   "actions": "",
+   "class": "needs_external_check",
+   "eight_k": "",
+   "return_pct": 176.9695,
+   "source": "yahoo",
+   "volume_to_63d_median": 35.02
+  }
+ },
+ "sec_document_requests": {
+  "ciks": 133,
+  "rows": 150
+ },
+ "sector_fallback": {
+  "labels": 24,
+  "labels_with_a_fallback_row": 766,
+  "member_dates": 250,
+  "member_dates_scored": 250,
+  "member_signal_dates": 83994
+ },
+ "settlements": {
+  "before_2013": 0,
+  "by_kind": {
+   "exit_gap": 2,
+   "series_end": 124
+  },
+  "by_proposed_class": {
+   "bankruptcy": 2,
+   "cash": 3,
+   "mixed": 4,
+   "stock": 2,
+   "unknown": 115
+  },
+  "membership_still_open": [],
+  "total": 126,
+  "unverified_identity": 1,
+  "without_8k": 2
+ },
+ "spinoffs": {
+  "consistent": 107,
+  "dividend_column_not_a_separate_payment": 7,
+  "f17_events": 9,
+  "f17_events_in_spinoffs_csv": 9,
+  "in_spinoffs_csv": 107,
+  "inconsistent": 0,
+  "not_evaluated": 0,
+  "rows": 107
+ },
+ "split_events": {
+  "before_2013": 3887,
+  "counts": {
+   "before_1995": {
+    "crsp": {
+     "adjusted": 2,
+     "indeterminate": 2,
+     "raw": 790
+    },
+    "crsp-splice": {
+     "adjusted": 609,
+     "indeterminate": 1,
+     "raw": 870
+    },
+    "tiingo": {
+     "raw": 1
+    },
+    "wiki": {
+     "raw": 24
+    }
+   },
+   "from_1995_to_2012": {
+    "crsp": {
+     "adjusted": 2,
+     "indeterminate": 5,
+     "raw": 369
+    },
+    "crsp-patch": {
+     "adjusted": 6,
+     "raw": 5
+    },
+    "crsp-splice": {
+     "adjusted": 6,
+     "raw": 27
+    },
+    "tiingo": {
+     "adjusted": 6,
+     "indeterminate": 2,
+     "raw": 203
+    },
+    "wiki": {
+     "raw": 83
+    },
+    "yahoo": {
+     "adjusted": 811,
+     "indeterminate": 63
+    }
+   },
+   "from_2013": {
+    "crsp": {
+     "raw": 4
+    },
+    "tiingo": {
+     "adjusted": 1,
+     "indeterminate": 1,
+     "raw": 16
+    },
+    "wiki": {
+     "adjusted": 1,
+     "raw": 2
+    },
+    "yahoo": {
+     "adjusted": 240,
+     "indeterminate": 62
+    }
+   }
+  },
+  "exceptions_from_2013": [
+   "WIN 2015-04-27",
+   "RRD 2016-10-03"
+  ],
+  "total": 4214
+ },
+ "unpriced_member_sessions": {
+  "halted_with_carried_price": 6,
+  "labels": 62,
+  "runs": 67,
+  "sessions_by_class": {
+   "after_series_end": 106,
+   "exit_gap": 4,
+   "no_trade_days": 15
+  },
+  "without_v3_price": 119
+ }
+}

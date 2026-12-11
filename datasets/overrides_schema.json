@@ -1,0 +1,27 @@
+{
+  "evidence_files": ["price_event_evidence.csv", "settlement_evidence.csv", "spinoff_evidence.csv", "halt_evidence.csv"],
+  "evidence_rules": {
+    "rows": "One row per event and source; event_id repeats when an event has several sources.",
+    "source_type": ["company", "exchange", "sec", "secondary_news"],
+    "verdict": ["confirmed", "contradicted", "unresolved"],
+    "action": ["none", "override", "sensitivity"],
+    "override": "Needs a contradicted claim and one primary source (company, exchange, sec) or two secondary sources on different hosts. Otherwise the action is sensitivity.",
+    "provenance": "Rows were read from web search result summaries unless the notes say the page was fetched."
+  },
+  "price_overrides.csv": {
+    "event_id": "matches an evidence row with action override",
+    "label": "security label in the PIT dataset",
+    "session_date": "ISO date of the session whose return is replaced",
+    "daily_total_return": "decimal fraction (0.01 = +1%), total-return units: (parent_close + sum(ratio_i * spinco_close_i) + cash) / parent_previous_close - 1",
+    "source_url": "evidence URL"
+  },
+  "settlement_overrides.csv": {
+    "event_id": "matches an evidence row with action override",
+    "label": "security label in the PIT dataset",
+    "settlement_session": "ISO date of the SETTLEMENT trading event to replace",
+    "value_per_share_usd": "nominal USD received per share, contingent rights valued at 0 (base case)",
+    "contingent_nominal_usd": "maximum nominal USD of the contingent right, added only in sensitivity",
+    "source_url": "evidence URL",
+    "conversion": "settlement_value = total_return_close(last_trade) * (value_per_share_usd / close_raw(last_trade))"
+  }
+}

@@ -1,0 +1,6983 @@
+{
+ "protocol_sha": "ccbf590006dc5758d1f5cf66f3a08a10f9db49581626ec0c78ff05888033e1e7",
+ "run_id": "20261211T164235351729Z-1316fc43",
+ "commit": "a8b8fcd0b46b0d46962d34e638a426741a9952c3",
+ "data": {
+  "pit": "f5de1b20c634fe6d13216773a7c1bae65244186b33d663ab655cea32c9ca9592",
+  "hist": "5bcbfbcdd5e2c637fab8f7e1573311a8e35a65730237c80a9721b200a990f513",
+  "panel": "f29ba8fedce9a1ab2508f4c4492887416009826af09cfb891472a9f05fa92a7d",
+  "panel_hist": "3c3cc4a05c0340c3773675600c9dfa516ef49b369b7cd686955d85759c7e1f14",
+  "panel:df_void": "c4863c64e0ef7d4fb88a75e4b2abd2030b83c20ab3dea8c2b17fc9c08de0f62a",
+  "panel:dxc_frc_void": "bcd19627cd90bf1b890357a53eb038d797d9b7c23a14b88c53affaed8450ee16",
+  "panel:f17_yahoo": "5dc26546978adf91031586d2444f155d4ccac904881dd241a890697c5a8a57f2"
+ },
+ "decision": "STOP",
+ "post_hoc": false,
+ "promoted": [],
+ "robust_promoted": [],
+ "fragile_promoted": {},
+ "indications": [
+  "A2"
+ ],
+ "indication_families": [
+  "momentum"
+ ],
+ "factors": {
+  "A1": {
+   "ic": 0.019544120411595405,
+   "p": 0.2630354950961192,
+   "direction": 1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    0.009329564374141945,
+    0.026372421375964086
+   ],
+   "subperiod_ic": [
+    0.04119474036934644,
+    -0.005704644548614144,
+    0.022160953140656137
+   ],
+   "q1_excess_pp_year": 1.4541147816047182,
+   "unseen_ic": 0.035983320305079745,
+   "unseen_q1_excess_pp": 0.8621582926520401,
+   "hist_ic": 0.014319490491411072,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": true,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": true,
+    "g5_subperiods": true,
+    "g6_q1_excess": true,
+    "g7_unseen": true,
+    "g8_hist": true,
+    "g9_exposed": true
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "A2": {
+   "ic": 0.035601722166208404,
+   "p": 0.048636319662056546,
+   "direction": 1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    0.017785695230217047,
+    0.02362377311338311
+   ],
+   "subperiod_ic": [
+    0.060570331212273794,
+    0.019717566732251043,
+    0.028994846811948017
+   ],
+   "q1_excess_pp_year": 1.944806301897107,
+   "unseen_ic": 0.04677445490324547,
+   "unseen_q1_excess_pp": 1.0041171405523361,
+   "hist_ic": 0.022005751162587746,
+   "promotable": true,
+   "holm": 0.6809084752687916,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": true,
+    "g2_bh": false,
+    "g3_min_ic": true,
+    "g4_horizons": true,
+    "g5_subperiods": true,
+    "g6_q1_excess": true,
+    "g7_unseen": true,
+    "g8_hist": true,
+    "g9_exposed": null
+   },
+   "promoted": false,
+   "indication": true,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "A3": {
+   "ic": 0.008161902565782881,
+   "p": 0.36088253629489725,
+   "direction": 1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    -0.0015147421621308384,
+    0.003882053201417266
+   ],
+   "subperiod_ic": [
+    0.019290469077164946,
+    -0.030428462625590135,
+    0.028134119787594482
+   ],
+   "q1_excess_pp_year": 0.15339629043530267,
+   "unseen_ic": 0.017323112014980446,
+   "unseen_q1_excess_pp": 0.10601202977427618,
+   "hist_ic": 0.03372208695601535,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": true,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": false,
+    "g5_subperiods": true,
+    "g6_q1_excess": false,
+    "g7_unseen": true,
+    "g8_hist": true,
+    "g9_exposed": null
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "B1": {
+   "ic": -0.003498616125935509,
+   "p": 0.5566668808012954,
+   "direction": 1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    -0.005691165492286741,
+    -0.0016518293067828236
+   ],
+   "subperiod_ic": [
+    -0.01608080633625734,
+    -0.02479334585341166,
+    0.02113914382882666
+   ],
+   "q1_excess_pp_year": 1.0466681667996278,
+   "unseen_ic": -0.0030638472764764903,
+   "unseen_q1_excess_pp": -0.21047911060659777,
+   "hist_ic": null,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": false,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": false,
+    "g5_subperiods": false,
+    "g6_q1_excess": true,
+    "g7_unseen": false,
+    "g8_hist": null,
+    "g9_exposed": false
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "B2": {
+   "ic": 0.0233818691585297,
+   "p": 0.42093154891966633,
+   "direction": -1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    0.01993808562037731,
+    0.01964350820400143
+   ],
+   "subperiod_ic": [
+    0.04981274311934123,
+    0.02827792430069239,
+    0.0005986479927302591
+   ],
+   "q1_excess_pp_year": 2.375779487583235,
+   "unseen_ic": 0.028200086471746814,
+   "unseen_q1_excess_pp": 1.1638560143478862,
+   "hist_ic": null,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": true,
+    "g2_bh": false,
+    "g3_min_ic": true,
+    "g4_horizons": true,
+    "g5_subperiods": true,
+    "g6_q1_excess": true,
+    "g7_unseen": true,
+    "g8_hist": null,
+    "g9_exposed": true
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "B3": {
+   "ic": 0.0016136460039163857,
+   "p": 0.471664250883868,
+   "direction": -1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    -0.006148217714121879,
+    0.003357403602381675
+   ],
+   "subperiod_ic": [
+    0.01804143690898395,
+    -0.03631442854008381,
+    0.017250215923140112
+   ],
+   "q1_excess_pp_year": 0.847638094092611,
+   "unseen_ic": -0.0008152716639936328,
+   "unseen_q1_excess_pp": -0.04297158646582262,
+   "hist_ic": null,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": true,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": false,
+    "g5_subperiods": true,
+    "g6_q1_excess": false,
+    "g7_unseen": false,
+    "g8_hist": null,
+    "g9_exposed": null
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "C1": {
+   "ic": 0.0086144381868039,
+   "p": 0.37679065831014147,
+   "direction": 1,
+   "universe": "U_OWN",
+   "ic_consistency": [
+    0.005784988382431992,
+    0.014994526110177346
+   ],
+   "subperiod_ic": [
+    -0.03940810080501696,
+    0.06393926286123405,
+    0.0033036849630880467
+   ],
+   "q1_excess_pp_year": -0.5979368498304395,
+   "unseen_ic": 0.008003744190441702,
+   "unseen_q1_excess_pp": -0.6230538008166049,
+   "hist_ic": null,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": true,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": true,
+    "g5_subperiods": true,
+    "g6_q1_excess": false,
+    "g7_unseen": true,
+    "g8_hist": null,
+    "g9_exposed": null
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "C2": {
+   "ic": 0.014192924598235523,
+   "p": 0.26943501445756024,
+   "direction": 1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    0.00926582727140814,
+    0.026317836869428023
+   ],
+   "subperiod_ic": [
+    -0.03348913808211496,
+    0.042030840091730526,
+    0.028625031643221326
+   ],
+   "q1_excess_pp_year": 0.7897720784945331,
+   "unseen_ic": 0.011921379054001988,
+   "unseen_q1_excess_pp": 0.053587033479469026,
+   "hist_ic": null,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": true,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": true,
+    "g5_subperiods": true,
+    "g6_q1_excess": false,
+    "g7_unseen": true,
+    "g8_hist": null,
+    "g9_exposed": true
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "C3": {
+   "ic": 0.0028797873789014406,
+   "p": 0.4278590245236836,
+   "direction": -1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    0.0021296274059399898,
+    -0.002301548838321226
+   ],
+   "subperiod_ic": [
+    -0.010278654487231345,
+    0.0027322392113548377,
+    0.012556871039759178
+   ],
+   "q1_excess_pp_year": 2.7814561273512033,
+   "unseen_ic": -0.009575137663741146,
+   "unseen_q1_excess_pp": 1.2605852252328873,
+   "hist_ic": null,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": true,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": false,
+    "g5_subperiods": true,
+    "g6_q1_excess": true,
+    "g7_unseen": false,
+    "g8_hist": null,
+    "g9_exposed": true
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "D1": {
+   "ic": -0.014251212578629737,
+   "p": 0.7568543571894022,
+   "direction": 1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    -0.011432443433022866,
+    -0.01146054348594761
+   ],
+   "subperiod_ic": [
+    -0.00901191610452135,
+    -0.08587521249616654,
+    0.03402857174386366
+   ],
+   "q1_excess_pp_year": -1.4010022792641819,
+   "unseen_ic": -0.010076404324882524,
+   "unseen_q1_excess_pp": -0.693282285978075,
+   "hist_ic": null,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.8150739231270485,
+   "gates": {
+    "g1_sign": false,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": false,
+    "g5_subperiods": false,
+    "g6_q1_excess": false,
+    "g7_unseen": false,
+    "g8_hist": null,
+    "g9_exposed": null
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "D2": {
+   "ic": -0.003455602778346347,
+   "p": 0.5675968956210733,
+   "direction": 1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    -0.004635723651109564,
+    -0.003868815828472851
+   ],
+   "subperiod_ic": [
+    0.019527480713988594,
+    -0.06497876739722115,
+    0.024573547131864458
+   ],
+   "q1_excess_pp_year": -1.0349736399764227,
+   "unseen_ic": -0.005364532259623377,
+   "unseen_q1_excess_pp": -0.6009661006591235,
+   "hist_ic": null,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": false,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": false,
+    "g5_subperiods": true,
+    "g6_q1_excess": false,
+    "g7_unseen": false,
+    "g8_hist": null,
+    "g9_exposed": null
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "D3": {
+   "ic": -0.037743003560522584,
+   "p": 0.8912207304052095,
+   "direction": 1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    -0.025658567830401366,
+    -0.05642866280455565
+   ],
+   "subperiod_ic": [
+    -0.004106762361611655,
+    -0.08829604801055563,
+    -0.025439873923342862
+   ],
+   "q1_excess_pp_year": -1.5258978757806965,
+   "unseen_ic": -0.034128739411575584,
+   "unseen_q1_excess_pp": -0.9561083923282788,
+   "hist_ic": null,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.8912207304052095,
+   "gates": {
+    "g1_sign": false,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": false,
+    "g5_subperiods": false,
+    "g6_q1_excess": false,
+    "g7_unseen": false,
+    "g8_hist": null,
+    "g9_exposed": null
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "E1": {
+   "ic": 7.219918142685977e-05,
+   "p": 0.4985701652030178,
+   "direction": 1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    -0.0008689520159534485,
+    -0.0069432652368067805
+   ],
+   "subperiod_ic": [
+    -0.016725510355531395,
+    -0.022226992202220942,
+    0.02850630894186763
+   ],
+   "q1_excess_pp_year": 0.6060673097398754,
+   "unseen_ic": 0.0045062041762662245,
+   "unseen_q1_excess_pp": -0.020350548010568546,
+   "hist_ic": null,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": true,
+    "g2_bh": false,
+    "g3_min_ic": false,
+    "g4_horizons": false,
+    "g5_subperiods": false,
+    "g6_q1_excess": false,
+    "g7_unseen": true,
+    "g8_hist": null,
+    "g9_exposed": null
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  },
+  "F1": {
+   "ic": 0.0278612680338058,
+   "p": 0.27322395365462926,
+   "direction": 1,
+   "universe": "U_EVAL",
+   "ic_consistency": [
+    0.02041149173214754,
+    0.047189524796679407
+   ],
+   "subperiod_ic": [
+    0.0712371880595719,
+    0.011469027347614602,
+    0.008236773968660417
+   ],
+   "q1_excess_pp_year": -1.3655407806248696,
+   "unseen_ic": 0.04792506037852449,
+   "unseen_q1_excess_pp": -0.10353539046690366,
+   "hist_ic": 0.033938454783629994,
+   "promotable": true,
+   "holm": 1.0,
+   "bh": 0.6621963782245855,
+   "gates": {
+    "g1_sign": true,
+    "g2_bh": false,
+    "g3_min_ic": true,
+    "g4_horizons": true,
+    "g5_subperiods": true,
+    "g6_q1_excess": false,
+    "g7_unseen": true,
+    "g8_hist": true,
+    "g9_exposed": false
+   },
+   "promoted": false,
+   "indication": false,
+   "abandoned": true,
+   "strong": false,
+   "promising": false
+  }
+ },
+ "sensitivities": {
+  "df_void": {
+   "A1": {
+    "ic": 0.019912362923027345,
+    "p": 0.259317488679445,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009660663034334273,
+     0.02641654768810466
+    ],
+    "subperiod_ic": [
+     0.04243755884542925,
+     -0.005704644548614144,
+     0.022160953140656137
+    ],
+    "q1_excess_pp_year": 1.513986749420846,
+    "unseen_ic": 0.035983320305079745,
+    "unseen_q1_excess_pp": 0.8621582926520401,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.03563895029904971,
+    "p": 0.04850804156755109,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.017649225940048432,
+     0.02362676523494578
+    ],
+    "subperiod_ic": [
+     0.0606959761606132,
+     0.019717566732251043,
+     0.028994846811948017
+    ],
+    "q1_excess_pp_year": 1.9455696198506918,
+    "unseen_ic": 0.04677445490324547,
+    "unseen_q1_excess_pp": 1.0041171405523361,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 0.6791125819457153,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": true,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.008455066014630443,
+    "p": 0.3563001408718879,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0012715553205402178,
+     0.003909162273880012
+    ],
+    "subperiod_ic": [
+     0.02027989571702547,
+     -0.030428462625590135,
+     0.028134119787594482
+    ],
+    "q1_excess_pp_year": 0.18619599970500875,
+    "unseen_ic": 0.017323112014980446,
+    "unseen_q1_excess_pp": 0.10601202977427618,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.003431614947507514,
+    "p": 0.5555870162308929,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.005814872235290706,
+     -0.0016437389962957619
+    ],
+    "subperiod_ic": [
+     -0.015854677359062857,
+     -0.02479334585341166,
+     0.02113914382882666
+    ],
+    "q1_excess_pp_year": 1.0314971542039302,
+    "unseen_ic": -0.0030638472764764903,
+    "unseen_q1_excess_pp": -0.21047911060659777,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.023626541318966403,
+    "p": 0.41615072029703426,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.020152722587043113,
+     0.01966558983825975
+    ],
+    "subperiod_ic": [
+     0.05063851166081511,
+     0.02827792430069239,
+     0.0005986479927302591
+    ],
+    "q1_excess_pp_year": 2.392262420490789,
+    "unseen_ic": 0.028200086471746814,
+    "unseen_q1_excess_pp": 1.1638560143478862,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.0019455131936572405,
+    "p": 0.4658715985486009,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.005877144478691241,
+     0.003385332866363259
+    ],
+    "subperiod_ic": [
+     0.019161488674359337,
+     -0.03631442854008381,
+     0.017250215923140112
+    ],
+    "q1_excess_pp_year": 0.9075100619087392,
+    "unseen_ic": -0.0008152716639936328,
+    "unseen_q1_excess_pp": -0.04297158646582262,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.00880803702400985,
+    "p": 0.3739913012239876,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.0059623945586817,
+     0.01500575833649173
+    ],
+    "subperiod_ic": [
+     -0.03875470472944687,
+     0.06393926286123405,
+     0.0033036849630880467
+    ],
+    "q1_excess_pp_year": -0.5831077220190227,
+    "unseen_ic": 0.008003744190441702,
+    "unseen_q1_excess_pp": -0.6230538008166049,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.014026573644032788,
+    "p": 0.27191475240943963,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.00912028550151438,
+     0.026307304308235142
+    ],
+    "subperiod_ic": [
+     -0.03405057255254919,
+     0.042030840091730526,
+     0.028625031643221326
+    ],
+    "q1_excess_pp_year": 0.7746010658988353,
+    "unseen_ic": 0.011921379054001988,
+    "unseen_q1_excess_pp": 0.053587033479469026,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.0030074645823144927,
+    "p": 0.42459291951707145,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.0021816648330451015,
+     -0.0023000359642280695
+    ],
+    "subperiod_ic": [
+     -0.009847743925712296,
+     0.0027322392113548377,
+     0.012556871039759178
+    ],
+    "q1_excess_pp_year": 2.766285114755506,
+    "unseen_ic": -0.009575137663741146,
+    "unseen_q1_excess_pp": 1.2605852252328873,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.014299018439824653,
+    "p": 0.7576869401794165,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.01146375362916418,
+     -0.011457149174586675
+    ],
+    "subperiod_ic": [
+     -0.009173260886054187,
+     -0.08587521249616654,
+     0.03402857174386366
+    ],
+    "q1_excess_pp_year": -1.4161732918598797,
+    "unseen_ic": -0.010076404324882524,
+    "unseen_q1_excess_pp": -0.693282285978075,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8159705509624485,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.00325715555820673,
+    "p": 0.5635876097071207,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004525311419521163,
+     -0.0038460764933066403
+    ],
+    "subperiod_ic": [
+     0.020197240081959802,
+     -0.06497876739722115,
+     0.024573547131864458
+    ],
+    "q1_excess_pp_year": -1.0501446525721203,
+    "unseen_ic": -0.005364532259623377,
+    "unseen_q1_excess_pp": -0.6009661006591235,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.03812024137488006,
+    "p": 0.8937408266347249,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.025998476849197535,
+     -0.05646662680885681
+    ],
+    "subperiod_ic": [
+     -0.005379939985068133,
+     -0.08829604801055563,
+     -0.025439873923342862
+    ],
+    "q1_excess_pp_year": -1.541068888376394,
+    "unseen_ic": -0.034128739411575584,
+    "unseen_q1_excess_pp": -0.9561083923282788,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.893740826634725,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": 0.0002516338005932323,
+    "p": 0.4950136417057202,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0008934462438947837,
+     -0.006923571857736785
+    ],
+    "subperiod_ic": [
+     -0.016119918515844888,
+     -0.022226992202220942,
+     0.02850630894186763
+    ],
+    "q1_excess_pp_year": 0.6225502426474289,
+    "unseen_ic": 0.0045062041762662245,
+    "unseen_q1_excess_pp": -0.020350548010568546,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.027439338513505426,
+    "p": 0.2764158729971126,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.020009739726842186,
+     0.047172722487686204
+    ],
+    "subperiod_ic": [
+     0.06981317592855814,
+     0.011469027347614602,
+     0.008236773968660417
+    ],
+    "q1_excess_pp_year": -1.3807117932205673,
+    "unseen_ic": 0.04792506037852449,
+    "unseen_q1_excess_pp": -0.10353539046690366,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6575188779916409,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "dxc_frc_void": {
+   "A1": {
+    "ic": 0.019537107455792797,
+    "p": 0.2632607692398819,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.00928832806132037,
+     0.026429710226519895
+    ],
+    "subperiod_ic": [
+     0.04119474036934644,
+     -0.005569741158815798,
+     0.02204562796565094
+    ],
+    "q1_excess_pp_year": 1.4582926191558803,
+    "unseen_ic": 0.035983320305079745,
+    "unseen_q1_excess_pp": 0.8621582926520401,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.03563794368039081,
+    "p": 0.048485905757266634,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.01780096309441605,
+     0.023661739075987176
+    ],
+    "subperiod_ic": [
+     0.060570331212273794,
+     0.019839814342616658,
+     0.028994846811948017
+    ],
+    "q1_excess_pp_year": 1.948984139448269,
+    "unseen_ic": 0.04677445490324547,
+    "unseen_q1_excess_pp": 1.0041171405523361,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 0.6788026806017329,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": true,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.008054063480468677,
+    "p": 0.3628794581609455,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0016067830398745478,
+     0.003804200035706217
+    ],
+    "subperiod_ic": [
+     0.019290469077164946,
+     -0.030427915194691055,
+     0.027869025719351195
+    ],
+    "q1_excess_pp_year": 0.15447795066867695,
+    "unseen_ic": 0.017323112014980446,
+    "unseen_q1_excess_pp": 0.10601202977427618,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.003503108046997523,
+    "p": 0.556739974224463,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0057022831984934455,
+     -0.0016515728570210841
+    ],
+    "subperiod_ic": [
+     -0.01608080633625734,
+     -0.024808506086995957,
+     0.02113914382882666
+    ],
+    "q1_excess_pp_year": 1.0449072792707574,
+    "unseen_ic": -0.0030638472764764903,
+    "unseen_q1_excess_pp": -0.21047911060659777,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.02333376137944286,
+    "p": 0.4220473098954356,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.019928181092366045,
+     0.01957713408427397
+    ],
+    "subperiod_ic": [
+     0.04981274311934123,
+     0.028115560546274312,
+     0.0005986479927302591
+    ],
+    "q1_excess_pp_year": 2.359205360766023,
+    "unseen_ic": 0.028200086471746814,
+    "unseen_q1_excess_pp": 1.1638560143478862,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.00160169606703649,
+    "p": 0.4718788016376528,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.00615759154633353,
+     0.0033374289054600974
+    ],
+    "subperiod_ic": [
+     0.01804143690898395,
+     -0.036354759577053454,
+     0.017250215923140112
+    ],
+    "q1_excess_pp_year": 0.8518159316437733,
+    "unseen_ic": -0.0008152716639936328,
+    "unseen_q1_excess_pp": -0.04297158646582262,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.0086144381868039,
+    "p": 0.37679065831014147,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.005784988382431992,
+     0.014994526110177346
+    ],
+    "subperiod_ic": [
+     -0.03940810080501696,
+     0.06393926286123405,
+     0.0033036849630880467
+    ],
+    "q1_excess_pp_year": -0.5979368498304395,
+    "unseen_ic": 0.008003744190441702,
+    "unseen_q1_excess_pp": -0.6230538008166049,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.014175143684219417,
+    "p": 0.2696056585611044,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009258878303798464,
+     0.026292388694671914
+    ],
+    "subperiod_ic": [
+     -0.03348913808211496,
+     0.04197082950692617,
+     0.028625031643221326
+    ],
+    "q1_excess_pp_year": 0.7939499160456952,
+    "unseen_ic": 0.011921379054001988,
+    "unseen_q1_excess_pp": 0.053587033479469026,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.002868979584041378,
+    "p": 0.4281093350287517,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.0021165435339645,
+     -0.002320198624729007
+    ],
+    "subperiod_ic": [
+     -0.010278654487231345,
+     0.0026957629037021274,
+     0.012556871039759178
+    ],
+    "q1_excess_pp_year": 2.7710076695272483,
+    "unseen_ic": -0.009575137663741146,
+    "unseen_q1_excess_pp": 1.2605852252328873,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.014301840317949222,
+    "p": 0.7574225011909254,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.011446408396019842,
+     -0.011540426230237058
+    ],
+    "subperiod_ic": [
+     -0.00901191610452135,
+     -0.08604608111636981,
+     0.03402857174386366
+    ],
+    "q1_excess_pp_year": -1.417576406081394,
+    "unseen_ic": -0.010076404324882524,
+    "unseen_q1_excess_pp": -0.693282285978075,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8156857705133043,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.0035054931645785354,
+    "p": 0.5685049636639846,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004649239740455288,
+     -0.003956237050805535
+    ],
+    "subperiod_ic": [
+     0.019527480713988594,
+     -0.06514714745075478,
+     0.024573547131864458
+    ],
+    "q1_excess_pp_year": -1.0515477667936348,
+    "unseen_ic": -0.005364532259623377,
+    "unseen_q1_excess_pp": -0.6009661006591235,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.03777831472486813,
+    "p": 0.8913125321242812,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.02566530662457441,
+     -0.056486176288600275
+    ],
+    "subperiod_ic": [
+     -0.004106762361611655,
+     -0.08841522319022185,
+     -0.025439873923342862
+    ],
+    "q1_excess_pp_year": -1.5424720025979088,
+    "unseen_ic": -0.034128739411575584,
+    "unseen_q1_excess_pp": -0.9561083923282788,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8913125321242811,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": 0.00011234091039968196,
+    "p": 0.49777546700659103,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0008570449678509634,
+     -0.00687900889638472
+    ],
+    "subperiod_ic": [
+     -0.016725510355531395,
+     -0.022091513866937668,
+     0.02850630894186763
+    ],
+    "q1_excess_pp_year": 0.6102451472910377,
+    "unseen_ic": 0.0045062041762662245,
+    "unseen_q1_excess_pp": -0.020350548010568546,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.02791807381890914,
+    "p": 0.27278326672710346,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.020427445807890174,
+     0.04728077278080626
+    ],
+    "subperiod_ic": [
+     0.0712371880595719,
+     0.011630146153738996,
+     0.008259029036732691
+    ],
+    "q1_excess_pp_year": -1.361362943073707,
+    "unseen_ic": 0.04792506037852449,
+    "unseen_q1_excess_pp": -0.10353539046690366,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6632557909413154,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "sivb_sbny_zero": {
+   "A1": {
+    "ic": 0.019544120411595405,
+    "p": 0.2630354950961192,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009329564374141945,
+     0.026372421375964086
+    ],
+    "subperiod_ic": [
+     0.04119474036934644,
+     -0.005704644548614144,
+     0.022160953140656137
+    ],
+    "q1_excess_pp_year": 1.4541147816047182,
+    "unseen_ic": 0.035983320305079745,
+    "unseen_q1_excess_pp": 0.8621582926520401,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.035601722166208404,
+    "p": 0.048636319662056546,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.017785695230217047,
+     0.02362377311338311
+    ],
+    "subperiod_ic": [
+     0.060570331212273794,
+     0.019717566732251043,
+     0.028994846811948017
+    ],
+    "q1_excess_pp_year": 1.944806301897107,
+    "unseen_ic": 0.04677445490324547,
+    "unseen_q1_excess_pp": 1.0041171405523361,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 0.6809084752687916,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": true,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.008161902565782881,
+    "p": 0.36088253629489725,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0015147421621308384,
+     0.003882053201417266
+    ],
+    "subperiod_ic": [
+     0.019290469077164946,
+     -0.030428462625590135,
+     0.028134119787594482
+    ],
+    "q1_excess_pp_year": 0.15339629043530267,
+    "unseen_ic": 0.017323112014980446,
+    "unseen_q1_excess_pp": 0.10601202977427618,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.003498616125935509,
+    "p": 0.5566668808012954,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.005691165492286741,
+     -0.0016518293067828236
+    ],
+    "subperiod_ic": [
+     -0.01608080633625734,
+     -0.02479334585341166,
+     0.02113914382882666
+    ],
+    "q1_excess_pp_year": 1.0466681667996278,
+    "unseen_ic": -0.0030638472764764903,
+    "unseen_q1_excess_pp": -0.21047911060659777,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.0233818691585297,
+    "p": 0.42093154891966633,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.01993808562037731,
+     0.01964350820400143
+    ],
+    "subperiod_ic": [
+     0.04981274311934123,
+     0.02827792430069239,
+     0.0005986479927302591
+    ],
+    "q1_excess_pp_year": 2.375779487583235,
+    "unseen_ic": 0.028200086471746814,
+    "unseen_q1_excess_pp": 1.1638560143478862,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.0016136460039163857,
+    "p": 0.471664250883868,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.006148217714121879,
+     0.003357403602381675
+    ],
+    "subperiod_ic": [
+     0.01804143690898395,
+     -0.03631442854008381,
+     0.017250215923140112
+    ],
+    "q1_excess_pp_year": 0.847638094092611,
+    "unseen_ic": -0.0008152716639936328,
+    "unseen_q1_excess_pp": -0.04297158646582262,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.0086144381868039,
+    "p": 0.37679065831014147,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.005784988382431992,
+     0.014994526110177346
+    ],
+    "subperiod_ic": [
+     -0.03940810080501696,
+     0.06393926286123405,
+     0.0033036849630880467
+    ],
+    "q1_excess_pp_year": -0.5979368498304395,
+    "unseen_ic": 0.008003744190441702,
+    "unseen_q1_excess_pp": -0.6230538008166049,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.014192924598235523,
+    "p": 0.26943501445756024,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.00926582727140814,
+     0.026317836869428023
+    ],
+    "subperiod_ic": [
+     -0.03348913808211496,
+     0.042030840091730526,
+     0.028625031643221326
+    ],
+    "q1_excess_pp_year": 0.7897720784945331,
+    "unseen_ic": 0.011921379054001988,
+    "unseen_q1_excess_pp": 0.053587033479469026,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.0028797873789014406,
+    "p": 0.4278590245236836,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.0021296274059399898,
+     -0.002301548838321226
+    ],
+    "subperiod_ic": [
+     -0.010278654487231345,
+     0.0027322392113548377,
+     0.012556871039759178
+    ],
+    "q1_excess_pp_year": 2.7814561273512033,
+    "unseen_ic": -0.009575137663741146,
+    "unseen_q1_excess_pp": 1.2605852252328873,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.014251212578629737,
+    "p": 0.7568543571894022,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.011432443433022866,
+     -0.01146054348594761
+    ],
+    "subperiod_ic": [
+     -0.00901191610452135,
+     -0.08587521249616654,
+     0.03402857174386366
+    ],
+    "q1_excess_pp_year": -1.4010022792641819,
+    "unseen_ic": -0.010076404324882524,
+    "unseen_q1_excess_pp": -0.693282285978075,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8150739231270485,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.003455602778346347,
+    "p": 0.5675968956210733,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004635723651109564,
+     -0.003868815828472851
+    ],
+    "subperiod_ic": [
+     0.019527480713988594,
+     -0.06497876739722115,
+     0.024573547131864458
+    ],
+    "q1_excess_pp_year": -1.0349736399764227,
+    "unseen_ic": -0.005364532259623377,
+    "unseen_q1_excess_pp": -0.6009661006591235,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.037743003560522584,
+    "p": 0.8912207304052095,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.025658567830401366,
+     -0.05642866280455565
+    ],
+    "subperiod_ic": [
+     -0.004106762361611655,
+     -0.08829604801055563,
+     -0.025439873923342862
+    ],
+    "q1_excess_pp_year": -1.5258978757806965,
+    "unseen_ic": -0.034128739411575584,
+    "unseen_q1_excess_pp": -0.9561083923282788,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8912207304052095,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": 7.219918142685977e-05,
+    "p": 0.4985701652030178,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0008689520159534485,
+     -0.0069432652368067805
+    ],
+    "subperiod_ic": [
+     -0.016725510355531395,
+     -0.022226992202220942,
+     0.02850630894186763
+    ],
+    "q1_excess_pp_year": 0.6060673097398754,
+    "unseen_ic": 0.0045062041762662245,
+    "unseen_q1_excess_pp": -0.020350548010568546,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.0278612680338058,
+    "p": 0.27322395365462926,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.02041149173214754,
+     0.047189524796679407
+    ],
+    "subperiod_ic": [
+     0.0712371880595719,
+     0.011469027347614602,
+     0.008236773968660417
+    ],
+    "q1_excess_pp_year": -1.3655407806248696,
+    "unseen_ic": 0.04792506037852449,
+    "unseen_q1_excess_pp": -0.10353539046690366,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "unverified_minus30": {
+   "A1": {
+    "ic": 0.01828011260082266,
+    "p": 0.2765703510276952,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.008858165403283503,
+     0.02487502661047987
+    ],
+    "subperiod_ic": [
+     0.03847933531520643,
+     -0.005978564503117475,
+     0.02123244306595457
+    ],
+    "q1_excess_pp_year": 1.325269429738794,
+    "unseen_ic": 0.034431959856005126,
+    "unseen_q1_excess_pp": 0.793785170244094,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.03483986678631318,
+    "p": 0.053252247298748556,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.017661926175445247,
+     0.02224129674663223
+    ],
+    "subperiod_ic": [
+     0.059131485435297684,
+     0.019735085843259403,
+     0.02815853027290901
+    ],
+    "q1_excess_pp_year": 1.8958863469404459,
+    "unseen_ic": 0.04600962271391242,
+    "unseen_q1_excess_pp": 0.9850721399081954,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 0.7455314621824798,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.007145393368806352,
+    "p": 0.3775863331685317,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.001781456988789279,
+     0.0023223009774703905
+    ],
+    "subperiod_ic": [
+     0.016926266069479196,
+     -0.030732229414267762,
+     0.02757939342873455
+    ],
+    "q1_excess_pp_year": 0.11134502783375401,
+    "unseen_ic": 0.016028299918283407,
+    "unseen_q1_excess_pp": 0.07238701959869577,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.0030581058433398287,
+    "p": 0.5497019771105043,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.005590301445994287,
+     -0.0007252820927860876
+    ],
+    "subperiod_ic": [
+     -0.014113886481939454,
+     -0.02472470486571027,
+     0.020739988455547493
+    ],
+    "q1_excess_pp_year": 1.0855948270011224,
+    "unseen_ic": -0.0021851423046815397,
+    "unseen_q1_excess_pp": -0.18532039383119983,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.023012710971054243,
+    "p": 0.4281883549740586,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.019740403413247475,
+     0.018603086909515548
+    ],
+    "subperiod_ic": [
+     0.04852247921118281,
+     0.027775468394996315,
+     0.0009963286699119604
+    ],
+    "q1_excess_pp_year": 2.3705532061669374,
+    "unseen_ic": 0.02749033850665242,
+    "unseen_q1_excess_pp": 1.1477134565033138,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.0015657313931551795,
+    "p": 0.4723997394441549,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.006132642118930898,
+     0.0032067574130338074
+    ],
+    "subperiod_ic": [
+     0.018843448382615997,
+     -0.03630683848065263,
+     0.01654380621813481
+    ],
+    "q1_excess_pp_year": 0.9153918193520824,
+    "unseen_ic": -0.001113922093383725,
+    "unseen_q1_excess_pp": 0.0024617222004143873,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.008320993406977518,
+    "p": 0.38046150996862904,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.005599717164174962,
+     0.014319433688289626
+    ],
+    "subperiod_ic": [
+     -0.0400094566125498,
+     0.06393926286123405,
+     0.00302076109081081
+    ],
+    "q1_excess_pp_year": -0.5871451515563875,
+    "unseen_ic": 0.008041955377406684,
+    "unseen_q1_excess_pp": -0.5950980171050373,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.01491533179147566,
+    "p": 0.25949706956786445,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009579622277156514,
+     0.027860617291358507
+    ],
+    "subperiod_ic": [
+     -0.03289484235911552,
+     0.0423454842911773,
+     0.029737165719395327
+    ],
+    "q1_excess_pp_year": 0.8146551892573425,
+    "unseen_ic": 0.012932839922101175,
+    "unseen_q1_excess_pp": 0.06998412811457955,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.0020158030626701694,
+    "p": 0.44896017444198594,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.0017428570331975365,
+     -0.0036249679950627355
+    ],
+    "subperiod_ic": [
+     -0.010949824832829417,
+     0.0025636650647581217,
+     0.011046905530605904
+    ],
+    "q1_excess_pp_year": 2.7769595212537563,
+    "unseen_ic": -0.010679455500650132,
+    "unseen_q1_excess_pp": 1.2555685416788331,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.013065520475868588,
+    "p": 0.7365769272403602,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.01087522425650569,
+     -0.009407890198951637
+    ],
+    "subperiod_ic": [
+     -0.006844397674555476,
+     -0.08563117944567483,
+     0.0351850512830355
+    ],
+    "q1_excess_pp_year": -1.3332485540047103,
+    "unseen_ic": -0.008717306784940178,
+    "unseen_q1_excess_pp": -0.6478489773118379,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.793236690874234,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.003468293383727878,
+    "p": 0.5682295234558022,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004726264928912175,
+     -0.003792457679799926
+    ],
+    "subperiod_ic": [
+     0.019644666746016386,
+     -0.06481915691192049,
+     0.02434109090605274
+    ],
+    "q1_excess_pp_year": -1.0392801754275969,
+    "unseen_ic": -0.005426684173419875,
+    "unseen_q1_excess_pp": -0.5977771388552,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.038197703028745304,
+    "p": 0.8944062619097883,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.025921630800253795,
+     -0.057564644413249724
+    ],
+    "subperiod_ic": [
+     -0.004927510299147724,
+     -0.08867328393156876,
+     -0.025684693448217392
+    ],
+    "q1_excess_pp_year": -1.4994830686261544,
+    "unseen_ic": -0.03473106027220503,
+    "unseen_q1_excess_pp": -0.9426767504242342,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8944062619097883,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": 0.0005474632732781669,
+    "p": 0.48910930556200244,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0007662882757527243,
+     -0.005548043456123497
+    ],
+    "subperiod_ic": [
+     -0.01695048934274878,
+     -0.022114480120878292,
+     0.029754660371593373
+    ],
+    "q1_excess_pp_year": 0.6139027567077159,
+    "unseen_ic": 0.005691153627230288,
+    "unseen_q1_excess_pp": 0.012892256474085768,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.028284741717942492,
+    "p": 0.27093737503300325,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.02035262223625185,
+     0.04860517715397588
+    ],
+    "subperiod_ic": [
+     0.07182747107364795,
+     0.011517091688916323,
+     0.008811956753084826
+    ],
+    "q1_excess_pp_year": -1.3268177697848547,
+    "unseen_ic": 0.048060914135478354,
+    "unseen_q1_excess_pp": -0.08145908683654426,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6629344440317693,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "unverified_0": {
+   "A1": {
+    "ic": 0.019544120411595405,
+    "p": 0.2630354950961192,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009329564374141945,
+     0.026372421375964086
+    ],
+    "subperiod_ic": [
+     0.04119474036934644,
+     -0.005704644548614144,
+     0.022160953140656137
+    ],
+    "q1_excess_pp_year": 1.4541147816047182,
+    "unseen_ic": 0.035983320305079745,
+    "unseen_q1_excess_pp": 0.8621582926520401,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.035601722166208404,
+    "p": 0.048636319662056546,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.017785695230217047,
+     0.02362377311338311
+    ],
+    "subperiod_ic": [
+     0.060570331212273794,
+     0.019717566732251043,
+     0.028994846811948017
+    ],
+    "q1_excess_pp_year": 1.944806301897107,
+    "unseen_ic": 0.04677445490324547,
+    "unseen_q1_excess_pp": 1.0041171405523361,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 0.6809084752687916,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": true,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.008161902565782881,
+    "p": 0.36088253629489725,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0015147421621308384,
+     0.003882053201417266
+    ],
+    "subperiod_ic": [
+     0.019290469077164946,
+     -0.030428462625590135,
+     0.028134119787594482
+    ],
+    "q1_excess_pp_year": 0.15339629043530267,
+    "unseen_ic": 0.017323112014980446,
+    "unseen_q1_excess_pp": 0.10601202977427618,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.003498616125935509,
+    "p": 0.5566668808012954,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.005691165492286741,
+     -0.0016518293067828236
+    ],
+    "subperiod_ic": [
+     -0.01608080633625734,
+     -0.02479334585341166,
+     0.02113914382882666
+    ],
+    "q1_excess_pp_year": 1.0466681667996278,
+    "unseen_ic": -0.0030638472764764903,
+    "unseen_q1_excess_pp": -0.21047911060659777,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.0233818691585297,
+    "p": 0.42093154891966633,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.01993808562037731,
+     0.01964350820400143
+    ],
+    "subperiod_ic": [
+     0.04981274311934123,
+     0.02827792430069239,
+     0.0005986479927302591
+    ],
+    "q1_excess_pp_year": 2.375779487583235,
+    "unseen_ic": 0.028200086471746814,
+    "unseen_q1_excess_pp": 1.1638560143478862,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.0016136460039163857,
+    "p": 0.471664250883868,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.006148217714121879,
+     0.003357403602381675
+    ],
+    "subperiod_ic": [
+     0.01804143690898395,
+     -0.03631442854008381,
+     0.017250215923140112
+    ],
+    "q1_excess_pp_year": 0.847638094092611,
+    "unseen_ic": -0.0008152716639936328,
+    "unseen_q1_excess_pp": -0.04297158646582262,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.0086144381868039,
+    "p": 0.37679065831014147,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.005784988382431992,
+     0.014994526110177346
+    ],
+    "subperiod_ic": [
+     -0.03940810080501696,
+     0.06393926286123405,
+     0.0033036849630880467
+    ],
+    "q1_excess_pp_year": -0.5979368498304395,
+    "unseen_ic": 0.008003744190441702,
+    "unseen_q1_excess_pp": -0.6230538008166049,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.014192924598235523,
+    "p": 0.26943501445756024,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.00926582727140814,
+     0.026317836869428023
+    ],
+    "subperiod_ic": [
+     -0.03348913808211496,
+     0.042030840091730526,
+     0.028625031643221326
+    ],
+    "q1_excess_pp_year": 0.7897720784945331,
+    "unseen_ic": 0.011921379054001988,
+    "unseen_q1_excess_pp": 0.053587033479469026,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.0028797873789014406,
+    "p": 0.4278590245236836,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.0021296274059399898,
+     -0.002301548838321226
+    ],
+    "subperiod_ic": [
+     -0.010278654487231345,
+     0.0027322392113548377,
+     0.012556871039759178
+    ],
+    "q1_excess_pp_year": 2.7814561273512033,
+    "unseen_ic": -0.009575137663741146,
+    "unseen_q1_excess_pp": 1.2605852252328873,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.014251212578629737,
+    "p": 0.7568543571894022,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.011432443433022866,
+     -0.01146054348594761
+    ],
+    "subperiod_ic": [
+     -0.00901191610452135,
+     -0.08587521249616654,
+     0.03402857174386366
+    ],
+    "q1_excess_pp_year": -1.4010022792641819,
+    "unseen_ic": -0.010076404324882524,
+    "unseen_q1_excess_pp": -0.693282285978075,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8150739231270485,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.003455602778346347,
+    "p": 0.5675968956210733,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004635723651109564,
+     -0.003868815828472851
+    ],
+    "subperiod_ic": [
+     0.019527480713988594,
+     -0.06497876739722115,
+     0.024573547131864458
+    ],
+    "q1_excess_pp_year": -1.0349736399764227,
+    "unseen_ic": -0.005364532259623377,
+    "unseen_q1_excess_pp": -0.6009661006591235,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.037743003560522584,
+    "p": 0.8912207304052095,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.025658567830401366,
+     -0.05642866280455565
+    ],
+    "subperiod_ic": [
+     -0.004106762361611655,
+     -0.08829604801055563,
+     -0.025439873923342862
+    ],
+    "q1_excess_pp_year": -1.5258978757806965,
+    "unseen_ic": -0.034128739411575584,
+    "unseen_q1_excess_pp": -0.9561083923282788,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8912207304052095,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": 7.219918142685977e-05,
+    "p": 0.4985701652030178,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0008689520159534485,
+     -0.0069432652368067805
+    ],
+    "subperiod_ic": [
+     -0.016725510355531395,
+     -0.022226992202220942,
+     0.02850630894186763
+    ],
+    "q1_excess_pp_year": 0.6060673097398754,
+    "unseen_ic": 0.0045062041762662245,
+    "unseen_q1_excess_pp": -0.020350548010568546,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.0278612680338058,
+    "p": 0.27322395365462926,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.02041149173214754,
+     0.047189524796679407
+    ],
+    "subperiod_ic": [
+     0.0712371880595719,
+     0.011469027347614602,
+     0.008236773968660417
+    ],
+    "q1_excess_pp_year": -1.3655407806248696,
+    "unseen_ic": 0.04792506037852449,
+    "unseen_q1_excess_pp": -0.10353539046690366,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "contingent_nominal": {
+   "A1": {
+    "ic": 0.019339566617237347,
+    "p": 0.26527565121610386,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009244370401132549,
+     0.025975143469946522
+    ],
+    "subperiod_ic": [
+     0.04119474036934644,
+     -0.0056207196362792556,
+     0.021597830254624622
+    ],
+    "q1_excess_pp_year": 1.4447630316187798,
+    "unseen_ic": 0.035663994476607785,
+    "unseen_q1_excess_pp": 0.8545954545957836,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.03583919155160885,
+    "p": 0.04758659560472212,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.017927275777963634,
+     0.023659822593928435
+    ],
+    "subperiod_ic": [
+     0.060570331212273794,
+     0.01983367458301995,
+     0.0294932841391899
+    ],
+    "q1_excess_pp_year": 1.9640651012206671,
+    "unseen_ic": 0.047071201531689665,
+    "unseen_q1_excess_pp": 1.0163491035185592,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 0.6662123384661097,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": true,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.008276065245344614,
+    "p": 0.3590750162045562,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.001339076390347369,
+     0.003844585595204822
+    ],
+    "subperiod_ic": [
+     0.019290469077164946,
+     -0.030264720389285543,
+     0.028295252011024487
+    ],
+    "q1_excess_pp_year": 0.1584150420521432,
+    "unseen_ic": 0.017426012834278366,
+    "unseen_q1_excess_pp": 0.10703845125719846,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.003423876997339865,
+    "p": 0.5554892357335866,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.005574998949584377,
+     -0.0016286131863100773
+    ],
+    "subperiod_ic": [
+     -0.01608080633625734,
+     -0.024486909322262492,
+     0.02109973148545294
+    ],
+    "q1_excess_pp_year": 1.0452773016121586,
+    "unseen_ic": -0.0030941474050113133,
+    "unseen_q1_excess_pp": -0.21804194866285428,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.023284450412563384,
+    "p": 0.42296578825546804,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.01983933211753782,
+     0.01945853728558242
+    ],
+    "subperiod_ic": [
+     0.04981274311934123,
+     0.028063980548671288,
+     0.0005151247086464766
+    ],
+    "q1_excess_pp_year": 2.362643071634267,
+    "unseen_ic": 0.02817380107807057,
+    "unseen_q1_excess_pp": 1.1562931762916295,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.0018014354184913495,
+    "p": 0.46842694466829515,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0060727743383634175,
+     0.003574976745968209
+    ],
+    "subperiod_ic": [
+     0.01804143690898395,
+     -0.03643870318158177,
+     0.017801535134549906
+    ],
+    "q1_excess_pp_year": 0.8697722722371012,
+    "unseen_ic": -0.0004803116706798944,
+    "unseen_q1_excess_pp": -0.02530498208298083,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.008758401366895463,
+    "p": 0.37478000320346017,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.005934793539131238,
+     0.01520685277778929
+    ],
+    "subperiod_ic": [
+     -0.03940810080501696,
+     0.06404911753994397,
+     0.0035771548206146716
+    ],
+    "q1_excess_pp_year": -0.5958973466625603,
+    "unseen_ic": 0.008170245007533146,
+    "unseen_q1_excess_pp": -0.6198707547660518,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.014028889413630365,
+    "p": 0.27240462988730535,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009201079339626106,
+     0.026123386402417806
+    ],
+    "subperiod_ic": [
+     -0.03348913808211496,
+     0.042256443665988574,
+     0.02805832449973009
+    ],
+    "q1_excess_pp_year": 0.7883812133070638,
+    "unseen_ic": 0.011593533008762275,
+    "unseen_q1_excess_pp": 0.04602419542321248,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.003228239397878031,
+    "p": 0.41904812394971375,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.0023797794804253348,
+     -0.0018346728494056273
+    ],
+    "subperiod_ic": [
+     -0.010278654487231345,
+     0.002935724205245637,
+     0.013264173272599319
+    ],
+    "q1_excess_pp_year": 2.80927850643141,
+    "unseen_ic": -0.009155134078578247,
+    "unseen_q1_excess_pp": 1.2802219984840781,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.014530451457277773,
+    "p": 0.7620631117878252,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.011607040602643953,
+     -0.011829794852990062
+    ],
+    "subperiod_ic": [
+     -0.00901191610452135,
+     -0.08565444724471984,
+     0.03318261067703906
+    ],
+    "q1_excess_pp_year": -1.404452815170447,
+    "unseen_ic": -0.010574444706965301,
+    "unseen_q1_excess_pp": -0.7008451240343314,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8206833511561195,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.003334784641615152,
+    "p": 0.5653488038224717,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004475776128270242,
+     -0.0038531128061367517
+    ],
+    "subperiod_ic": [
+     0.019527480713988594,
+     -0.06470592196383243,
+     0.024671667697740148
+    ],
+    "q1_excess_pp_year": -1.036364505163892,
+    "unseen_ic": -0.005303650870395423,
+    "unseen_q1_excess_pp": -0.60852893871538,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.037586170693610865,
+    "p": 0.8896725393747533,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.025591983645846448,
+     -0.05627333899767795
+    ],
+    "subperiod_ic": [
+     -0.004106762361611655,
+     -0.08844928906424848,
+     -0.02494347248369203
+    ],
+    "q1_excess_pp_year": -1.5054446379144313,
+    "unseen_ic": -0.03385121542995145,
+    "unseen_q1_excess_pp": -0.9401765735084399,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8896725393747532,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": 0.00018618418984221437,
+    "p": 0.4963124877037514,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0007437546230890262,
+     -0.006900617035619186
+    ],
+    "subperiod_ic": [
+     -0.016725510355531395,
+     -0.021973427072258987,
+     0.028601679322551168
+    ],
+    "q1_excess_pp_year": 0.6253526675320045,
+    "unseen_ic": 0.004571496455478297,
+    "unseen_q1_excess_pp": -0.017405615008328924,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.027492148776455932,
+    "p": 0.27622533382367076,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.02015326438918981,
+     0.04664907541354122
+    ],
+    "subperiod_ic": [
+     0.0712371880595719,
+     0.011282623476547326,
+     0.0074663204250323975
+    ],
+    "q1_excess_pp_year": -1.3778739631986232,
+    "unseen_ic": 0.047484044894693885,
+    "unseen_q1_excess_pp": -0.11054144175170481,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6595736044595503,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "f17_yahoo": {
+   "A1": {
+    "ic": 0.01957313503581539,
+    "p": 0.2627882200646372,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.00935385983452556,
+     0.0264056735176956
+    ],
+    "subperiod_ic": [
+     0.041228002529873395,
+     -0.005625496118418008,
+     0.022150417697761136
+    ],
+    "q1_excess_pp_year": 1.4541777733183716,
+    "unseen_ic": 0.035983320305079745,
+    "unseen_q1_excess_pp": 0.8621582926520401,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.03562881402177991,
+    "p": 0.04847455054540244,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.017802195977609823,
+     0.02365319890423802
+    ],
+    "subperiod_ic": [
+     0.06058495435926253,
+     0.019779170438580507,
+     0.02900590729139212
+    ],
+    "q1_excess_pp_year": 1.9540120587960772,
+    "unseen_ic": 0.04677445490324547,
+    "unseen_q1_excess_pp": 1.0041171405523361,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 0.6786437076356341,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": true,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.008193119201124992,
+    "p": 0.36042979882258497,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0015224373404126653,
+     0.003908905871244223
+    ],
+    "subperiod_ic": [
+     0.0193559026356344,
+     -0.030405755747871605,
+     0.02814664030257022
+    ],
+    "q1_excess_pp_year": 0.15358132087159082,
+    "unseen_ic": 0.017323112014980446,
+    "unseen_q1_excess_pp": 0.10601202977427618,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.0035077431176519396,
+    "p": 0.5568168366435693,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.005691073797337507,
+     -0.001657350152518619
+    ],
+    "subperiod_ic": [
+     -0.016158255505399826,
+     -0.024746659764972246,
+     0.021139114362397654
+    ],
+    "q1_excess_pp_year": 1.0469215581962836,
+    "unseen_ic": -0.0030638472764764903,
+    "unseen_q1_excess_pp": -0.21047911060659777,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.023402906400020126,
+    "p": 0.42047368946149244,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.019940678151968056,
+     0.019662864892527023
+    ],
+    "subperiod_ic": [
+     0.04990666020417002,
+     0.028234483617944454,
+     0.0006135747476025131
+    ],
+    "q1_excess_pp_year": 2.3779910064931276,
+    "unseen_ic": 0.028200086471746814,
+    "unseen_q1_excess_pp": 1.1638560143478862,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.0015977647381468284,
+    "p": 0.4719381366868896,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.006164760615430078,
+     0.003345712224323782
+    ],
+    "subperiod_ic": [
+     0.018069910261043286,
+     -0.03638081975814481,
+     0.01723881126425242
+    ],
+    "q1_excess_pp_year": 0.8451956964205986,
+    "unseen_ic": -0.0008152716639936328,
+    "unseen_q1_excess_pp": -0.04297158646582262,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.008604688049242191,
+    "p": 0.3769676772547705,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.005770839571015207,
+     0.014978550039648292
+    ],
+    "subperiod_ic": [
+     -0.03940830375367169,
+     0.06398709079258136,
+     0.003245116456205619
+    ],
+    "q1_excess_pp_year": -0.5989411469222293,
+    "unseen_ic": 0.008003744190441702,
+    "unseen_q1_excess_pp": -0.6230538008166049,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.014200190626349678,
+    "p": 0.26934430155366973,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009264336387118164,
+     0.026346375201610872
+    ],
+    "subperiod_ic": [
+     -0.03346798876989785,
+     0.04206868195258437,
+     0.0285999637681772
+    ],
+    "q1_excess_pp_year": 0.7900254698911887,
+    "unseen_ic": 0.011921379054001988,
+    "unseen_q1_excess_pp": 0.053587033479469026,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.0028711563367199476,
+    "p": 0.4280998780348018,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.0021373697667180585,
+     -0.002332342349353351
+    ],
+    "subperiod_ic": [
+     -0.010391902784054097,
+     0.002782386178187935,
+     0.012581577630760718
+    ],
+    "q1_excess_pp_year": 2.7811923239194054,
+    "unseen_ic": -0.009575137663741146,
+    "unseen_q1_excess_pp": 1.2605852252328873,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.014259158988352274,
+    "p": 0.7569955098433411,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.011449594783461702,
+     -0.011442694643184204
+    ],
+    "subperiod_ic": [
+     -0.009022273626682108,
+     -0.08585942584714382,
+     0.03400511846409964
+    ],
+    "q1_excess_pp_year": -1.400748887867526,
+    "unseen_ic": -0.010076404324882524,
+    "unseen_q1_excess_pp": -0.693282285978075,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8152259336774443,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.003456090619425031,
+    "p": 0.567592943193759,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0046390359698671845,
+     -0.0038808413505601607
+    ],
+    "subperiod_ic": [
+     0.01950287121539991,
+     -0.06497917157161849,
+     0.024590541465933893
+    ],
+    "q1_excess_pp_year": -1.0329909522995433,
+    "unseen_ic": -0.005364532259623377,
+    "unseen_q1_excess_pp": -0.6009661006591235,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.03776035840993593,
+    "p": 0.8912873763992089,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.025671479707415654,
+     -0.05645586618597592
+    ],
+    "subperiod_ic": [
+     -0.004102397831473969,
+     -0.08833978521938271,
+     -0.025453837514674255
+    ],
+    "q1_excess_pp_year": -1.5256444843840404,
+    "unseen_ic": -0.034128739411575584,
+    "unseen_q1_excess_pp": -0.9561083923282788,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8912873763992089,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": 3.9900265778216825e-05,
+    "p": 0.4992096601501377,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0008995453118325066,
+     -0.006985252390408511
+    ],
+    "subperiod_ic": [
+     -0.01680588717251769,
+     -0.022218694552108287,
+     0.028479450997547243
+    ],
+    "q1_excess_pp_year": 0.6044087422699002,
+    "unseen_ic": 0.0045062041762662245,
+    "unseen_q1_excess_pp": -0.020350548010568546,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.0278536381345195,
+    "p": 0.27327783911147796,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.020402822760322372,
+     0.04720055322605789
+    ],
+    "subperiod_ic": [
+     0.07119046122119319,
+     0.011503498736921967,
+     0.008226959087918664
+    ],
+    "q1_excess_pp_year": -1.3657775314414022,
+    "unseen_ic": 0.04792506037852449,
+    "unseen_q1_excess_pp": -0.10353539046690366,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621917670593854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "current_sector": {
+   "A1": {
+    "ic": 0.019544120411595405,
+    "p": 0.2630354950961192,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009329564374141945,
+     0.026372421375964086
+    ],
+    "subperiod_ic": [
+     0.04119474036934644,
+     -0.005704644548614144,
+     0.022160953140656137
+    ],
+    "q1_excess_pp_year": 1.4541147816047182,
+    "unseen_ic": 0.035983320305079745,
+    "unseen_q1_excess_pp": 0.8621582926520401,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.035601722166208404,
+    "p": 0.048636319662056546,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.017785695230217047,
+     0.02362377311338311
+    ],
+    "subperiod_ic": [
+     0.060570331212273794,
+     0.019717566732251043,
+     0.028994846811948017
+    ],
+    "q1_excess_pp_year": 1.944806301897107,
+    "unseen_ic": 0.04677445490324547,
+    "unseen_q1_excess_pp": 1.0041171405523361,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 0.6809084752687916,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": true,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.008161902565782881,
+    "p": 0.36088253629489725,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0015147421621308384,
+     0.003882053201417266
+    ],
+    "subperiod_ic": [
+     0.019290469077164946,
+     -0.030428462625590135,
+     0.028134119787594482
+    ],
+    "q1_excess_pp_year": 0.15339629043530267,
+    "unseen_ic": 0.017323112014980446,
+    "unseen_q1_excess_pp": 0.10601202977427618,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.003498616125935509,
+    "p": 0.5566668808012954,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.005691165492286741,
+     -0.0016518293067828236
+    ],
+    "subperiod_ic": [
+     -0.01608080633625734,
+     -0.02479334585341166,
+     0.02113914382882666
+    ],
+    "q1_excess_pp_year": 1.0466681667996278,
+    "unseen_ic": -0.0030638472764764903,
+    "unseen_q1_excess_pp": -0.21047911060659777,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.0233818691585297,
+    "p": 0.42093154891966633,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.01993808562037731,
+     0.01964350820400143
+    ],
+    "subperiod_ic": [
+     0.04981274311934123,
+     0.02827792430069239,
+     0.0005986479927302591
+    ],
+    "q1_excess_pp_year": 2.375779487583235,
+    "unseen_ic": 0.028200086471746814,
+    "unseen_q1_excess_pp": 1.1638560143478862,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.0016136460039163857,
+    "p": 0.471664250883868,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.006148217714121879,
+     0.003357403602381675
+    ],
+    "subperiod_ic": [
+     0.01804143690898395,
+     -0.03631442854008381,
+     0.017250215923140112
+    ],
+    "q1_excess_pp_year": 0.847638094092611,
+    "unseen_ic": -0.0008152716639936328,
+    "unseen_q1_excess_pp": -0.04297158646582262,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.0086144381868039,
+    "p": 0.37679065831014147,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.005784988382431992,
+     0.014994526110177346
+    ],
+    "subperiod_ic": [
+     -0.03940810080501696,
+     0.06393926286123405,
+     0.0033036849630880467
+    ],
+    "q1_excess_pp_year": -0.5979368498304395,
+    "unseen_ic": 0.008003744190441702,
+    "unseen_q1_excess_pp": -0.6230538008166049,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.014192924598235523,
+    "p": 0.26943501445756024,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.00926582727140814,
+     0.026317836869428023
+    ],
+    "subperiod_ic": [
+     -0.03348913808211496,
+     0.042030840091730526,
+     0.028625031643221326
+    ],
+    "q1_excess_pp_year": 0.7897720784945331,
+    "unseen_ic": 0.011921379054001988,
+    "unseen_q1_excess_pp": 0.053587033479469026,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.0028797873789014406,
+    "p": 0.4278590245236836,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.0021296274059399898,
+     -0.002301548838321226
+    ],
+    "subperiod_ic": [
+     -0.010278654487231345,
+     0.0027322392113548377,
+     0.012556871039759178
+    ],
+    "q1_excess_pp_year": 2.7814561273512033,
+    "unseen_ic": -0.009575137663741146,
+    "unseen_q1_excess_pp": 1.2605852252328873,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.014251212578629737,
+    "p": 0.7568543571894022,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.011432443433022866,
+     -0.01146054348594761
+    ],
+    "subperiod_ic": [
+     -0.00901191610452135,
+     -0.08587521249616654,
+     0.03402857174386366
+    ],
+    "q1_excess_pp_year": -1.4010022792641819,
+    "unseen_ic": -0.010076404324882524,
+    "unseen_q1_excess_pp": -0.693282285978075,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8150739231270485,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.003455602778346347,
+    "p": 0.5675968956210733,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004635723651109564,
+     -0.003868815828472851
+    ],
+    "subperiod_ic": [
+     0.019527480713988594,
+     -0.06497876739722115,
+     0.024573547131864458
+    ],
+    "q1_excess_pp_year": -1.0349736399764227,
+    "unseen_ic": -0.005364532259623377,
+    "unseen_q1_excess_pp": -0.6009661006591235,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.037743003560522584,
+    "p": 0.8912207304052095,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.025658567830401366,
+     -0.05642866280455565
+    ],
+    "subperiod_ic": [
+     -0.004106762361611655,
+     -0.08829604801055563,
+     -0.025439873923342862
+    ],
+    "q1_excess_pp_year": -1.5258978757806965,
+    "unseen_ic": -0.034128739411575584,
+    "unseen_q1_excess_pp": -0.9561083923282788,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8912207304052095,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": 7.219918142685977e-05,
+    "p": 0.4985701652030178,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0008689520159534485,
+     -0.0069432652368067805
+    ],
+    "subperiod_ic": [
+     -0.016725510355531395,
+     -0.022226992202220942,
+     0.02850630894186763
+    ],
+    "q1_excess_pp_year": 0.6060673097398754,
+    "unseen_ic": 0.0045062041762662245,
+    "unseen_q1_excess_pp": -0.020350548010568546,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.0278612680338058,
+    "p": 0.27322395365462926,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.02041149173214754,
+     0.047189524796679407
+    ],
+    "subperiod_ic": [
+     0.0712371880595719,
+     0.011469027347614602,
+     0.008236773968660417
+    ],
+    "q1_excess_pp_year": -1.3655407806248696,
+    "unseen_ic": 0.04792506037852449,
+    "unseen_q1_excess_pp": -0.10353539046690366,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "mrna_excluded": {
+   "A1": {
+    "ic": 0.01940107346005442,
+    "p": 0.2637020884138205,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009114867107695088,
+     0.02608301955699291
+    ],
+    "subperiod_ic": [
+     0.04119474036934644,
+     -0.005704644548614144,
+     0.021809837895964634
+    ],
+    "q1_excess_pp_year": 1.3162941046636492,
+    "unseen_ic": 0.035824523823780915,
+    "unseen_q1_excess_pp": 0.7637918827953015,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.03573405211695156,
+    "p": 0.04690963022056219,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.01767650314983583,
+     0.023890487365015357
+    ],
+    "subperiod_ic": [
+     0.060570331212273794,
+     0.019717566732251043,
+     0.029319656691044867
+    ],
+    "q1_excess_pp_year": 1.8610690071913394,
+    "unseen_ic": 0.04698057440071188,
+    "unseen_q1_excess_pp": 0.917956060464901,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 0.6567348230878707,
+    "bh": 0.6567348230878707,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": true,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.007721041661612014,
+    "p": 0.3685263439058346,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.001988976617031216,
+     0.003315057342329552
+    ],
+    "subperiod_ic": [
+     0.019290469077164946,
+     -0.030428462625590135,
+     0.027052006659175083
+    ],
+    "q1_excess_pp_year": -0.05549853986023881,
+    "unseen_ic": 0.016736479469135722,
+    "unseen_q1_excess_pp": -0.010332690766153915,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.004885201810043645,
+    "p": 0.5798511880883266,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.006886111812059206,
+     -0.0025244512955341775
+    ],
+    "subperiod_ic": [
+     -0.01608080633625734,
+     -0.02479334585341166,
+     0.017735706240561238
+    ],
+    "q1_excess_pp_year": 0.7454835501806393,
+    "unseen_ic": -0.005001885459148463,
+    "unseen_q1_excess_pp": -0.39080594476782776,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.023423760376208993,
+    "p": 0.4156424144594819,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.019943738386006674,
+     0.019365269168489598
+    ],
+    "subperiod_ic": [
+     0.04981274311934123,
+     0.02827792430069239,
+     0.0007014718906703503
+    ],
+    "q1_excess_pp_year": 2.1888285855081255,
+    "unseen_ic": 0.028294116759891436,
+    "unseen_q1_excess_pp": 1.0187608577481384,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.0015898102174855336,
+    "p": 0.47176618273797544,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0062487470059319015,
+     0.003113770402719279
+    ],
+    "subperiod_ic": [
+     0.01804143690898395,
+     -0.03631442854008381,
+     0.017191709901900748
+    ],
+    "q1_excess_pp_year": 0.67408676923304,
+    "unseen_ic": -0.0009140993293298996,
+    "unseen_q1_excess_pp": -0.20449404794956205,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.008641126000340312,
+    "p": 0.3758131466893223,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.005969850020774536,
+     0.015222799155149938
+    ],
+    "subperiod_ic": [
+     -0.03940810080501696,
+     0.06393926286123405,
+     0.0033691914144956003
+    ],
+    "q1_excess_pp_year": -0.5128662157189986,
+    "unseen_ic": 0.00803625744985463,
+    "unseen_q1_excess_pp": -0.5728537279965215,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.014641867261368709,
+    "p": 0.265240207064077,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009806654605324464,
+     0.026865456701567578
+    ],
+    "subperiod_ic": [
+     -0.03348913808211496,
+     0.042030840091730526,
+     0.029726981816366422
+    ],
+    "q1_excess_pp_year": 0.9320807404745381,
+    "unseen_ic": 0.012508730749909974,
+    "unseen_q1_excess_pp": 0.13807796811088333,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.002913427112111371,
+    "p": 0.4262203362076144,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.0017984910616362384,
+     -0.002122863142237986
+    ],
+    "subperiod_ic": [
+     -0.010278654487231345,
+     0.0027322392113548377,
+     0.012639441294001736
+    ],
+    "q1_excess_pp_year": 2.845028493037882,
+    "unseen_ic": -0.009545718945457807,
+    "unseen_q1_excess_pp": 1.273135026192797,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.014051822744515986,
+    "p": 0.7535350791557793,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.011099783094085576,
+     -0.011168217217859242
+    ],
+    "subperiod_ic": [
+     -0.00901191610452135,
+     -0.08587521249616654,
+     0.03451798315487014
+    ],
+    "q1_excess_pp_year": -1.3040653806010563,
+    "unseen_ic": -0.0097448938777133,
+    "unseen_q1_excess_pp": -0.6154781588547286,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8114993160139162,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.00331622264627397,
+    "p": 0.5643744863347,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004418070723950066,
+     -0.0035353672215033723
+    ],
+    "subperiod_ic": [
+     0.019527480713988594,
+     -0.06497876739722115,
+     0.02491566200149666
+    ],
+    "q1_excess_pp_year": -0.9737097964483706,
+    "unseen_ic": -0.005123095774078444,
+    "unseen_q1_excess_pp": -0.5591914063163891,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.03793872792776202,
+    "p": 0.893529274375805,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.025690062983072255,
+     -0.05657878905647475
+    ],
+    "subperiod_ic": [
+     -0.004106762361611655,
+     -0.08829604801055563,
+     -0.025920288279294195
+    ],
+    "q1_excess_pp_year": -1.626757949552078,
+    "unseen_ic": -0.03432121205690335,
+    "unseen_q1_excess_pp": -1.0525898491105268,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.893529274375805,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": -2.1001034176651886e-05,
+    "p": 0.5004183058376969,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0006043148755822327,
+     -0.007135998721907298
+    ],
+    "subperiod_ic": [
+     -0.016725510355531395,
+     -0.022226992202220942,
+     0.028277544776295373
+    ],
+    "q1_excess_pp_year": 0.7053960238216836,
+    "unseen_ic": 0.004362582610751884,
+    "unseen_q1_excess_pp": 0.04785855604552716,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.026894761137354048,
+    "p": 0.28010745867832354,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.019726724448992716,
+     0.04561570357630716
+    ],
+    "subperiod_ic": [
+     0.0712371880595719,
+     0.011469027347614602,
+     0.005864438859187938
+    ],
+    "q1_excess_pp_year": -1.3419040858409284,
+    "unseen_ic": 0.04669959307325235,
+    "unseen_q1_excess_pp": -0.08264152512167695,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6764930527697143,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "exclude_debt_assumed_zero": {
+   "A1": {
+    "ic": 0.02577336476436738,
+    "p": 0.21097741289115274,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.01198751271577609,
+     0.03334822356820855
+    ],
+    "subperiod_ic": [
+     0.052662526321909355,
+     0.0129710292283841,
+     0.015528400385051962
+    ],
+    "q1_excess_pp_year": 1.6120740241791467,
+    "unseen_ic": 0.0440920012270901,
+    "unseen_q1_excess_pp": 1.0111883925985146,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6209773306517246,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.03914629082398369,
+    "p": 0.04518462502945919,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.01833298010724694,
+     0.029289098075673772
+    ],
+    "subperiod_ic": [
+     0.06873315277054047,
+     0.026782142996958865,
+     0.02662068055523318
+    ],
+    "q1_excess_pp_year": 2.370494767589778,
+    "unseen_ic": 0.04924000420016079,
+    "unseen_q1_excess_pp": 1.1093688796191001,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 0.6325847504124287,
+    "bh": 0.6209773306517246,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": true,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.017874484954292433,
+    "p": 0.22503413088787927,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.003161599519254757,
+     0.014337630156324466
+    ],
+    "subperiod_ic": [
+     0.03360651458664669,
+     -0.009036042955781616,
+     0.02600430188354319
+    ],
+    "q1_excess_pp_year": 0.6517864255724936,
+    "unseen_ic": 0.03072566778411921,
+    "unseen_q1_excess_pp": 0.49509721628150954,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6209773306517246,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.009552390366624051,
+    "p": 0.651668899769688,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.009814074624277422,
+     -0.010859509951778278
+    ],
+    "subperiod_ic": [
+     -0.01599995707730619,
+     -0.03870814787911033,
+     0.016340936341134794
+    ],
+    "q1_excess_pp_year": 0.4581394736522976,
+    "unseen_ic": -0.014559593674937052,
+    "unseen_q1_excess_pp": -0.6963471907659305,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7017972766750487,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.030668209252280667,
+    "p": 0.26613314170788194,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.023448262558301364,
+     0.030024359516089
+    ],
+    "subperiod_ic": [
+     0.05111007612621059,
+     0.0444743993981798,
+     0.00576053141967772
+    ],
+    "q1_excess_pp_year": 2.9312671292756356,
+    "unseen_ic": 0.0414172652861696,
+    "unseen_q1_excess_pp": 1.3800037078983343,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6209773306517246,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.005198839242170187,
+    "p": 0.40242403227773793,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0062411680510164325,
+     0.008248389079541991
+    ],
+    "subperiod_ic": [
+     0.02057889215876293,
+     -0.03510400715744081,
+     0.023324507229819824
+    ],
+    "q1_excess_pp_year": 1.0802197748442943,
+    "unseen_ic": 0.005707307062714749,
+    "unseen_q1_excess_pp": 0.09287613829844807,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6689122007397504,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.008048417380850261,
+    "p": 0.3798518562714958,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.00729954763794003,
+     0.013573526244761273
+    ],
+    "subperiod_ic": [
+     -0.03820044833309434,
+     0.06697835056062684,
+     -0.0011741771397548193
+    ],
+    "q1_excess_pp_year": -0.12813163173942557,
+    "unseen_ic": 0.005546937929080183,
+    "unseen_q1_excess_pp": 0.10566769761235031,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6689122007397504,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.01599945102004197,
+    "p": 0.24538331577165962,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.011633670898169305,
+     0.028060455974851295
+    ],
+    "subperiod_ic": [
+     -0.027896556483482292,
+     0.04739381958634199,
+     0.02509155206529596
+    ],
+    "q1_excess_pp_year": 1.0313106648718036,
+    "unseen_ic": 0.01157872517836787,
+    "unseen_q1_excess_pp": -0.06112280174201904,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6209773306517246,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.003297986399260764,
+    "p": 0.4300149861898396,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.003378077011677878,
+     -0.003972322923340761
+    ],
+    "subperiod_ic": [
+     -0.020366874631017707,
+     0.0016242127058699674,
+     0.02172608438011114
+    ],
+    "q1_excess_pp_year": 2.6502638330490593,
+    "unseen_ic": -0.014953731376893984,
+    "unseen_q1_excess_pp": 0.9173021246568044,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6689122007397504,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.005715941883903671,
+    "p": 0.6074549044159189,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.005316176634352577,
+     0.003409678311145967
+    ],
+    "subperiod_ic": [
+     0.0007099212769207671,
+     -0.08345242419708412,
+     0.046146326590537065
+    ],
+    "q1_excess_pp_year": -1.0115053789678994,
+    "unseen_ic": 0.006064861890936085,
+    "unseen_q1_excess_pp": -0.31973391990116706,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7017972766750487,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.00266053390510625,
+    "p": 0.5496123267592732,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0040683137924017315,
+     -0.0003447618713859252
+    ],
+    "subperiod_ic": [
+     0.016677708625752987,
+     -0.0672236931854297,
+     0.030230314639958632
+    ],
+    "q1_excess_pp_year": -0.856556925239731,
+    "unseen_ic": -0.004603700635017334,
+    "unseen_q1_excess_pp": -0.41389168648242414,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6995065976936204,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.034906599194876466,
+    "p": 0.8750243832868971,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.02287249668330786,
+     -0.053660553385557155
+    ],
+    "subperiod_ic": [
+     -0.001712790819845905,
+     -0.09418459115712534,
+     -0.015936283858717697
+    ],
+    "q1_excess_pp_year": -1.5885083574871919,
+    "unseen_ic": -0.023911064708418566,
+    "unseen_q1_excess_pp": -0.8929306747667385,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8750243832868971,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": -0.0007832558164577757,
+    "p": 0.5156053776289927,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0039410138619816884,
+     -0.010053802324014314
+    ],
+    "subperiod_ic": [
+     -0.007746131716150239,
+     -0.024747911927785804,
+     0.021709494737011673
+    ],
+    "q1_excess_pp_year": 0.7323725847918755,
+    "unseen_ic": 0.002534480216597752,
+    "unseen_q1_excess_pp": -0.013448707903657597,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6995065976936204,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.03440353400940527,
+    "p": 0.24144302061060147,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.022532159661448364,
+     0.05952695773981143
+    ],
+    "subperiod_ic": [
+     0.0809056400766894,
+     0.02393476785341482,
+     0.00819746861937349
+    ],
+    "q1_excess_pp_year": -1.109567252469314,
+    "unseen_ic": 0.06450722009981787,
+    "unseen_q1_excess_pp": 0.10250425017427943,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6209773306517246,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "exclude_mcap_fallback": {
+   "A1": {
+    "ic": 0.015466716347915029,
+    "p": 0.3032669367562385,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.005255318226327231,
+     0.02443052720289586
+    ],
+    "subperiod_ic": [
+     0.03656283052085929,
+     0.0035956136416433046,
+     0.008757617099425907
+    ],
+    "q1_excess_pp_year": 1.1791614654952685,
+    "unseen_ic": 0.031058414058372865,
+    "unseen_q1_excess_pp": 0.6818611559395397,
+    "hist_ic": 0.014319490491411072,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7126711590095854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.03069056255273349,
+    "p": 0.07481755316020056,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.014276085581858002,
+     0.020940141605509832
+    ],
+    "subperiod_ic": [
+     0.05482432943690034,
+     0.01926553756924847,
+     0.021447841170419427
+    ],
+    "q1_excess_pp_year": 2.0449086706473723,
+    "unseen_ic": 0.04237654707743465,
+    "unseen_q1_excess_pp": 0.8483401948334947,
+    "hist_ic": 0.022005751162587746,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7126711590095854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.006130263055422919,
+    "p": 0.39755002270631656,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.003962885060186888,
+     0.003985377681211463
+    ],
+    "subperiod_ic": [
+     0.019625961474483377,
+     -0.022871840022061368,
+     0.01740764826154934
+    ],
+    "q1_excess_pp_year": 0.23049972316131676,
+    "unseen_ic": 0.01333283633514749,
+    "unseen_q1_excess_pp": 0.04455287109583195,
+    "hist_ic": 0.03372208695601535,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7126711590095854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.01118705959525349,
+    "p": 0.6859478986479379,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.01275429226496981,
+     -0.011528928764067954
+    ],
+    "subperiod_ic": [
+     -0.030090651155461386,
+     -0.023502206737984123,
+     0.011517477643247261
+    ],
+    "q1_excess_pp_year": 0.5392360643461496,
+    "unseen_ic": -0.009126560107935828,
+    "unseen_q1_excess_pp": -0.4618110123038869,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7387131216208562,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.03094674327762013,
+    "p": 0.2675459599365252,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.025337461951655312,
+     0.030430284770031065
+    ],
+    "subperiod_ic": [
+     0.05293038777179421,
+     0.03362757979968833,
+     0.013008938902171202
+    ],
+    "q1_excess_pp_year": 2.7317098964882933,
+    "unseen_ic": 0.03261914881468181,
+    "unseen_q1_excess_pp": 1.2960919347344733,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7126711590095854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.006560245197252462,
+    "p": 0.38405202294990204,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0029601071347406323,
+     0.008936313155565555
+    ],
+    "subperiod_ic": [
+     0.024902615586733404,
+     -0.035232801784152286,
+     0.023615282718651594
+    ],
+    "q1_excess_pp_year": 0.9231930622391794,
+    "unseen_ic": 0.0014594966964077158,
+    "unseen_q1_excess_pp": 0.0043886052778280525,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7126711590095854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.006336712371612703,
+    "p": 0.40724066229119166,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.00394898879469944,
+     0.011496420792919569
+    ],
+    "subperiod_ic": [
+     -0.036339035399330845,
+     0.05707446791054947,
+     0.0004734339948903641
+    ],
+    "q1_excess_pp_year": -0.6359438817259238,
+    "unseen_ic": 0.00544348219850726,
+    "unseen_q1_excess_pp": -0.5032770769569136,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7126711590095854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.015857966576691158,
+    "p": 0.2385027105130037,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.010125020820857774,
+     0.02773746425740559
+    ],
+    "subperiod_ic": [
+     -0.02344957501470145,
+     0.03978758358077537,
+     0.02704191173109726
+    ],
+    "q1_excess_pp_year": 0.29835714560757026,
+    "unseen_ic": 0.013423590980664389,
+    "unseen_q1_excess_pp": -0.17639649517477582,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7126711590095854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": -0.005918453753281293,
+    "p": 0.644896530441929,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004412777101128855,
+     -0.010707527355883888
+    ],
+    "subperiod_ic": [
+     -0.023577619502713247,
+     0.0008765350559498149,
+     0.001982765839592049
+    ],
+    "q1_excess_pp_year": 2.4957757264505034,
+    "unseen_ic": -0.016272940033513338,
+    "unseen_q1_excess_pp": 0.9454475123613545,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7387131216208562,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.009222262322665074,
+    "p": 0.670788811288795,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.007316715117759758,
+     -0.006605129262297961
+    ],
+    "subperiod_ic": [
+     -0.006680684836376141,
+     -0.08384951331429653,
+     0.04320368204485677
+    ],
+    "q1_excess_pp_year": -1.048602533298315,
+    "unseen_ic": -0.006046868811100797,
+    "unseen_q1_excess_pp": -0.6289164203204416,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7387131216208562,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.0035202854131086182,
+    "p": 0.5689267237670077,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004905149257338004,
+     -0.0040484302157568
+    ],
+    "subperiod_ic": [
+     0.01563195332320009,
+     -0.06077062935226601,
+     0.024187427461690423
+    ],
+    "q1_excess_pp_year": -0.9908692555807331,
+    "unseen_ic": -0.005532059156272927,
+    "unseen_q1_excess_pp": -0.5425179257604353,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7387131216208562,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.040614721592945886,
+    "p": 0.9038779143241156,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.026920340636386254,
+     -0.06111936996595272
+    ],
+    "subperiod_ic": [
+     -0.019972824158523066,
+     -0.09358949398476495,
+     -0.017099903442112263
+    ],
+    "q1_excess_pp_year": -1.7936478873021195,
+    "unseen_ic": -0.03583941962967908,
+    "unseen_q1_excess_pp": -1.053247511713733,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.9038779143241156,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": 0.0012666808150649637,
+    "p": 0.4738574935628173,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     4.8848579606455195e-05,
+     -0.0028838711306600033
+    ],
+    "subperiod_ic": [
+     -0.018560038604569434,
+     -0.01494968123446562,
+     0.027479830974457678
+    ],
+    "q1_excess_pp_year": 0.8242835497590982,
+    "unseen_ic": 0.0073969742271325295,
+    "unseen_q1_excess_pp": 0.10152329933444702,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7371116566532714,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.026340844335047103,
+    "p": 0.2902434914353759,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.01828497269612805,
+     0.04716593199388916
+    ],
+    "subperiod_ic": [
+     0.07199079600315049,
+     0.0073128174901994514,
+     0.006979444463588392
+    ],
+    "q1_excess_pp_year": -1.5852811061288303,
+    "unseen_ic": 0.04979521581362159,
+    "unseen_q1_excess_pp": -0.13214482784305467,
+    "hist_ic": 0.033938454783629994,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.7126711590095854,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  },
+  "hist_delisting_minus30": {
+   "A1": {
+    "ic": 0.019544120411595405,
+    "p": 0.2630354950961192,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.009329564374141945,
+     0.026372421375964086
+    ],
+    "subperiod_ic": [
+     0.04119474036934644,
+     -0.005704644548614144,
+     0.022160953140656137
+    ],
+    "q1_excess_pp_year": 1.4541147816047182,
+    "unseen_ic": 0.035983320305079745,
+    "unseen_q1_excess_pp": 0.8621582926520401,
+    "hist_ic": 0.014631529031919813,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A2": {
+    "ic": 0.035601722166208404,
+    "p": 0.048636319662056546,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.017785695230217047,
+     0.02362377311338311
+    ],
+    "subperiod_ic": [
+     0.060570331212273794,
+     0.019717566732251043,
+     0.028994846811948017
+    ],
+    "q1_excess_pp_year": 1.944806301897107,
+    "unseen_ic": 0.04677445490324547,
+    "unseen_q1_excess_pp": 1.0041171405523361,
+    "hist_ic": 0.022291121247519325,
+    "promotable": true,
+    "holm": 0.6809084752687916,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": true,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "A3": {
+    "ic": 0.008161902565782881,
+    "p": 0.36088253629489725,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0015147421621308384,
+     0.003882053201417266
+    ],
+    "subperiod_ic": [
+     0.019290469077164946,
+     -0.030428462625590135,
+     0.028134119787594482
+    ],
+    "q1_excess_pp_year": 0.15339629043530267,
+    "unseen_ic": 0.017323112014980446,
+    "unseen_q1_excess_pp": 0.10601202977427618,
+    "hist_ic": 0.033954532198394255,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B1": {
+    "ic": -0.003498616125935509,
+    "p": 0.5566668808012954,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.005691165492286741,
+     -0.0016518293067828236
+    ],
+    "subperiod_ic": [
+     -0.01608080633625734,
+     -0.02479334585341166,
+     0.02113914382882666
+    ],
+    "q1_excess_pp_year": 1.0466681667996278,
+    "unseen_ic": -0.0030638472764764903,
+    "unseen_q1_excess_pp": -0.21047911060659777,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B2": {
+    "ic": 0.0233818691585297,
+    "p": 0.42093154891966633,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.01993808562037731,
+     0.01964350820400143
+    ],
+    "subperiod_ic": [
+     0.04981274311934123,
+     0.02827792430069239,
+     0.0005986479927302591
+    ],
+    "q1_excess_pp_year": 2.375779487583235,
+    "unseen_ic": 0.028200086471746814,
+    "unseen_q1_excess_pp": 1.1638560143478862,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "B3": {
+    "ic": 0.0016136460039163857,
+    "p": 0.471664250883868,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.006148217714121879,
+     0.003357403602381675
+    ],
+    "subperiod_ic": [
+     0.01804143690898395,
+     -0.03631442854008381,
+     0.017250215923140112
+    ],
+    "q1_excess_pp_year": 0.847638094092611,
+    "unseen_ic": -0.0008152716639936328,
+    "unseen_q1_excess_pp": -0.04297158646582262,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C1": {
+    "ic": 0.0086144381868039,
+    "p": 0.37679065831014147,
+    "direction": 1,
+    "universe": "U_OWN",
+    "ic_consistency": [
+     0.005784988382431992,
+     0.014994526110177346
+    ],
+    "subperiod_ic": [
+     -0.03940810080501696,
+     0.06393926286123405,
+     0.0033036849630880467
+    ],
+    "q1_excess_pp_year": -0.5979368498304395,
+    "unseen_ic": 0.008003744190441702,
+    "unseen_q1_excess_pp": -0.6230538008166049,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C2": {
+    "ic": 0.014192924598235523,
+    "p": 0.26943501445756024,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.00926582727140814,
+     0.026317836869428023
+    ],
+    "subperiod_ic": [
+     -0.03348913808211496,
+     0.042030840091730526,
+     0.028625031643221326
+    ],
+    "q1_excess_pp_year": 0.7897720784945331,
+    "unseen_ic": 0.011921379054001988,
+    "unseen_q1_excess_pp": 0.053587033479469026,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "C3": {
+    "ic": 0.0028797873789014406,
+    "p": 0.4278590245236836,
+    "direction": -1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.0021296274059399898,
+     -0.002301548838321226
+    ],
+    "subperiod_ic": [
+     -0.010278654487231345,
+     0.0027322392113548377,
+     0.012556871039759178
+    ],
+    "q1_excess_pp_year": 2.7814561273512033,
+    "unseen_ic": -0.009575137663741146,
+    "unseen_q1_excess_pp": 1.2605852252328873,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": true,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": true
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D1": {
+    "ic": -0.014251212578629737,
+    "p": 0.7568543571894022,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.011432443433022866,
+     -0.01146054348594761
+    ],
+    "subperiod_ic": [
+     -0.00901191610452135,
+     -0.08587521249616654,
+     0.03402857174386366
+    ],
+    "q1_excess_pp_year": -1.4010022792641819,
+    "unseen_ic": -0.010076404324882524,
+    "unseen_q1_excess_pp": -0.693282285978075,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8150739231270485,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D2": {
+    "ic": -0.003455602778346347,
+    "p": 0.5675968956210733,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.004635723651109564,
+     -0.003868815828472851
+    ],
+    "subperiod_ic": [
+     0.019527480713988594,
+     -0.06497876739722115,
+     0.024573547131864458
+    ],
+    "q1_excess_pp_year": -1.0349736399764227,
+    "unseen_ic": -0.005364532259623377,
+    "unseen_q1_excess_pp": -0.6009661006591235,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "D3": {
+    "ic": -0.037743003560522584,
+    "p": 0.8912207304052095,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.025658567830401366,
+     -0.05642866280455565
+    ],
+    "subperiod_ic": [
+     -0.004106762361611655,
+     -0.08829604801055563,
+     -0.025439873923342862
+    ],
+    "q1_excess_pp_year": -1.5258978757806965,
+    "unseen_ic": -0.034128739411575584,
+    "unseen_q1_excess_pp": -0.9561083923282788,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.8912207304052095,
+    "gates": {
+     "g1_sign": false,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": false,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "E1": {
+    "ic": 7.219918142685977e-05,
+    "p": 0.4985701652030178,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     -0.0008689520159534485,
+     -0.0069432652368067805
+    ],
+    "subperiod_ic": [
+     -0.016725510355531395,
+     -0.022226992202220942,
+     0.02850630894186763
+    ],
+    "q1_excess_pp_year": 0.6060673097398754,
+    "unseen_ic": 0.0045062041762662245,
+    "unseen_q1_excess_pp": -0.020350548010568546,
+    "hist_ic": null,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": false,
+     "g4_horizons": false,
+     "g5_subperiods": false,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": null,
+     "g9_exposed": null
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   },
+   "F1": {
+    "ic": 0.0278612680338058,
+    "p": 0.27322395365462926,
+    "direction": 1,
+    "universe": "U_EVAL",
+    "ic_consistency": [
+     0.02041149173214754,
+     0.047189524796679407
+    ],
+    "subperiod_ic": [
+     0.0712371880595719,
+     0.011469027347614602,
+     0.008236773968660417
+    ],
+    "q1_excess_pp_year": -1.3655407806248696,
+    "unseen_ic": 0.04792506037852449,
+    "unseen_q1_excess_pp": -0.10353539046690366,
+    "hist_ic": 0.03423465583598936,
+    "promotable": true,
+    "holm": 1.0,
+    "bh": 0.6621963782245855,
+    "gates": {
+     "g1_sign": true,
+     "g2_bh": false,
+     "g3_min_ic": true,
+     "g4_horizons": true,
+     "g5_subperiods": true,
+     "g6_q1_excess": false,
+     "g7_unseen": true,
+     "g8_hist": true,
+     "g9_exposed": false
+    },
+    "promoted": false,
+    "indication": false,
+    "abandoned": true,
+    "strong": false,
+    "promising": false
+   }
+  }
+ },
+ "sensitivity_changes": {
+  "df_void": 1,
+  "dxc_frc_void": 2,
+  "sivb_sbny_zero": 2,
+  "unverified_minus30": 56,
+  "unverified_0": 56,
+  "contingent_nominal": 4,
+  "f17_yahoo": 9,
+  "current_sector": 250,
+  "mrna_excluded": 65,
+  "exclude_debt_assumed_zero": 11890,
+  "exclude_mcap_fallback": 5124,
+  "hist_delisting_minus30": 8
+ }
+}

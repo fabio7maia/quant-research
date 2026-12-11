@@ -11,8 +11,11 @@ import bisect
 import calendar
 import collections
 import datetime as dt
+import functools
 import math
 import statistics as st
+
+from validation.inference import newey_west, stationary_blocks
 
 
 def average_ranks(values):
@@ -107,3 +110,146 @@ def summarize(cohorts):
         universe_return_pct=100 * st.mean(c["universe"] for c in cohorts),
         top_quintile_minus_universe_pp=mean_t([100 * c["top_quintile_minus_universe"] for c in cohorts]),
         top5_minus_universe_pp=mean_t([100 * c["top_minus_universe"] for c in cohorts]))
+
+
+# ---------------------------------------------------------------- factor evaluation (plan fd-09)
+
+def buckets(scores, returns, k):
+    """Mean return of k score buckets (0 = best), ticker on ties: floor(k * index / n)."""
+    if k < 2 or not scores:
+        raise ValueError("Invalid buckets")
+    order = sorted(scores, key=lambda t: (-scores[t], t))
+    groups = [[] for _ in range(k)]
+    for i, t in enumerate(order):
+        groups[k * i // len(order)].append(returns[t])
+    return [st.mean(g) if g else None for g in groups]
+
+
+def monotonicity(means):
+    """Spearman between bucket position and mean return; +1 when every better bucket earns more."""
+    present = [(-i, v) for i, v in enumerate(means) if v is not None]
+    return spearman([a for a, _ in present], [v for _, v in present])
+
+
+@functools.lru_cache(maxsize=64)
+def _blocks(n, trials, mean_block, seed):
+    return stationary_blocks(n, trials, mean_block, seed)
+
+
+def bootstrap_means(series, trials, mean_block, seed):
+    """Stationary bootstrap replications of the mean (circular blocks, geometric length)."""
+    n = len(series)
+    prefix = [0.0]
+    for v in list(series) * 2:
+        prefix.append(prefix[-1] + v)
+    return [(sum(ends(prefix)) - sum(starts(prefix))) / n for starts, ends in _blocks(n, trials, mean_block, seed)]
+
+
+def percentile_interval(values, level=0.95):
+    x = sorted(values)
+
+    def at(p):
+        position = p * (len(x) - 1)
+        low = math.floor(position)
+        high = min(low + 1, len(x) - 1)
+        return x[low] + (position - low) * (x[high] - x[low])
+
+    return [at((1 - level) / 2), at((1 + level) / 2)]
+
+
+def _beta_fraction(a, b, x):
+    """Continued fraction of the incomplete beta function (modified Lentz)."""
+    tiny = 1e-300
+
+    def bounded(v):
+        return v if abs(v) > tiny else tiny
+
+    c, d = 1.0, 1 / bounded(1 - (a + b) * x / (a + 1))
+    out = d
+    for m in range(1, 500):
+        for term in (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)),
+                     -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1))):
+            d = 1 / bounded(1 + term * d)
+            c = bounded(1 + term / c)
+            out *= d * c
+        if abs(d * c - 1) < 1e-15:
+            return out
+    raise ArithmeticError("Incomplete beta did not converge")
+
+
+def incomplete_beta(a, b, x):
+    """Regularized incomplete beta function I_x(a, b)."""
+    if not 0 <= x <= 1 or a <= 0 or b <= 0:
+        raise ValueError("Invalid incomplete beta arguments")
+    if x in (0, 1):
+        return float(x)
+    front = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log1p(-x))
+    if x < (a + 1) / (a + b + 2):
+        return front * _beta_fraction(a, b, x) / a
+    return 1 - front * _beta_fraction(b, a, 1 - x) / b
+
+
+def student_t_sf(t, df):
+    """P(T > t) for a Student t variable with df degrees of freedom."""
+    if df <= 0:
+        raise ValueError("Degrees of freedom must be positive")
+    tail = 0.5 * incomplete_beta(df / 2, 0.5, df / (df + t * t))
+    return tail if t >= 0 else 1 - tail
+
+
+def hac_df(cohorts, horizon):
+    """Pre-registered degrees of freedom: independent horizons in the monthly cohorts, less one."""
+    return max(1, cohorts // horizon - 1)
+
+
+def hansen_hodrick_variance(series, lags):
+    """Variance of the mean with a uniform kernel; may be zero or negative."""
+    n = len(series)
+    mean = math.fsum(series) / n
+    e = [v - mean for v in series]
+    total = math.fsum(v * v for v in e)
+    for lag in range(1, lags + 1):
+        total += 2 * math.fsum(a * b for a, b in zip(e[lag:], e))
+    return total / n ** 2
+
+
+def hac_mean(series, horizon):
+    """HAC t of the mean of monthly cohorts with overlapping horizon-month returns.
+
+    Hansen-Hodrick (uniform kernel, horizon - 1 lags). When that variance is not positive,
+    Newey-West (Bartlett) with 2 * horizon lags; "estimator" and "lags" say which was used.
+    The p-values refer to a Student t with hac_df(len(series), horizon) degrees of freedom and
+    are None when the series is too short or without variance. p_one_sided tests mean > 0, so
+    the series must already carry the pre-registered sign.
+    """
+    n = len(series)
+    df = hac_df(n, horizon)
+    out = dict(estimator="hansen_hodrick", lags=horizon - 1, df=df, t=None, se=None, p_one_sided=None,
+               p_two_sided=None)
+    if n <= horizon or max(series) - min(series) < 1e-12:
+        return out
+    mean = math.fsum(series) / n
+    variance = hansen_hodrick_variance(series, horizon - 1)
+    # Rounding must not turn a variance that cancels exactly into a tiny positive one.
+    if variance > 1e-12 * math.fsum((v - mean) ** 2 for v in series) / n ** 2:
+        se = math.sqrt(variance)
+    else:
+        out.update(estimator="newey_west", lags=2 * horizon)
+        if n <= 1 + 2 * horizon:
+            return out
+        se = newey_west(list(series), [], lags=2 * horizon)["coefficients"]["alpha"]["se"]
+        if not se:
+            return out
+    t = mean / se
+    out.update(t=t, se=se, p_two_sided=2 * student_t_sf(abs(t), df), p_one_sided=student_t_sf(t, df))
+    return out
+
+
+def ic_inference(ics, horizon, mean_block=12, trials=10000, seed=0):
+    """Mean, ICIR, share positive, HAC t (hac_mean) and bootstrap interval of cohort ICs."""
+    n = len(ics)
+    base = mean_t(ics)
+    return dict(n=n, mean=base["mean"], sd=base["sd"], icir=base["ratio"],
+                positive_share=sum(v > 0 for v in ics) / n if n else None,
+                hac=hac_mean(ics, horizon),
+                ci95=percentile_interval(bootstrap_means(ics, trials, mean_block, seed)) if trials and n >= 2 else None)

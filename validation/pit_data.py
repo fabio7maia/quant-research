@@ -27,6 +27,11 @@ OPTIONAL_TABLES = {
     "identity": "security_id, cik, status",
     "annual_reports": "security_id, available_date",
     "exclusions": "security_id, start_date, end_date, reason",
+    # Factor discovery side tables (validation.pit_build --fd-facts and pit_build_hist); PITData ignores them.
+    "fundamental_facts_fd": "security_id, taxonomy, tag, unit, form, period_start, period_end, available_date, value, filed_date",
+    "price_detail": "security_id, session_date, close, volume, stock_splits, source",
+    "event_evidence": "security_id, session_date, category, event_id, status, sensitivity, sensitivity_value, source_url",
+    "permnos": "security_id, permno",
 }
 AUDITS=("identity","membership","sectors","fundamentals","prices","terminal_events","prior_exposure")
 BENCHMARKS=("SPY","QQQ")
@@ -44,6 +49,9 @@ def verify_manifest(root):
     audit=m.get("source_audit",{})
     if not all(isinstance(audit.get(k),str) and audit[k].strip() for k in AUDITS):
         raise ValueError("Missing source or prior exposure audit")
+    benchmarks=m.get("benchmarks",list(BENCHMARKS))
+    if "SPY" not in benchmarks or not set(benchmarks)<=set(BENCHMARKS):
+        raise ValueError("Invalid benchmark declaration")
     expected={k+".parquet" for k in TABLES}
     names=[a["path"] for a in m["artifacts"]]
     optional={k+".parquet" for k in OPTIONAL_TABLES}
@@ -112,7 +120,8 @@ class PITData:
                 if d not in sessions or d in self.P[t]:
                     raise ValueError("Duplicate or off-calendar quote")
                 self.P[t][d]=number(v)
-            for t in BENCHMARKS:
+            # A dataset that starts before a benchmark exists declares the complete ones (SPY always).
+            for t in self.manifest.get("benchmarks",BENCHMARKS):
                 if set(self.P[t])!=sessions: raise ValueError("Incomplete benchmark sessions: "+t)
             tagmap={tag:(k,i) for k,tags in TAGS.items() for i,tag in enumerate(tags)}
             seen={}

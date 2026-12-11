@@ -1,0 +1,22 @@
+name: python-tests
+
+on:
+  push:
+    branches: [develop, main]
+  # No branch filter: stacked PRs have another feature branch as their base.
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-data.txt
+      # data/ is gitignored: tests that need it skip with a reason.
+      - run: python -m unittest discover -s tests -v

@@ -503,17 +503,20 @@ def groups(french_dir):
     return group
 
 
-def parquet(path, schema, rows):
-    con = duckdb.connect()
+def parquet(path, schema, rows, threads=None):
+    """threads=1 gives the same bytes on every run for large tables."""
+    con = duckdb.connect(config={"threads": threads} if threads else {})
     con.execute("CREATE TABLE t (" + ",".join(f'"{k}" {v}' for k, v in schema) + ")")
     stage = Path(str(path) + ".ndjson")
-    if rows:
-        with stage.open("w", encoding="utf-8") as f:
-            for r in rows:
-                f.write(json.dumps(r, default=str) + "\n")
+    written = 0
+    with stage.open("w", encoding="utf-8") as f:  # rows may be a generator
+        for r in rows:
+            f.write(json.dumps(r, default=str) + "\n")
+            written += 1
+    if written:
         columns = "{" + ",".join(f"{literal(k)}:{literal(v)}" for k, v in schema) + "}"
         con.execute(f"INSERT INTO t SELECT * FROM read_json({literal(stage)}, format='newline_delimited', columns={columns})")
-        stage.unlink()
+    stage.unlink()
     con.execute(f"COPY t TO {literal(path)} (FORMAT PARQUET, COMPRESSION ZSTD)")
     con.close()
 

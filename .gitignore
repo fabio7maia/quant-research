@@ -12,6 +12,7 @@ next-env.d.ts
 .turbo
 coverage
 !results/independent-audit/coverage
+!results/factor-discovery/coverage
 .open-next
 .wrangler
 test-results

@@ -1,0 +1,32 @@
+label,category,cik,identity_status,member_signal_dates,detail
+CMCSK-201512,duplicate_share_class,0001166691,verified_manual,0,duplicate_issuer_class 2015-09-21 to 2015-12-14
+DISCK,duplicate_share_class,0001437107,verified_auto,0,duplicate_issuer_class 2014-08-07 to 2022-04-11
+FOX-201903,duplicate_share_class,0001308161,verified_auto,0,duplicate_issuer_class 2015-09-21 to 2019-03-20
+FOXA,duplicate_share_class,0001754301,verified_auto,0,duplicate_issuer_class 2019-03-19 to open
+GOOG,duplicate_share_class,0001652044,verified_auto,0,duplicate_issuer_class 2014-04-03 to open
+NWS,duplicate_share_class,0001564708,verified_auto,0,duplicate_issuer_class 2015-09-21 to open
+UA,duplicate_share_class,0001336917,verified_auto,0,duplicate_issuer_class 2016-04-08 to 2022-06-21
+BKR,failed_successor_link,0001701605,verified_auto,168,"comparatives_do_not_match: Baker Hughes a GE company successor issuer to Baker Hughes Inc (predecessor 0000808362, 0/37 periods match)"
+ENDP,failed_successor_link,0001593034,verified_auto,26,"comparatives_do_not_match: Endo International over Endo Health Solutions (predecessor 0001100962, 22/39 periods match)"
+WBA,failed_successor_link,0001618921,verified_auto,152,"comparatives_do_not_match: Walgreens Boots Alliance holding company over Walgreen Co (predecessor 0000104207, 26/40 periods match)"
+BBBY-202305,named_case,0000886158,verified_manual,55,"ticker later reused by another issuer; price series ends 2018-03-07, membership ends 2017-07-26"
+DF,named_case,0000931336,verified_manual,5,2013-05-24: adj_close return -50.5145% on the removal date with booked actions [none]; a distribution that adj_close may omit
+VTRS,named_case,0001792044,verified_auto,168,"2019-12-01 to 2020-11-30: the mapped registrant reports Upjohn before the merger, not Mylan, the index member; 12 signal dates affected (finding recorded in DATA_COVERAGE 5.2)"
+AMTM,never_covered,,ambiguous,2,audit coverage v3: unverified_identity=2
+BXLT-201606,never_covered,0001620546,verified_auto,11,audit coverage v3: missing:Profitability+ROIC+CashQuality+CFOGrowth+RevenueGrowth+M12=9;missing:Profitability+ROIC+CashQuality+CFOGrowth+RevenueGrowth+M12+vol=2
+FDXF,never_covered,0002082247,verified_auto,6,audit coverage v3: missing:Profitability+ROIC+CashQuality+CFOGrowth+RevenueGrowth+M12+vol=2;missing:ROIC+CFOGrowth+M12=4
+FRC,never_covered,,ambiguous,52,audit coverage v3: unverified_identity=52
+HONA,never_covered,0002089271,verified_auto,6,audit coverage v3: missing:Profitability+ROIC+CashQuality+CFOGrowth+RevenueGrowth+M12=3;missing:Profitability+ROIC+CashQuality+CFOGrowth+RevenueGrowth+M12+vol=3
+OKTA,never_covered,,ambiguous,1,audit coverage v3: unverified_identity=1
+SBNY,never_covered,,ambiguous,15,audit coverage v3: unverified_identity=15
+SOLS,never_covered,,ambiguous,2,audit coverage v3: unverified_identity=2
+TWLO,never_covered,,ambiguous,2,audit coverage v3: unverified_identity=2
+VNT,never_covered,0001786842,verified_auto,5,audit coverage v3: missing:CFOGrowth+M12=1;missing:Profitability+ROIC+CashQuality+CFOGrowth+RevenueGrowth+M12=2;missing:Profitability+ROIC+CashQuality+CFOGrowth+RevenueGrowth+M12+vol=2
+VYLR,never_covered,,ambiguous,2,audit coverage v3: unverified_identity=2
+AMTM,unverified_identity,,ambiguous,2,no verified CIK in security master v3
+FRC,unverified_identity,,ambiguous,52,no verified CIK in security master v3
+OKTA,unverified_identity,,ambiguous,1,no verified CIK in security master v3
+SBNY,unverified_identity,,ambiguous,15,no verified CIK in security master v3
+SOLS,unverified_identity,,ambiguous,2,no verified CIK in security master v3
+TWLO,unverified_identity,,ambiguous,2,no verified CIK in security master v3
+VYLR,unverified_identity,,ambiguous,2,no verified CIK in security master v3

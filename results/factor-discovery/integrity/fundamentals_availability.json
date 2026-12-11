@@ -1,0 +1,25 @@
+{
+ "amended_filings_since_2013_of_mapped_ciks": {
+  "10-K/A": 522,
+  "10-Q/A": 233
+ },
+ "available_before_filed_date": 107333,
+ "available_before_filed_date_by_days": {
+  "1": 94940,
+  "2": 143,
+  "3": 11088,
+  "4": 1162
+ },
+ "available_before_period_end": 0,
+ "dataset": "sp500pit-v3",
+ "explanation": {
+  "of_which_accepted_before_17_30_on_a_weekday": 0,
+  "periodic_filings_filed_after_acceptance_date": 6102,
+  "rule": "available_date is the SEC acceptance date; filings accepted after 17:30 New York carry the next business day as filing date"
+ },
+ "facts": 1132157,
+ "facts_by_amended_form": {
+  "10-K/A": 5073,
+  "10-Q/A": 6408
+ }
+}
