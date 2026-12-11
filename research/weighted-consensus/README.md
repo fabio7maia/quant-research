@@ -53,3 +53,16 @@ not full exits. The analysis is retrospective and overlapping; it does not
 simulate a feasible alternative portfolio or establish that a different selling
 rule is profitable. Keep output local; share exit_audit.json for review rather
 than committing raw or derived provider data. No new strategy optimization.
+
+
+## Short-horizon phase 1 (separate exploratory diagnostic)
+
+See SHORT_HORIZON_PROTOCOL.md. Reuses the completed RWC run's exact data and
+original code; regenerates monthly signals, tests 5/10/21/42/63 trading-session
+forward returns, cost proxies and date-block inference. Does not simulate
+monthly/weekly portfolios or change the STOP verdict.
+
+    .venv/bin/python -m unittest discover -s tests -p test_rwc_short_horizon.py -v
+    .venv/bin/python -u -m validation.rwc_short_horizon --workers 2
+
+Return data/runs/rwc-short-v1/summary.json. No downloads or panel rebuild.
