@@ -30,9 +30,30 @@ EXTRA_TAGS = [
     "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
 ]
 
-def allowed_tags():
+# Factor discovery (allowlist "fd-v1"): the audit tags plus the tags of the pre-registered factor formulas.
+FD_TAGS = {("us-gaap", t) for t in (
+    "NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet",
+    "RevenueFromContractWithCustomerIncludingAssessedTax", "GrossProfit", "CostOfRevenue",
+    "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "OperatingIncomeLoss", "NetIncomeLoss", "ProfitLoss",
+    "NetIncomeLossAvailableToCommonStockholdersBasic", "Assets", "Liabilities", "LiabilitiesCurrent",
+    "CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    "PreferredStockValue", "MinorityInterest", "LongTermDebt", "LongTermDebtAndCapitalLeaseObligations",
+    "LongTermDebtNoncurrent", "LongTermDebtCurrent", "DebtCurrent", "ShortTermBorrowings",
+    "PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
+    "EarningsPerShareBasic", "EarningsPerShareDiluted", "WeightedAverageNumberOfSharesOutstandingBasic",
+    "WeightedAverageNumberOfDilutedSharesOutstanding")} | {
+    ("dei", "EntityCommonStockSharesOutstanding"), ("dei", "EntityPublicFloat")}
+FD_UNITS = ("USD", "shares", "USD/shares")
+ALLOWLISTS = ("audit", "fd-v1")
+
+def allowed_tags(name="audit"):
     from factors.engine import TAGS  # imported late: factors.engine imports this module
-    return {("us-gaap", t) for ts in TAGS.values() for t in ts} | {("us-gaap", t) for t in EXTRA_TAGS} | {("dei", "EntityCommonStockSharesOutstanding")}
+    audit = {("us-gaap", t) for ts in TAGS.values() for t in ts} | {("us-gaap", t) for t in EXTRA_TAGS} | {("dei", "EntityCommonStockSharesOutstanding")}
+    if name not in ALLOWLISTS:
+        raise ValueError("Unknown allowlist: " + name)
+    return audit | FD_TAGS if name == "fd-v1" else audit
 
 def sec_name(path, kind):
     """CIK encoded in a SEC file name, checked against its content by the caller."""
@@ -113,8 +134,8 @@ def yahoo_actions(path):
             yield dict(symbol=data["meta"]["symbol"], effective_date=day, action_type=kind,
                        ratio=ratio, amount=finite(event.get("amount")), source_file=path.name)
 
-def sec_rows(path, allow=None, stats=None):
-    """Facts of one company. With an allowlist, other tags are dropped and counted in stats."""
+def sec_rows(path, allow=None, stats=None, units=None):
+    """Facts of one company. With an allowlist (and units), the rest is dropped and counted in stats."""
     data = read_json(path)
     cik = str(data["cik"]).zfill(10)
     if sec_name(path, "facts") != cik:
@@ -123,10 +144,11 @@ def sec_rows(path, allow=None, stats=None):
         for tag, concept in tags.items():
             keep = allow is None or (taxonomy, tag) in allow
             for unit, observations in concept["units"].items():
+                kept = keep and (units is None or unit in units)
                 for x in observations:
                     if stats is not None and x.get("accn"):
                         stats["accessions"].add((cik, x["accn"], x.get("form"), x.get("filed")))
-                    if not keep:
+                    if not kept:
                         stats["dropped_facts"] += 1
                         stats["dropped_tags"].add((taxonomy, tag))
                         continue
@@ -151,14 +173,15 @@ def impossible(row):
     """A filing cannot report a period that ends after its own filing date (filer context typo)."""
     return row["period_end"] > row["filed_date"]
 
-def sec_tables(con, out, paths):
+def sec_tables(con, out, paths, allowlist="audit"):
     """Stream one company at a time: allowlisted facts and every accession seen.
 
     Impossible facts are not usable as known-at-date values. They are kept, unchanged, in
     sec_quarantined_facts so that nothing disappears silently.
     """
     stats = {"accessions": set(), "dropped_facts": 0, "dropped_tags": set()}
-    allow = allowed_tags()
+    allow = allowed_tags(allowlist)
+    units = FD_UNITS if allowlist == "fd-v1" else None
     schema = SCHEMAS["fundamental_facts_sec"]
     columns = "{" + ",".join(literal(k)+":"+literal(v) for k,v in schema.items()) + "}"
     con.execute("CREATE TABLE facts (" + ",".join(ident(k)+" "+v for k,v in schema.items()) + ")")
@@ -168,7 +191,7 @@ def sec_tables(con, out, paths):
     for p in sorted(paths):
         rows = 0
         with stage.open("w", encoding="utf-8") as f:
-            for row in sec_rows(p, allow, stats):
+            for row in sec_rows(p, allow, stats, units):
                 if impossible(row):
                     quarantined.append(row)
                     continue
@@ -273,7 +296,7 @@ def check_core(entries):
             if not {f"sec/{mapping[t]}-{k}.json", f"sec/{mapping[t]}-{k}.json.gz"} & entries.keys():
                 raise ValueError(f"Missing SEC {k} for {t}")
 
-def normalize(raw, destination, profile="core"):
+def normalize(raw, destination, profile="core", allowlist="audit"):
     raw=Path(raw); destination=Path(destination)
     manifest, entries=verified(raw)
     if profile=="core":
@@ -288,7 +311,8 @@ def normalize(raw, destination, profile="core"):
         dropped=None
         facts=[p for k,p in entries.items() if k.startswith("sec/") and k.removesuffix(".gz").endswith("-facts.json")]
         if facts:
-            table_counts,dropped=sec_tables(con,stage,facts)
+            table_counts,dropped=sec_tables(con,stage,facts,allowlist)
+            if allowlist!="audit": dropped=dict(dropped,allowlist=allowlist,units=list(FD_UNITS))
             counts.update(table_counts)
         inputs=[("daily_prices_yahoo",[p for k,p in entries.items() if k.startswith("yahoo/") and k.endswith(".json")],yahoo_rows),
                 ("corporate_actions_yahoo",[p for k,p in entries.items() if k.startswith("yahoo/") and k.endswith(".json")],yahoo_actions),
@@ -332,7 +356,8 @@ def main():
     p.add_argument("--raw",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--profile",choices=["core","partial","sp500"],default="core")
+    p.add_argument("--allowlist",choices=ALLOWLISTS,default="audit",help="SEC tag allowlist")
     a=p.parse_args()
-    print(json.dumps(normalize(a.raw,a.out,a.profile),indent=2))
+    print(json.dumps(normalize(a.raw,a.out,a.profile,a.allowlist),indent=2))
 if __name__=="__main__":
     main()

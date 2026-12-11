@@ -1,0 +1,4 @@
+event_id,label,settlement_session,value_per_share_usd,contingent_nominal_usd,source_url
+settlement:ABMD:2022-12-22,ABMD,2022-12-22,380.00,35.00,https://www.jnj.com/media-center/press-releases/johnson-johnson-to-acquire-abiomed
+settlement:CELG:2019-11-21,CELG,2019-11-21,106.41,9.00,https://www.sec.gov/Archives/edgar/data/816284/000110465919065939/tm1923405d1_8k.htm
+settlement:HOLX:2026-04-07,HOLX,2026-04-07,76.00,3.00,https://www.sec.gov/Archives/edgar/data/859737/000119312526144632/d135035d8k.htm
