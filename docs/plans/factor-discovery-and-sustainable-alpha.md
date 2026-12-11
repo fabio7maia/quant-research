@@ -227,6 +227,29 @@ A especificação primária, no período exploratório, cumpre **todos**:
 
 Passar estes critérios significa **"evidência sugestiva suficiente para observar prospetivamente"**, não para investir. Falhar 1, 2 ou 6 → abandono. Zero hipóteses aprovadas é um resultado aceitável.
 
+## Ponto de decisão de viabilidade: GO / HOLD / STOP (condição do utilizador, 2026-12-11)
+
+Definido antes de qualquer resultado. Avalia-se no fim da fd-11, **só com os fatores individuais primários (F_P)**; os compósitos não entram, para não se salvar um resultado negativo com combinações. Aplica-se por código e congela-se no protocolo (fd-10).
+
+- **Fator promovido:** cumpre todos os portões de promoção.
+- **Fator com indício:** IC a 6M no sentido pré-registado, ≥ 0,02, com p unilateral HAC ≤ 0,05 sem correção; Q1 − U_EVAL ≥ +1,0 pp/ano; mesmo sinal em ≥2 de 3 subperíodos e em U_UNSEEN; nos fatores de preço, também em HIST.
+- **Famílias:** momentum, crescimento, qualidade, valor, surpresa de resultados, risco.
+
+| Decisão | Critério | O que se faz |
+|---|---|---|
+| **GO** | ≥1 fator promovido, que continua promovido em todas as sensibilidades de dados | Parar, apresentar a decisão e esperar pelo utilizador; só depois fd-12 a fd-15 |
+| **HOLD** | Nenhum GO, mas indícios em ≥2 famílias diferentes (ou um promovido que não resiste às sensibilidades) | Parar e apresentar. Sem carteiras históricas, grelhas ou compósitos. Só congelar, no máximo, 3 hipóteses para observação futura (fd-15) |
+| **STOP** | Tudo o resto | Terminar e documentar as conclusões (fd-15, sem hipóteses prospetivas). fd-12 a fd-14 ficam `Blocked: STOP` |
+
+Regras que acompanham a decisão:
+
+- A lista F_P fica fechada no congelamento. Não se acrescentam fatores, variantes, horizontes ou universos para compensar resultados negativos.
+- Não se propõem dados pagos sem evidência concreta, vinda desta investigação, de que resolvem uma limitação material.
+- Se o CFO Growth acrescenta valor ao momentum responde-se ao nível dos fatores na fd-11 (blends K2 a K4 e Fama-MacBeth, pré-registados e só descritivos). Não conta para a decisão.
+- O custo do nosso tempo conta: antes da decisão só se faz o necessário para a tomar.
+
+A priori, com a potência estatística disponível, STOP ou HOLD são mais prováveis do que GO.
+
 ## Armadilhas de dados e tratamento
 
 - **Base de split do `close`:** é mista por fonte. Reconstruir o close bruto por evento e testar com splits sintéticos. MCAP nunca usa `adj_close`.
@@ -310,7 +333,7 @@ Passar estes critérios significa **"evidência sugestiva suficiente para observ
   - Prioridades:
     1. MRNA 2026-08-19: Nasdaq histórico, Stooq e notícias; preço e volume.
     2. Os 30 movimentos >40% e os `needs_external_check` de 2025-2026.
-    3. As 126 liquidações (termos do negócio; se o close bruto estiver a ≤2% do valor em dinheiro → confirmado; senão override convertido para unidades de retorno total).
+    3. Antes da decisão, só as liquidações por falência e os `exit_gap`; as restantes entram como sensibilidade (retorno final de −30% e 0% sobre o último preço) e só se verificam uma a uma se essa sensibilidade mudar a decisão GO/HOLD/STOP (termos do negócio; se o close bruto estiver a ≤2% do valor em dinheiro → confirmado; senão override convertido para unidades de retorno total).
     4. Rácios dos 9 eventos de F17.
     5. As sequências sem preço (suspensão ou falha da fonte).
   - Regra: um override exige uma fonte primária (empresa, bolsa ou SEC) ou duas secundárias independentes. Sem isso, `sensitivity`.
@@ -384,7 +407,7 @@ Passar estes critérios significa **"evidência sugestiva suficiente para observ
   - `validation/factor_eval.py`: tabela de retornos futuros (cache em `data/derived/fd-forward-v1`), estados por nome, estatísticas por célula, portões lidos do JSON do protocolo, Fama-MacBeth, CV purgada.
   - `validation/fd_protocol.py`: `require_frozen()` verifica que o protocolo está no Git, sem alterações e com o sha igual ao de `protocol-fd-v1.sha256`; que o commit do congelamento é antecessor de HEAD; árvore limpa (`require_clean`); hashes de código e de dados iguais aos do protocolo ou a uma emenda commitada. Também o orçamento de experiências.
   - `validation/fd_registry.py`: registo e checkpoints.
-  - `validation/fd_portfolio.py`: planner (N, pesos, banda, limite setorial, calendário, core-satellite) sobre `corrected.simulate`; benchmarks aleatório, setorial e β.
+  - (só depois de um GO, na fd-13) `validation/fd_portfolio.py`: planner (N, pesos, banda, limite setorial, calendário, core-satellite) sobre `corrected.simulate`; benchmarks aleatório, setorial e β.
   - `validation/inference.py`: `pbo_cscv`.
   - `validation/fd_report.py`: blocos markdown.
   - Tudo testado em `tests/pit_fixture.py`, alargado com as tabelas opcionais.
@@ -401,7 +424,7 @@ Passar estes critérios significa **"evidência sugestiva suficiente para observ
     - universos com U_EVAL concreto; períodos e horizontes
     - métrica e estatística; famílias e correções; limiares; orçamentos (F_P 14, F_S 6, F_C ≤8, ≤130 células na fase 3, ≤120 carteiras)
     - custos e benchmarks; sensibilidades de dados
-    - seeds; ids e sha de `sp500pit-v4`, `sp500hist-v1` e dos painéis; hashes de `factors/library.py`, `factors/market_cap.py`, `factors/panel.py`, `validation/ranking_ic.py`, `validation/factor_eval.py`, `validation/fd_portfolio.py`, `validation/inference.py` e `backtesting/corrected.py`
+    - seeds; ids e sha de `sp500pit-v4`, `sp500hist-v1` e dos painéis; os critérios GO/HOLD/STOP; hashes de `factors/library.py`, `factors/market_cap.py`, `factors/panel.py`, `validation/ranking_ic.py`, `validation/factor_eval.py`, `validation/inference.py` e `backtesting/corrected.py`
     - regra de emendas: uma emenda depois de resultados é "post hoc" e não promove nada.
   - Primeira entrada do registo.
   - Sessão principal: `EXPERIMENT_PROTOCOL.md`.
@@ -416,9 +439,12 @@ Passar estes critérios significa **"evidência sugestiva suficiente para observ
 - Critérios:
   - [ ] 14 + 6 testes e todas as células declaradas
   - [ ] Portões aplicados por código
+    - [ ] Decisão GO/HOLD/STOP calculada por código (`factors/decision.json`), escrita em FACTOR_RESULTS.md e apresentada ao utilizador **antes** de qualquer carteira
   - [ ] Lista de promovidos (pode ser vazia)
 
 ### fd-12 — Isolamento e combinações (fase 4) — `research/fd-12-isolation`
+
+  Só com **GO** e confirmação do utilizador (o mesmo para a fd-13 e a fd-14).
 
 - Trabalho:
   - ICs dos 5 blends CFO/momentum (no universo elegível v7 do S02 e em U_EVAL)
@@ -514,4 +540,5 @@ Dados pagos; estimativas de analistas; ML complexo, otimização massiva e algor
 
 ## Log
 
+- 2026-12-11: o utilizador acrescentou o ponto de decisão GO/HOLD/STOP, definido antes de qualquer resultado.
 - 2026-12-11: plano escrito (Opus) a partir das decisões confirmadas. Verificados no código e nos dados: a base de split por fonte, os eventos MRNA, a cobertura de etiquetas, as liquidações e halts do v3, a cobertura de preços desde 1995, o poder estatístico e o disco. Próximo: fd-01.
