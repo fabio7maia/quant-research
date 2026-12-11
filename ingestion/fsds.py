@@ -4,7 +4,6 @@ sub.txt has one row per XBRL filing with the registrant SIC code and acceptance 
 that filing. Each zip is downloaded, its sub.txt stored gzip-compressed (all rows, so the
 raw snapshot does not depend on the universe) with the zip checksum, and the zip deleted.
 """
-import csv
 import datetime as dt
 import gzip
 import hashlib
@@ -86,10 +85,11 @@ def fetch(root, job_, agent, opener=sec._open, sleep=time.sleep):
 def rows(path):
     """Rows of one stored sub.txt.gz (tab separated, no quoting)."""
     with gzip.open(path, "rb") as f:
-        text = io.TextIOWrapper(f, encoding="utf-8", errors="replace", newline="")
+        text = io.TextIOWrapper(f, encoding="utf-8", errors="replace", newline="\n")
         columns = header(text.readline())
-        for line in csv.reader(text, delimiter="\t", quoting=csv.QUOTE_NONE):
-            if not line:
+        for raw in text:
+            line = raw.rstrip("\r\n").split("\t")
+            if line == [""]:
                 continue
             if len(line) != len(columns):
                 raise ValueError(f"Misaligned sub.txt row in {Path(path).name}")

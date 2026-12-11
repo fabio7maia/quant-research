@@ -164,19 +164,26 @@ class Collector:
 
 
 def collect_fsds(collector, end, opener, sleep):
-    """sub.txt of every quarter. The probe quarter validates the URL and the columns first."""
+    """sub.txt of every quarter. The probe quarter validates the URL and the columns first.
+
+    Returns the quarters, other than the two latest, that were not found.
+    """
     def fetcher(root, job, agent):
         return fsds.fetch(root, job, agent, opener=opener, sleep=sleep)
     wanted = fsds.quarters(end)
     recent = set(wanted[-2:])  # may not be published yet
     order = [fsds.PROBE] + [q for q in wanted if q != fsds.PROBE]
+    absent = []
     for quarter in order:
         path = collector.get(fsds.job(quarter), fetcher)
         failed = bool(collector.failed)
-        if path is None and not failed and quarter not in recent:
+        if path is None and not failed and quarter == fsds.PROBE:
             raise ValueError("FSDS quarter not found at the expected URL: " + quarter)
+        if path is None and fsds.job(quarter)[1] in collector.missing and quarter not in recent:
+            absent.append(quarter)
         if quarter == fsds.PROBE and path is not None and collector.staging:
             say("sub.txt header:", " ".join(collector.staging.entries[fsds.job(quarter)[2]]["header"]))
+    return absent
 
 
 def run(data_root=Path("data"), agent=None, opener=sec._open, sleep=time.sleep,
@@ -212,7 +219,10 @@ def run(data_root=Path("data"), agent=None, opener=sec._open, sleep=time.sleep,
         history = collector("fsds")
         complete = True
         try:
-            collect_fsds(history, inputs["end"], opener, sleep)
+            absent = collect_fsds(history, inputs["end"], opener, sleep)
+            if absent:  # recorded as unavailable in the manifest; the other quarters are kept
+                errors.append("FSDS quarters not found: " + " ".join(sorted(absent)))
+                say(errors[-1])
         except RuntimeError:  # SEC refusal or disk floor: stop everything
             raise
         except Exception as ex:  # SIC history is optional: report it and keep going
@@ -223,7 +233,12 @@ def run(data_root=Path("data"), agent=None, opener=sec._open, sleep=time.sleep,
 
         say("3/4 Submissions of candidate CIKs")
         files = sm.fsds_paths(history.root()) if history.root() else []
-        tickers, found = sm.candidate_inputs(inputs, tickers_file, lookup_file, files, overrides)
+        try:
+            tickers, found = sm.candidate_inputs(inputs, tickers_file, lookup_file, files, overrides)
+        except ValueError as ex:  # unreadable SIC history must not block the other downloads
+            errors.append(f"FSDS unreadable: {ex}")
+            say(errors[-1])
+            tickers, found = sm.candidate_inputs(inputs, tickers_file, lookup_file, [], overrides)
         ciks = sorted({cik for v in found.values() for _, cik, _ in v})
         say(f"{len(ciks)} candidate CIKs")
         submissions = collector("sec-submissions")
@@ -260,7 +275,8 @@ def run(data_root=Path("data"), agent=None, opener=sec._open, sleep=time.sleep,
                   failed=len(failed), unavailable=sum(len(c.missing) for c in collectors), errors=errors,
                   candidate_ciks=len(ciks), facts_ciks=len(wanted))
     say(json.dumps(result, indent=2))
-    say("Done." if result["complete"] else "INCOMPLETE: run the same command again; downloaded files are kept.")
+    say("Done." if result["complete"] else
+        "INCOMPLETE: run the same command again (downloaded files are kept); if errors persist, report this output.")
     return result
 
 

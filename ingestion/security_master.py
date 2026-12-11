@@ -547,6 +547,13 @@ def load_companies(root, ciks):
     return out
 
 
+def unavailable_quarters(root):
+    if root is None:
+        return None
+    manifest = json.loads((root / "manifest.json").read_text())
+    return sorted(u["url"].rsplit("/", 1)[1].removesuffix(".zip") for u in manifest.get("unavailable", []))
+
+
 def build(data_root, out, results, overrides_path=OVERRIDES):
     data_root, out, results = Path(data_root), Path(out), Path(results)
     if out.exists():
@@ -654,7 +661,8 @@ def build(data_root, out, results, overrides_path=OVERRIDES):
         acceptance=dict(periodic_accessions=totals[1], with_acceptance_time=totals[0],
                         share=totals[0] / totals[1] if totals[1] else None, required_share=0.95),
         acceptance_cross_check=cross,
-        sectors=dict(fsds_quarters=len(sub_files), ciks_with_history=len(has_history),
+        sectors=dict(fsds_quarters=len(sub_files), fsds_unavailable_quarters=unavailable_quarters(roots.get("fsds")),
+                     ciks_with_history=len(has_history),
                      ciks_current_sic_fallback=len(current - has_history),
                      ciks_without_sic=len(set(mapped) - has_history - current)),
         mapped_ciks=len(mapped),

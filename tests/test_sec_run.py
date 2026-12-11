@@ -209,6 +209,13 @@ class AcquisitionRun(unittest.TestCase):
         self.assertEqual(server.requests, [sec_run.SUBMISSIONS + f"CIK{new}.json", sec_run.FACTS.format(cik=new)])
         verified(self.data / "raw/sec-universe-v2")
 
+    def test_a_missing_old_quarter_is_reported_and_the_others_are_kept(self):
+        del self.documents[fsds.job("2012q3")[1]]
+        result = self.acquire(FakeSec(self.documents))
+        self.assertEqual((result["complete"], result["errors"]), (False, ["FSDS quarters not found: 2012q3"]))
+        verified(self.data / "raw/fsds-v1")
+        self.assertEqual(sm.unavailable_quarters(self.data / "raw/fsds-v1"), ["2012q3", "2026q4"])
+
     def test_wrong_fsds_url_is_reported_and_the_rest_still_runs(self):
         documents = {k: v for k, v in self.documents.items() if "financial-statement" not in k}
         result = self.acquire(FakeSec(documents))
