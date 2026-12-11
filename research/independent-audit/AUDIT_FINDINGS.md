@@ -251,3 +251,20 @@ Line numbers are those of the tree at commit `0e60f54`. "Dossier" is
 - Correction to the plan: "to the cent" is slightly strong; the differences are about USD 0.01 and
   0.03.
 - This says nothing about the stock strategies.
+
+## Update after Phase 3
+
+The text above is kept as written in Phase 1. Evidence from the legacy replication on `core34-v2`
+(details in [LEGACY_REPLICATION.md](LEGACY_REPLICATION.md)):
+
+- **F07 closed for the legacy track:** S01-S08, S10, S11 and the controls have been run on real,
+  reconstructed data and reproduce the reported figures. S09 is still to be run (Phase 6).
+- **F12:** no effect. v6 and v7 eligibility give identical results for S07 and S08 (variant V9).
+- **F18:** a lower-priority tag filed later overrides a different earlier value in 59 of 4,196 net
+  income periods, 46 of 3,806 revenue periods and 336 of 2,489 cash periods. The per-tag rule would
+  move S10 by -0.56 pp of CAGR, S04 by -0.12 pp and S05 by +0.11 pp; the reported figures match the
+  rule in the code.
+- **F23:** no effect on this cohort (variant V3).
+- **F26:** confirmed again on the new snapshot.
+- **New, data quality (P3):** two SEC facts are dated after their own filing date. They are
+  quarantined and reported; no legacy result depends on them.

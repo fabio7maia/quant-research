@@ -1,8 +1,9 @@
 # Core reconstruction and parity runbook
 
-This is the frozen v7/v8 common34 experiment, not a new strategy search. SEC
-access was blocked in the prior runtime (HTTP 403). Do not bypass access
-controls. Use a permitted environment and a genuine SEC requester contact.
+This is the frozen v7/v8 common34 experiment, not a new strategy search. Do not
+bypass SEC access controls. Use a permitted environment and a genuine SEC
+requester contact. Results of the run on `core34-v2` are in
+[LEGACY_REPLICATION.md](../research/independent-audit/LEGACY_REPLICATION.md).
 
 1. Install requirements and run tests.
 2. Collect market-only data as a separate immutable snapshot (36 price series,
@@ -23,8 +24,9 @@ export SEC_USER_AGENT="Your research organization actual-contact@example.org"
 python -m ingestion.core --snapshot core34-v2 --profile core --seed-market market34-v2 --end-exclusive 2026-12-10 --accept-source-terms
 python -m ingestion.normalize --raw data/raw/core34-v2 --out data/normalized/core34-v2
 python -m ingestion.validate --snapshot data/normalized/core34-v2 --report data/validation/core34-v2.json
-python -m backtesting.run --dataset core34-v2 --strategy all --out data/runs/core34-v2
-python -m validation.parity --run data/runs/core34-v2/run.json --out data/runs/core34-v2/comparison.json
+python -m ingestion.source_manifest --snapshot core34-v2 --out results/independent-audit/sources/core34-v2.json
+python -m backtesting.run --dataset core34-v2 --periods protocol --out data/runs/legacy-core34-v2
+python -m validation.parity --run data/runs/legacy-core34-v2/run.json --out results/independent-audit/legacy/core34-v2.json
 ```
 
 Review provider rights before running. Replace the illustrative contact.
