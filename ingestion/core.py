@@ -1,7 +1,8 @@
 """Resumable, local-only acquisition of the frozen research inputs.
 
 Profiles: market (common34 prices and index history), core (market plus SEC), sp500
-(survivorship-free price panel, memberships, repository files and French data).
+(survivorship-free price panel, memberships, repository files and French data), sp500-names
+(issuer names from the sp500-data release). The SEC universe downloads are in ingestion.sec_run.
 Market-only snapshots can be collected separately and used as a seed for core.
 No access-control workarounds: HTTP 401/403 stops acquisition immediately.
 --end-exclusive is the day after the last session wanted (END).
@@ -30,7 +31,9 @@ RELEASE_FILES=("prices.parquet","membership_intervals.parquet","members.parquet"
 REPO_FILES=("spinoffs.csv","corporate_action_overrides.csv","crsp_permnos.csv","perma_ids.csv",
             "tiingo_aliases.csv","series_end.csv")
 FACTOR_FILES=("Siccodes5.zip","Siccodes12.zip","F-F_Research_Data_5_Factors_2x3_CSV.zip","F-F_Momentum_Factor_CSV.zip")
-PROFILES=("core","market","sp500")
+# Issuer names published by sp500-data, used only to verify label-to-CIK mappings (Phase 4).
+NAME_FILES=("wiki_changes.csv","perma_names_report.txt")
+PROFILES=("core","market","sp500","sp500-names")
 
 def safe_id(s):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*",s):
@@ -58,6 +61,10 @@ def sp500_jobs(sha):
         yield ("sp500-repo",f"https://raw.githubusercontent.com/{REPO}/{sha}/{name}","sp500-repo/"+name)
     for name in FACTOR_FILES:
         yield ("french-library",FRENCH+name,"french/"+name)
+
+def names_jobs():
+    for name in NAME_FILES:
+        yield ("sp500-names",BASE+name,"sp500-names/"+name)
 
 def sec_jobs(mapping):
     seen=set()
@@ -110,6 +117,68 @@ def download(root,job,agent):
     return dict(source_id=source,url=url,path=name,sha256=h.hexdigest(),bytes=size,
                 retrieved_at=utc(),redistribution="pending_review")
 
+class Staging:
+    """Single-writer, resumable staging of one immutable snapshot.
+
+    Files are manifested one by one as they arrive; the snapshot moves to data/raw only
+    when complete, and a frozen snapshot is never written again.
+    """
+    def __init__(self,snapshot,identity,data_root=Path("data")):
+        safe_id(snapshot)
+        data_root=Path(data_root)
+        self.snapshot=snapshot
+        self.identity=dict(snapshot_id=snapshot,**identity)
+        self.raw=data_root/"raw"/snapshot
+        self.root=data_root/"staging"/snapshot
+        self.lock=self.root.with_name(snapshot+".lock")
+        self.entries={}
+
+    def __enter__(self):
+        self.root.parent.mkdir(parents=True,exist_ok=True)
+        self.lock.mkdir()  # single writer; remove stale lock only after confirming process stopped
+        try:
+            if self.raw.exists(): raise FileExistsError("Frozen snapshot already exists: "+self.snapshot)
+            self.root.mkdir(exist_ok=True)
+            self.path=self.root/"manifest.json"
+            if self.path.exists():
+                m=json.loads(self.path.read_text())
+                if any(m.get(k)!=v for k,v in self.identity.items()):
+                    raise ValueError("Resume requires identical snapshot/profile/seed/end")
+            else:
+                m=dict(self.identity,created_at=utc(),status="acquiring",files=[])
+                atomic_json(self.path,m)
+            self.manifest=m
+            for e in m["files"]:
+                if e["path"] in self.entries: raise ValueError("Duplicate staged entry")
+                check_file(self.root,e); self.entries[e["path"]]=e
+        except BaseException:
+            self.lock.rmdir()
+            raise
+        return self
+
+    def __exit__(self,*exc):
+        self.lock.rmdir()
+        return False
+
+    def note(self,**values):
+        self.manifest.update(values); atomic_json(self.path,self.manifest)
+
+    def register(self,e):
+        check_file(self.root,e)
+        self.entries[e["path"]]=e
+        self.manifest["files"]=sorted(self.entries.values(),key=lambda x:x["path"])
+        atomic_json(self.path,self.manifest)
+
+    def freeze(self,expected):
+        if set(self.entries)!=set(expected): raise ValueError("Unexpected or missing staged files")
+        actual={p.relative_to(self.root).as_posix() for p in self.root.rglob("*") if p.is_file()}
+        if actual!=set(expected)|{"manifest.json"}: raise ValueError("Unmanifested files remain in staging")
+        self.note(status="reconstructed",completed_at=utc())
+        verified(self.root)
+        self.raw.parent.mkdir(parents=True,exist_ok=True)
+        self.root.rename(self.raw)
+        return self.manifest
+
 def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("data"),fetch=download,*,end_exclusive):
     safe_id(snapshot)
     if profile not in PROFILES: raise ValueError("Invalid profile")
@@ -118,33 +187,9 @@ def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("dat
     if seed and profile!="core": raise ValueError("Seed is only for core acquisition")
     if seed: safe_id(seed)
     data_root=Path(data_root)
-    raw=data_root/"raw"/snapshot
-    stage=data_root/"staging"/snapshot
-    lock=stage.with_name(stage.name+".lock")
-    stage.parent.mkdir(parents=True,exist_ok=True)
-    lock.mkdir()  # single writer; remove stale lock only after confirming process stopped
-    try:
-        if raw.exists(): raise FileExistsError("Frozen snapshot already exists: "+snapshot)
-        stage.mkdir(exist_ok=True)
-        mp=stage/"manifest.json"
-        if mp.exists():
-            m=json.loads(mp.read_text())
-            if (m.get("snapshot_id"),m.get("profile"),m.get("seed_market"),m.get("end_exclusive"))!=(snapshot,profile,seed,end_exclusive):
-                raise ValueError("Resume requires identical snapshot/profile/seed/end")
-        else:
-            m=dict(snapshot_id=snapshot,profile=profile,seed_market=seed,end_exclusive=end_exclusive,
-                   created_at=utc(),status="acquiring",files=[])
-            atomic_json(mp,m)
-        entries={}
-        for e in m["files"]:
-            if e["path"] in entries: raise ValueError("Duplicate staged entry")
-            check_file(stage,e); entries[e["path"]]=e
-        def register(e):
-            check_file(stage,e)
-            entries[e["path"]]=e
-            m["files"]=sorted(entries.values(),key=lambda x:x["path"])
-            atomic_json(mp,m)
-        market=list(market_jobs(end_exclusive)) if profile!="sp500" else []
+    with Staging(snapshot,dict(profile=profile,seed_market=seed,end_exclusive=end_exclusive),data_root) as s:
+        stage,entries,register=s.root,s.entries,s.register
+        market=list(market_jobs(end_exclusive)) if profile in ("core","market") else []
         if seed:
             sm,se=verified(data_root/"raw"/seed)
             if sm.get("profile")!="market": raise ValueError("Seed must be a frozen market snapshot")
@@ -170,7 +215,7 @@ def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("dat
                 # The SEC client rate-limits and retries; a refusal is recorded and stops the run.
                 try: e=fetch(stage,job,sec_agent)
                 except sec.SecBlocked as ex:
-                    m["blocked"]=dict(status=ex.status,at=ex.at,url=ex.url); atomic_json(mp,m); raise
+                    s.note(blocked=dict(status=ex.status,at=ex.at,url=ex.url)); raise
                 register(e); print(name,e["bytes"],flush=True)
                 return stage/name
             agent="Mozilla/5.0" if source=="yahoo-chart" else "QuantResearch/1.0"
@@ -200,22 +245,13 @@ def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("dat
                 name=job[2].split("/",1)[1]
                 if job[0]=="sp500-history" and entries[job[2]]["bytes"]!=sizes.get(name):
                     raise ValueError("Release asset changed during acquisition: "+name)
+        if profile=="sp500-names":
+            for job in names_jobs(): get(job); expected.add(job[2])
         if profile=="core":
             tickerfile=get(TICKERS); expected.add(TICKERS[2])
             mapping={x["ticker"]:x["cik_str"] for x in read_json(tickerfile).values()}
             for job in sec_jobs(mapping): get(job); expected.add(job[2])
-        if set(entries)!=expected: raise ValueError("Unexpected or missing staged files")
-        actual={p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()}
-        if actual!=expected|{"manifest.json"}: raise ValueError("Unmanifested files remain in staging")
-        m["status"]="reconstructed"
-        m["completed_at"]=utc()
-        atomic_json(mp,m)
-        verified(stage)
-        raw.parent.mkdir(parents=True,exist_ok=True)
-        stage.rename(raw)
-        return m
-    finally:
-        lock.rmdir()
+        return s.freeze(expected)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

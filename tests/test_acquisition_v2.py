@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 import duckdb
 from factors.engine import TAGS
-from ingestion import core, disk, sec
+from ingestion import core, disk, sec, source_manifest
 from ingestion.normalize import allowed_tags, digest, sec_tables
 from ingestion.validate import validate
 
@@ -177,6 +177,18 @@ class AcquisitionTests(unittest.TestCase):
                     module.main()
             self.assertIn("--end-exclusive", errors.getvalue())
 
+    def test_names_profile_freezes_only_name_tables(self):
+        def fetch(root, job, agent):
+            path = root / job[2]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("x")
+            return dict(path=job[2], source_id=job[0], url=job[1], sha256=hashlib.sha256(b"x").hexdigest(), bytes=1,
+                        retrieved_at="2026-12-11T00:00:00Z")
+        with contextlib.redirect_stdout(io.StringIO()):
+            manifest = core.acquire("names", "sp500-names", data_root=self.root, fetch=fetch, end_exclusive="2026-12-01")
+        self.assertEqual([e["path"] for e in manifest["files"]], ["sp500-names/perma_names_report.txt", "sp500-names/wiki_changes.csv"])
+        described = source_manifest.describe_raw("names", self.root)
+        self.assertEqual((described["profile"], len(described["files"])), ("sp500-names", 2))
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "names-v1",
+  "profile": "sp500-names",
+  "end_exclusive": "2026-12-10",
+  "created_at": "2026-12-11T09:15:42.426002+00:00",
+  "completed_at": "2026-12-11T09:15:43.215338+00:00",
+  "raw_manifest_sha256": "d1bee7002adf817b26fa7b1e997c2d4675297af4f9b42727125016b48634037b",
+  "files": [
+    {
+      "source_id": "sp500-names",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/perma_names_report.txt",
+      "path": "sp500-names/perma_names_report.txt",
+      "sha256": "d390828c6941d6d71e91aa6ae6f8e405f1d70764d899f4fd12c89394cf39d41b",
+      "bytes": 18721,
+      "retrieved_at": "2026-12-11T09:15:43.214969+00:00"
+    },
+    {
+      "source_id": "sp500-names",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/wiki_changes.csv",
+      "path": "sp500-names/wiki_changes.csv",
+      "sha256": "4648bd0534a4fe21059f901c602ed32528fb2de55d0cd7583e1f1d4fc31a6597",
+      "bytes": 36677,
+      "retrieved_at": "2026-12-11T09:15:42.840619+00:00"
+    }
+  ],
+  "redistribution": "pending_review: local research use only, data is not in Git"
+}
