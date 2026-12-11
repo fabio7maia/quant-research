@@ -16,6 +16,7 @@ Historical results are reported checkpoints, not freshly reproduced results. Ori
 | french-library | https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html | monthly factor portfolios and SIC industry mapping |
 | sec-submissions-pages | https://data.sec.gov/submissions/ (`filings.files[]` pages) | acceptance time of older filings |
 | sp500-repo | https://github.com/Johnbrick123/sp500-data | repository files at a recorded commit: spinoffs.csv, corporate_action_overrides.csv, perma_ids.csv and related identity files |
+| sec-filing-documents | https://www.sec.gov/Archives/edgar/data/ | filing index, main document and EX-2/EX-99 exhibits of the 8-K and merger filings listed in `datasets/sec_document_requests.csv` (data-integrity evidence) |
 | alpaca | https://docs.alpaca.markets/docs/historical-stock-data-1 | 15-minute SIP bars, NVDA, QQQ, SMH; restricted |
 
 For exact windows, cohort selection, filters, factor formulas and simulation conventions see [dossier](research/Fin_Lab_Dossier_Replicacao_Independente.md). Data rights: [DATA_LICENSES.md](DATA_LICENSES.md).
