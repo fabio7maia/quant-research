@@ -16,6 +16,9 @@ RESULTS = ROOT / "results/independent-audit"
 PROTOCOL = RESULTS / "frozen/protocol-v1.json"
 CHECKPOINTS = RESULTS / "frozen/checkpoints-v1.csv"
 MARKDOWN = ROOT / "research/independent-audit/PROTOCOL.md"
+PROTOCOL_V2 = RESULTS / "frozen/protocol-v2.json"
+MARKDOWN_V2 = ROOT / "research/independent-audit/PROTOCOL-v2.md"
+V1_SHA = "f3641afa9e57d528168005672a6956f080909aafc3de73fdcfbe1913e00701fe"
 KEYS = {"end_rule", "windows", "strategies", "controls", "universes", "corrected_rules", "ladder",
         "interpretation_variants", "metrics", "statistics", "verdict_rules", "score_rubric",
         "tolerances", "seeds"}
@@ -122,6 +125,30 @@ class ProtocolTests(unittest.TestCase):
         self.assertTrue(files)
         for path in files:
             self.assertNotIn(b"@", path.read_bytes(), str(path))
+
+    def test_v1_is_untouched(self):
+        self.assertEqual(sha(PROTOCOL), V1_SHA)
+
+    def test_v2_hash_and_supersedes(self):
+        v2 = json.loads(PROTOCOL_V2.read_text(encoding="utf-8"))
+        text = MARKDOWN_V2.read_text(encoding="utf-8")
+        self.assertEqual(v2["protocol_version"], "v2")
+        self.assertIn(sha(PROTOCOL_V2), text)
+        self.assertIn(V1_SHA, text)
+        self.assertEqual(v2["supersedes"]["sha256"], V1_SHA)
+
+    def test_v2_changes_only_the_open_points(self):
+        v2 = json.loads(PROTOCOL_V2.read_text(encoding="utf-8"))
+        v1 = self.protocol
+        changed = {k for k in v1 if v1[k] != v2[k]}
+        self.assertEqual(changed, {"protocol_version", "change_rule", "corrected_rules", "verdict_rules"})
+        self.assertEqual(set(v2) - set(v1), {"supersedes", "amendments"})
+        self.assertEqual(v2["corrected_rules"]["eligibility_profiles"]["S08"], "v6")
+        verdict = v2["verdict_rules"]
+        self.assertIn("BOTH", verdict["corrected_on_U_PIT_over_R"]["refuted_in_corrected_version"])
+        self.assertEqual(verdict["corrected_on_U_PIT_over_R"]["supported"],
+                         v1["verdict_rules"]["corrected_on_U_PIT_over_R"]["supported"])
+        self.assertIn("only not_reproduced", verdict["legacy"]["inconclusive_for_data"]["replaces"])
 
 
 if __name__ == "__main__":

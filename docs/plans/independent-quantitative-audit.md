@@ -285,7 +285,7 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 |---|---|---|---|
 | 0 — Plan | Done | (orchestrator commit on `develop`) | this file |
 | 1 — Protocol freeze and audit findings | Done | `af414be`, `a55c0fc`, `44531cc`, `e395b82` | no data, no results; protocol v1 frozen |
-| 2 — Acquisition v2 and common34/sp500 snapshots | Next | — | first real SEC data |
+| 2 — Acquisition v2 and common34/sp500 snapshots | In progress | — | first real SEC data |
 | 3 — Legacy replication on common34 | Pending | — | first stock results |
 | 4 — Security master, acceptance times, historical SIC | Pending | — | |
 | 5 — Universe SEC facts, PIT dataset, feature panel | Pending | — | |
@@ -689,3 +689,9 @@ publishing any raw or derived market/fundamental data.
     "refuted" bound (Phase 8); S08 eligibility in the corrected engine (Phase 8); formula and
     priority of the legacy "inconclusive for data" rule (Phase 3, before any result is looked at).
   - Left: Phases 2-11. `.venv` exists locally (gitignored).
+- 2026-12-11 — Protocol v2 frozen before any Phase 2 acquisition and any stock result, settling the
+  three v1 open points (decided by the orchestrator): "refuted" needs both 21- and 63-session
+  bootstraps, else inconclusive; S08 keeps v6 eligibility when corrected (v7 as sensitivity); legacy
+  "inconclusive for data" only replaces "not reproduced" (mean eligible off 21.75 by > 5%, or a
+  cohort name with no usable fundamentals or prices). protocol-v2.json sha256
+  `09e0d23b2b73fdbd37b5e3ba3cc26873b6bd90154168e7ef5316d496275a34f4`; v1 untouched.

@@ -1,0 +1,605 @@
+{
+  "protocol_version": "v2",
+  "frozen_on": "2026-12-11",
+  "status": "frozen before any stock result was produced or inspected",
+  "change_rule": "Any change creates a new protocol-vN.json, adds a Log line with the reason, and runs under every version are kept.",
+  "source": {
+    "dossier": "research/Fin_Lab_Dossier_Replicacao_Independente.md",
+    "dossier_sha256": "4301b91052c6f250c8ec42574d8212f0ff9b97dbe6d499c1f2e89c6f1c2c6e67"
+  },
+  "checkpoints": {
+    "file": "results/independent-audit/frozen/checkpoints-v1.csv",
+    "sha256": "6419969912df4b8ece54ce3ae93b384cae2cc7e8903ce61c9f09aad4fd2a01e0"
+  },
+  "end_rule": {
+    "definition": "END is the last NYSE session that is present for SPY in both Yahoo chart and sp500-data prices.parquet and closed at least 6 hours before acquisition started.",
+    "expected_if_acquired_on_2026_12_11": "2026-12-10",
+    "recorded_in": "Phase 2 source manifests",
+    "yahoo_period2": "END + 1 day at 00:00 UTC, so no partial intraday bar is included"
+  },
+  "windows": {
+    "R": {
+      "start": "2013-01-01",
+      "end": "2025-12-31",
+      "role": "replication",
+      "label": "already_studied"
+    },
+    "Y26R": {
+      "start": "2026-01-01",
+      "end": "END",
+      "role": "2026 with capital reset",
+      "label": "already_studied to 2026-11-30, partly_new from 2026-12-01"
+    },
+    "Y26N": {
+      "start": "2026-01-01",
+      "end": "2026-11-30",
+      "role": "comparable with reported 2026 figures",
+      "label": "already_studied"
+    },
+    "Y26C": {
+      "start": "2026-01-01",
+      "end": "END",
+      "role": "2026 segment of the continuous run; holdings of 2025-12-31 continue under the same rules",
+      "label": "already_studied to 2026-11-30, partly_new from 2026-12-01"
+    },
+    "C": {
+      "start": "2013-01-01",
+      "end": "END",
+      "role": "continuous",
+      "label": "already_studied to 2026-11-30, partly_new from 2026-12-01"
+    },
+    "2013-2016": {
+      "start": "2013-01-01",
+      "end": "2016-12-31",
+      "role": "subperiod restarted at USD 10000",
+      "label": "already_studied"
+    },
+    "2017-2020": {
+      "start": "2017-01-01",
+      "end": "2020-12-31",
+      "role": "subperiod restarted at USD 10000",
+      "label": "already_studied"
+    },
+    "2021-2025": {
+      "start": "2021-01-01",
+      "end": "2025-12-31",
+      "role": "subperiod restarted at USD 10000",
+      "label": "already_studied"
+    },
+    "LATEST": {
+      "signal": "END close",
+      "role": "research-only rankings and hypothetical compositions; no order"
+    },
+    "PRE2013": {
+      "start": "2011-07-01",
+      "end": "2012-12-31",
+      "role": "feasibility probe only; CFO growth needs 9 XBRL quarters"
+    },
+    "holdout": "No window is a holdout."
+  },
+  "legacy_rules": {
+    "initial_cash_usd": 10000,
+    "fee_per_traded_notional": 0.001,
+    "long_only": true,
+    "gross_leverage_max": 1.0,
+    "cash_yield": 0,
+    "signal": "close of the session before the first session of the month",
+    "execution": "close of the first session of the rebalance month",
+    "availability": "10-K, 10-Q and amendments with filed <= signal date",
+    "eligibility": "member at signal and execution dates, price at both, no halt at either, complete factors for the profile",
+    "eligibility_profiles": {
+      "v7": "Profitability, ROIC, CashQuality, CFOGrowth, RevenueGrowth, M12 and vol63",
+      "v6": "Profitability, ROIC, CashQuality, CFOGrowth, RevenueGrowth, M12"
+    },
+    "sector": "frozen current SIC codes (dossier section IV), FF5 and FF12 from the French Siccodes files",
+    "prices": "Yahoo adjusted close",
+    "fee_sizing": "approximate: targets before cost, then scaled",
+    "missing_quote": "mark at last price and lock the position; sell non-members at the first tradable close",
+    "final_liquidation": false,
+    "percentiles": "ascending, average rank on ties, divided by n-1; selection ties by ticker ascending",
+    "formulas_tags_durations": "exactly as the dossier sections 12, 13, IV v6 to v8 and the QARP pages",
+    "allocations": {
+      "PO1": "top N, weights 1/N",
+      "PO2": "top N, weight max(0.01, score), normalised",
+      "PO3": "top N, weight 1/vol63, normalised",
+      "PO4": "top N, weight max(0.01, score)/vol63, normalised",
+      "PO5": "walk the ranking, at most max(1, floor(0.4 N)) names per FF5 group, weights 1/N, empty slots stay in cash",
+      "PO6": "keep held names still in the top N+5, fill by ranking, weights 1/N"
+    }
+  },
+  "strategies": {
+    "S01": {
+      "score": "CFOGrowth",
+      "allocation": "PO5",
+      "positions": 5,
+      "frequency_months": 6,
+      "rebalance_months": [
+        1,
+        7
+      ],
+      "eligibility_profile": "v7",
+      "universe": "U34"
+    },
+    "S02": {
+      "score": "CFOBlend",
+      "allocation": "PO5",
+      "positions": 5,
+      "frequency_months": 6,
+      "rebalance_months": [
+        1,
+        7
+      ],
+      "eligibility_profile": "v7",
+      "universe": "U34"
+    },
+    "S03": {
+      "score": "CFOGrowth",
+      "allocation": "PO5",
+      "positions": 5,
+      "frequency_months": 3,
+      "rebalance_months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "eligibility_profile": "v7",
+      "universe": "U34"
+    },
+    "S04": {
+      "type": "ensemble",
+      "name": "E3",
+      "sleeves": [
+        "S01",
+        "S06",
+        "S07",
+        "S10"
+      ],
+      "sleeve_weight": 0.25,
+      "rules": "autonomous sleeves, drift, no netting, fees per sleeve",
+      "eligibility_profile": "v7",
+      "universe": "U34"
+    },
+    "S05": {
+      "score": "Consensus",
+      "allocation": "PO1",
+      "positions": 5,
+      "frequency_months": 3,
+      "rebalance_months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "eligibility_profile": "v7",
+      "universe": "U34",
+      "name": "E2: votes of CFOGrowth, CFOBlend, Profitability, EqualFactors plus 0.5 mean percentile"
+    },
+    "S06": {
+      "score": "CFOBlend",
+      "allocation": "PO1",
+      "positions": 5,
+      "frequency_months": 3,
+      "rebalance_months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "eligibility_profile": "v7",
+      "universe": "U34"
+    },
+    "S07": {
+      "score": "Profitability",
+      "allocation": "PO1",
+      "positions": 5,
+      "frequency_months": 3,
+      "rebalance_months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "eligibility_profile": "v7",
+      "universe": "U34"
+    },
+    "S08": {
+      "score": "CashQuality",
+      "allocation": "PO1",
+      "positions": 5,
+      "frequency_months": 3,
+      "rebalance_months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "eligibility_profile": "v6",
+      "universe": "U34"
+    },
+    "S09": {
+      "type": "qarp",
+      "name": "QARP4",
+      "implemented_in": "phase-6",
+      "weights": {
+        "ROIC": 0.4,
+        "EarningsYield": 0.3,
+        "Growth": 0.3
+      },
+      "positions": 10,
+      "frequency_months": 3,
+      "rebalance_months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "percentiles": "ordinal, R = i/(N-1), ticker tie-break",
+      "eligibility_profile": "QARP family rules",
+      "universe": "U150",
+      "prices": "sp500-data prices.parquet rows with source yahoo"
+    },
+    "S10": {
+      "score": "EqualFactors",
+      "allocation": "PO6",
+      "positions": 5,
+      "frequency_months": 3,
+      "rebalance_months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "eligibility_profile": "v7",
+      "universe": "U34"
+    },
+    "S11": {
+      "type": "ensemble",
+      "name": "E4",
+      "base": "S01",
+      "sleeves": 6,
+      "sleeve_weight": "1/6",
+      "phases": [
+        "Jan/Jul",
+        "Feb/Aug",
+        "Mar/Sep",
+        "Apr/Oct",
+        "May/Nov",
+        "Jun/Dec"
+      ],
+      "rules": "all sleeves enter in January, then follow their own months; no transfers",
+      "eligibility_profile": "v7",
+      "universe": "U34"
+    }
+  },
+  "controls": {
+    "SPY": {
+      "score": "SPY",
+      "allocation": "PO1",
+      "positions": 1,
+      "frequency_months": 3,
+      "rules": "buy and hold with initial fee"
+    },
+    "QQQ": {
+      "score": "QQQ",
+      "allocation": "PO1",
+      "positions": 1,
+      "frequency_months": 3,
+      "rules": "buy and hold with initial fee"
+    },
+    "EqualWeight": {
+      "score": "Universe",
+      "allocation": "PO1",
+      "positions": 0,
+      "frequency_months": 3,
+      "rules": "all eligible names, same calendar as the compared strategy (quarterly by default)"
+    }
+  },
+  "universes": {
+    "U34": {
+      "definition": "frozen dossier cohort with frozen SIC codes; legacy",
+      "tickers": [
+        "DLTR",
+        "MA",
+        "EXPE",
+        "NRG",
+        "GL",
+        "YUM",
+        "ZBH",
+        "WY",
+        "JBL",
+        "AON",
+        "A",
+        "BBWI",
+        "PM",
+        "PEG",
+        "APH",
+        "FAST",
+        "SYK",
+        "FSLR",
+        "MKC",
+        "TSN",
+        "HAS",
+        "CRM",
+        "MMM",
+        "DG",
+        "BEN",
+        "NBR",
+        "PNR",
+        "EBAY",
+        "GE",
+        "WU",
+        "VIAV",
+        "CAG",
+        "OKE",
+        "GIS"
+      ]
+    },
+    "U150": {
+      "definition": "first 150 of the 2013-01-02 members minus the 61 original names, ordered by sha256 of 'quality-independent-2013:' + label",
+      "legacy_s09_filters": "current CIK mapped and OperatingIncomeLoss filed <= 2013-01-01"
+    },
+    "U_PIT": "every S&P 500 member at each signal date since 2013-01-02, entrants and departed included",
+    "U_UNSEEN": "U_PIT minus the prior-exposure ledger (61 original names and all 150 hash-sample labels); means never used in a fundamental test, not data never seen: prices of all members were seen in the 2001-2025 momentum study",
+    "U_SEEN": "U_PIT minus U_UNSEEN"
+  },
+  "corrected_rules": {
+    "availability": "acceptance date (America/New_York) < signal date; without acceptance timestamp, next business day after filed < signal date, counted per run",
+    "eligibility": "only information at the signal date: membership, price and 252-session window, no halt, required factors",
+    "unfilled_orders": "a name halted or unpriced on the execution day is not bought and the slot stays in cash; held halted names are locked",
+    "exits": "membership exit known at the previous session, sold at the next tradable close; exit_gaps and series ends are settlements; no imputed prices",
+    "sector": "FF5 and FF12 from the SIC of the latest filing accepted before the signal date; fallback current SIC, flagged",
+    "fees": "exact cash-balanced fee solve",
+    "prices": "sp500-data adj_close for stocks and ETFs",
+    "factors": "same formulas and nine-quarter CFO chain; v7 completeness intersection, except S08 which keeps v6 (the original rule); variants are sensitivities, not replacements",
+    "issuers": "one security per issuer CIK per date; multi-class keeps the label with the longest membership, others flagged duplicate_issuer_class",
+    "eligibility_profiles": {
+      "default": "v7",
+      "S08": "v6",
+      "S09": "QARP family rules",
+      "S08_sensitivity": "v7, reported next to the v6 result"
+    }
+  },
+  "ladder": {
+    "order": [
+      {
+        "step": "A0",
+        "change": "legacy on U34: Yahoo, filed <= s, execution-day eligibility, frozen SIC, legacy fee, legacy exits"
+      },
+      {
+        "step": "A1",
+        "change": "sp500-data adj_close instead of Yahoo"
+      },
+      {
+        "step": "A2",
+        "change": "filed < s"
+      },
+      {
+        "step": "A3",
+        "change": "acceptance-time rule"
+      },
+      {
+        "step": "A4",
+        "change": "signal-date-only eligibility"
+      },
+      {
+        "step": "A5",
+        "change": "point-in-time SIC"
+      },
+      {
+        "step": "A6",
+        "change": "exact fees"
+      },
+      {
+        "step": "A7",
+        "change": "known exits and settlements"
+      },
+      {
+        "step": "A8",
+        "change": "universe U150 complete (security master, dead names included)"
+      },
+      {
+        "step": "A9",
+        "change": "universe U_PIT"
+      }
+    ],
+    "passes": [
+      "cumulative in order",
+      "one at a time from A0",
+      "cumulative in reverse order"
+    ],
+    "categories": {
+      "data_coverage": [
+        "A0 minus reported",
+        "A1"
+      ],
+      "availability_timing": [
+        "A2",
+        "A3"
+      ],
+      "rebalancing_eligibility": [
+        "A4"
+      ],
+      "sector_formula_inputs": [
+        "A5",
+        "V8",
+        "V9",
+        "V10"
+      ],
+      "costs": [
+        "A6"
+      ],
+      "corporate_actions_delisting": [
+        "A7",
+        "A1 spin-off event days"
+      ],
+      "company_selection": [
+        "A8",
+        "A9"
+      ]
+    },
+    "reported_per_step": [
+      "delta CAGR",
+      "delta NAV",
+      "delta MDD",
+      "delta Sharpe",
+      "mean Jaccard overlap of holdings per rebalance",
+      "share of total change"
+    ],
+    "interactions": "total change minus the sum of the one-at-a-time changes"
+  },
+  "interpretation_variants": {
+    "use": "diagnostic only, never adopted to match a number",
+    "V1": "ordinal instead of average ties",
+    "V2": "volatility window: 63 returns from 64 prices against 63 prices",
+    "V3": "annual duration plus 0 or plus 1 day",
+    "V4": "per-tag latest then priority against global latest across tags",
+    "V5": "execution-day membership filter off",
+    "V6": "forced exit on the last member day against the first non-member day",
+    "V7": "CAGR anchored at the day before the first execution",
+    "V8": "M12 on the stock's own sessions against the SPY/QQQ calendar",
+    "V9": "v6 against v7 eligibility for S07 and S08",
+    "V10": "eight-quarter CFO chain"
+  },
+  "metrics": {
+    "cagr": "(V_end/V_0)^(365.25/days) - 1, days from first execution date",
+    "total_return": "V_end/V_0 - 1",
+    "max_drawdown": "from the running peak starting at V_0",
+    "sharpe": "mean/stdev of daily returns, including the first execution return, times sqrt(252), rf = 0",
+    "sortino": "mean/sqrt(mean(min(r,0)^2)) times sqrt(252)",
+    "calmar": "CAGR/abs(MDD)",
+    "turnover": "legacy v8 definition, and one-way = 0.5 times sum of abs(delta w) per year",
+    "also": [
+      "total fees",
+      "final capital",
+      "average number of names",
+      "maximum weight",
+      "HHI",
+      "FF5 group weights",
+      "top-5 contributor share of gross P&L",
+      "beta, tracking error and information ratio against SPY",
+      "longest drawdown duration"
+    ]
+  },
+  "statistics": {
+    "bootstrap": {
+      "type": "paired circular block bootstrap of daily log excess returns",
+      "blocks_sessions": [
+        21,
+        63
+      ],
+      "trials": 5000
+    },
+    "random_portfolios": {
+      "trials_per_strategy_and_universe": 1000,
+      "matched": [
+        "eligible set per date",
+        "positions",
+        "calendar",
+        "allocation rule",
+        "fee",
+        "sleeve topology for S04 and S11"
+      ]
+    },
+    "primary_hypothesis": "for each strategy: corrected U_PIT net excess against EqualWeight(U_PIT, same calendar) over R is above 0",
+    "family": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11"
+    ],
+    "multiplicity": {
+      "primary": "Holm",
+      "secondary": "Benjamini-Hochberg",
+      "p_values": "centered block bootstrap"
+    },
+    "search_space": {
+      "tests": [
+        "Hansen SPA",
+        "White Reality Check"
+      ],
+      "bootstrap": "stationary, mean block 21, 5000 replications",
+      "grid": "144 configurations",
+      "against": [
+        "SPY",
+        "EqualWeight"
+      ]
+    },
+    "deflated_sharpe_trials": [
+      144,
+      200
+    ],
+    "factor_regressions": "monthly FF5 plus momentum, Newey-West lag 6",
+    "walk_forward": {
+      "frozen_rules": "yearly folds 2016-2025 plus a partial Y26R fold",
+      "selection": "each January from 2016 choose over the 144 grid by trailing 36-month CAGR, and by Sharpe; chain out of sample"
+    },
+    "ranking": [
+      "Spearman IC per quarterly cohort with average ties",
+      "ICIR",
+      "quintile returns",
+      "top minus universe",
+      "annual non-overlapping cohorts for inference"
+    ]
+  },
+  "tolerances": {
+    "cagr_pp": 0.05,
+    "max_drawdown_pp": 0.1,
+    "sharpe": 0.01,
+    "final_nav_relative_pct": 0.5
+  },
+  "verdict_rules": {
+    "legacy": {
+      "reproduced": "all tolerances met on R",
+      "partially_reproduced": "abs delta CAGR <= 1.0 pp, abs delta MDD <= 3 pp and same sign of excess against SPY and against QQQ as reported",
+      "not_reproduced": "otherwise",
+      "inconclusive_for_data": {
+        "replaces": "only not_reproduced; reproduced and partially_reproduced keep their status",
+        "applies_when_any": [
+          "abs(mean_eligible / 21.75 - 1) > 0.05, where mean_eligible is the mean number of v7 eligible names over the monthly signals whose execution date is in 2013-01 to 2026-11",
+          "any of the 34 cohort names has no usable fundamentals at all",
+          "any of the 34 cohort names has no usable prices at all"
+        ],
+        "usable_fundamentals": "at least one fact the legacy engine reads (factors.engine.TAGS, us-gaap, USD, forms 10-K, 10-Q and amendments)",
+        "usable_prices": "at least one positive adjusted close in the dataset of the run"
+      }
+    },
+    "corrected_on_U_PIT_over_R": {
+      "inconclusive_for_data": "data coverage below 75% of member-dates, where covered means verified CIK, price window and at least one 10-K before the signal date",
+      "refuted_in_corrected_version": "the refutation condition holds under BOTH the 21 and the 63 session block bootstrap: the 95% bootstrap CI upper bound of net excess against EqualWeight is below 50% of the reported excess against the dossier Universe or Equal Weight control (for S01, 5.99 pp); or the point estimate is <= 0 with random-portfolio percentile below 0.75",
+      "supported": "Holm p < 0.05, random percentile >= 0.95, positive in at least 2 of 3 subperiods and positive point estimate on U_UNSEEN",
+      "inconclusive": "otherwise",
+      "block_disagreement": "if the condition holds under only one of the two block lengths the corrected status is inconclusive"
+    },
+    "economic_relevance_threshold": "at least 2 pp per year net excess against EqualWeight at 0.25% cost",
+    "final": "corrected status if it is refuted or inconclusive for data, otherwise the legacy status qualified by the corrected status; both are always shown"
+  },
+  "score_rubric": {
+    "scale": "0 to 100, explained in text; not probabilities",
+    "methodological_quality": "100 - 25 per applicable unresolved P0 - 10 per P1 - 3 per P2, floor 0, counted on the original design",
+    "robustness": "40 * share of cost, N, frequency and phase scenarios with positive net excess against EqualWeight + 30 * random-portfolio percentile + 15 * share of positive subperiods + 15 * (1 if excess stays positive after removing the top 5 contributors)",
+    "reproducibility": "0.7 * (100 reproduced, 70 partially, 30 not, 10 inconclusive) + 0.3 * data coverage percent",
+    "risk": "higher is safer: 100 - 40*min(1, abs(MDD)/60%) - 30*min(1, mean max weight/40%) - 30*min(1, abs(worst rolling 12-month excess against SPY)/30%)",
+    "research_potential": "0.4 * (supported 100, inconclusive 50, refuted 10) + 0.3 * economic rationale (0-100, justified in text) + 0.3 * robustness"
+  },
+  "seeds": {
+    "master": 20261210,
+    "derivation": "stable_seed(...) from validation/robustness.py"
+  },
+  "supersedes": {
+    "file": "results/independent-audit/frozen/protocol-v1.json",
+    "sha256": "f3641afa9e57d528168005672a6956f080909aafc3de73fdcfbe1913e00701fe"
+  },
+  "amendments": [
+    "block_length: the corrected refutation condition must hold under both the 21 and 63 session block bootstraps",
+    "s08_corrected_profile: S08 keeps v6 eligibility in the corrected engine; v7 is a sensitivity",
+    "legacy_inconclusive_for_data: exact formula and priority"
+  ]
+}
