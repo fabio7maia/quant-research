@@ -1,0 +1,78 @@
+"""Self-contained local HTML report, no external scripts or network calls."""
+import json
+
+
+def render(report):
+    payload=json.dumps(report,ensure_ascii=False,allow_nan=False).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+    return TEMPLATE.replace("__PAYLOAD__",payload)
+
+
+TEMPLATE=r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Research · Quant Research</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--panel:#fff;--ink:#172538;--muted:#627185;--line:#dce3ed;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#111827;--panel:#1b2637;--ink:#e7edf5;--muted:#a8b5c8;--line:#354258;--accent:#93b4ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:24px}h1{font-size:clamp(26px,4vw,40px);margin:0}h2{font-size:19px;margin:0 0 12px}
+p{margin:8px 0}.muted,small{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}.grid .panel{margin:0}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 12px;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+button,select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px 12px;border-radius:8px;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
+label.weight{display:grid;grid-template-columns:140px 1fr 54px;gap:8px;margin:10px 0}input[type=range]{width:100%;accent-color:var(--accent)}
+svg{width:100%;height:auto;max-height:430px;overflow:visible}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.legend label{display:flex;gap:6px;align-items:center}
+.notice{border-left:3px solid #d97706;padding-left:12px}.score{font-size:22px;font-weight:650}footer{margin-top:24px;font-size:13px}
+@media(max-width:600px){main{padding:12px}.panel{padding:14px}label.weight{grid-template-columns:110px 1fr 45px}}
+</style></head><body><main>
+<header><p class="muted">QUANT RESEARCH / STOCK RESEARCH</p><h1>Company comparison</h1><p id="meta" class="muted"></p><p id="notice" class="notice"></p></header>
+<section class="panel"><h2>Selected companies</h2><div id="overview" class="scroll"></div><p id="missing" class="muted"></p></section>
+<section class="panel"><h2>Strategy matrix · S01–S11</h2><div id="methods" class="scroll"></div><p class="muted">Native scores and ranks in the original universe. S05 is not a percentile; S04/S11 are component signals only. Historical verdicts are not forecasts.</p></section>
+<div class="grid"><section class="panel"><h2>Factor radar</h2><div id="legend" class="legend"></div><svg id="radar" viewBox="0 0 460 365" role="img" aria-label="Factor radar"></svg></section>
+<section class="panel"><h2>Weight explorer</h2><div id="presets"></div><div id="weights"></div><div id="weighted" class="scroll"></div><p class="muted">Weights normalize automatically. Missing axes stay unavailable, even at zero weight. No recommendation.</p></section></div>
+<section class="panel"><h2>Historical evolution</h2><label>Metric <select id="metric"></select></label><div id="histlegend" class="legend"></div><svg id="history" viewBox="0 0 800 320" role="img" aria-label="Historical factor chart"></svg><p class="muted">Gaps are not interpolated. The final observation can be an intra-month snapshot.</p></section>
+<section class="panel"><h2>Underlying factors and changes</h2><div id="raw" class="scroll"></div><p class="muted">Ratios shown as percentages; changes in percentage points since the preceding available snapshot. These are legacy proxies, not financial statements.</p></section>
+<section class="panel"><h2>Price performance and risk</h2><div id="risk" class="scroll"></div></section>
+<footer id="limitations" class="muted"></footer>
+</main><script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById("payload").textContent), C=d.companies, A=d.axes;
+const colors=["#2563eb","#0d9488","#d97706","#a855f7","#dc2626","#0891b2","#64748b","#be185d","#65a30d","#7c3aed"];
+const $=id=>document.getElementById(id), num=x=>typeof x==="number"&&Number.isFinite(x), pct=x=>num(x)?(x*100).toFixed(2)+"%":"—", pts=x=>num(x)?(x*100).toFixed(2):"—", fmt=x=>num(x)?x.toFixed(2):"—";
+function el(tag,txt){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e}
+function table(id,headers,rows){const t=el("table"),head=el("thead"),tr=el("tr");headers.forEach(x=>tr.append(el("th",x)));head.append(tr);t.append(head);const body=el("tbody");rows.forEach(row=>{let r=el("tr");row.forEach(x=>r.append(el("td",x)));body.append(r)});t.append(body);$(id).replaceChildren(t)}
+const names=C.map(c=>c.ticker);
+$("meta").textContent=d.as_of+" · "+d.dataset+" · "+d.coverage.complete+"/"+d.coverage.active+" complete scores · historical snapshot";
+$("notice").textContent=d.notice;
+$("missing").textContent=Object.entries(d.unavailable).map(([k,v])=>k+": "+v).join(" · ");
+table("overview",["Metric",...names],[["Company",...C.map(c=>c.company)],["Sector",...C.map(c=>c.sector)],["Close (USD)",...C.map(c=>fmt(c.price_close_usd))],["Coverage",...C.map(c=>c.status)],["Balanced score /100",...C.map(c=>pts(c.balanced))],["Weight stability ≥85",...C.map(c=>pct(c.stability85))]]);
+const methods=Object.keys(d.evidence);
+table("methods",["Method",...names,"Historical verdict"],methods.map(k=>[k+" · "+d.evidence[k].name,...C.map(c=>Object.entries(c.methods[k].components).map(([m,z])=>m+": "+(z?fmt(z.score*(m==="Consensus"?1:100))+" (#"+z.rank+"/"+z.universe_size+")":"—")).join(" / ")),d.evidence[k].final_verdict]));
+let weights=[...d.presets.balanced].map(x=>x*100);
+const active=C.map(()=>true);
+function svg(tag,attrs,txt){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;return e}
+function point(i,r){let a=-Math.PI/2+i*2*Math.PI/A.length;return [230+r*Math.cos(a),177+r*Math.sin(a)]}
+function radar(){let s=$("radar");s.replaceChildren();for(let j=1;j<=4;j++){s.append(svg("polygon",{points:A.map((_,i)=>point(i,120*j/4).join(",")).join(" "),fill:"none",stroke:"currentColor",opacity:.18}))}
+A.forEach((a,i)=>{const [x,y]=point(i,120),[lx,ly]=point(i,143);s.append(svg("line",{x1:230,y1:177,x2:x,y2:y,stroke:"currentColor",opacity:.18}));s.append(svg("text",{x:lx,y:ly,"text-anchor":i===0?"middle":lx<220?"end":"start",fill:"currentColor","font-size":12},a))});
+C.forEach((c,i)=>{if(!active[i]||!A.every(a=>num(c.signals[a])))return;s.append(svg("polygon",{points:A.map((a,j)=>point(j,120*c.signals[a]).join(",")).join(" "),stroke:colors[i],"stroke-width":2,fill:colors[i],"fill-opacity":.11}))})}
+function legends(){for(const id of ["legend","histlegend"]){$(id).replaceChildren();C.forEach((c,i)=>{const l=el("label"),b=el("input");b.type="checkbox";b.checked=active[i];b.onchange=()=>{active[i]=b.checked;legends();radar();history()};l.style.color=colors[i];l.append(b,document.createTextNode(c.ticker+(c.status==="complete"?"":" (incomplete)")));$(id).append(l)})}}
+function updateWeights(){const sum=weights.reduce((a,b)=>a+b,0);A.forEach((_,i)=>{$("w"+i).textContent=sum?(weights[i]/sum*100).toFixed(1)+"%":"—"});table("weighted",["Company","Weighted score /100"],C.map(c=>[c.ticker,sum&&A.every(a=>num(c.signals[a]))?pts(A.reduce((s,a,i)=>s+c.signals[a]*weights[i]/sum,0)):"—"]))}
+function controls(){$("weights").replaceChildren();A.forEach((a,i)=>{let l=el("label",a);l.className="weight";let input=el("input");input.type="range";input.min=0;input.max=100;input.step=.1;input.value=weights[i];input.oninput=()=>{weights[i]=Number(input.value);updateWeights()};let val=el("span");val.id="w"+i;l.append(input,val);$("weights").append(l)});updateWeights()}
+Object.entries(d.presets).forEach(([k,v])=>{let b=el("button",k.replace("_"," "));b.onclick=()=>{weights=v.map(x=>x*100);controls()};$("presets").append(b," ")});
+const metrics=[["balanced","Balanced score"],...A.map(a=>["signal:"+a,a]),...Object.entries(d.raw_labels).map(([k,v])=>["raw:"+k,v])];
+metrics.forEach(([k,v])=>{let o=el("option",v);o.value=k;$("metric").append(o)});
+function history(){let s=$("history");s.replaceChildren();let key=$("metric").value;
+function value(r){if(!r)return null;if(key.startsWith("raw:"))return r.raw_factors[key.slice(4)];if(key.startsWith("signal:"))return r.signals[key.slice(7)];return r[key]}
+let all=C.filter((_,i)=>active[i]).flatMap(c=>c.history.map(h=>value(h.row))).filter(num);
+if(!all.length){s.append(svg("text",{x:400,y:150,"text-anchor":"middle",fill:"currentColor"},"No data"));return}
+let lo=key.startsWith("raw:")?Math.min(...all):0,hi=key.startsWith("raw:")?Math.max(...all):1;if(lo===hi){lo-=.01;hi+=.01}
+let dates=C[0].history.map(h=>h.date), x=i=>65+710*i/Math.max(1,dates.length-1),y=v=>265-(v-lo)/(hi-lo)*225;
+for(let j=0;j<=4;j++){let v=lo+(hi-lo)*j/4;s.append(svg("line",{x1:65,y1:y(v),x2:775,y2:y(v),stroke:"currentColor",opacity:.12}));s.append(svg("text",{x:58,y:y(v)+4,"text-anchor":"end",fill:"currentColor","font-size":11},pts(v)))}
+for(let i of [...new Set([0,Math.floor((dates.length-1)/2),dates.length-1])])s.append(svg("text",{x:x(i),y:288,fill:"currentColor","font-size":11,"text-anchor":i===0?"start":i===dates.length-1?"end":"middle"},dates[i]));
+C.forEach((c,k)=>{if(!active[k])return;let path="",open=false;c.history.forEach((h,i)=>{let v=value(h.row);if(!num(v)){open=false;return}path+=(open?" L":" M")+x(i)+" "+y(v);open=true;s.append(svg("circle",{cx:x(i),cy:y(v),r:1.6,fill:colors[k]}))});s.append(svg("path",{d:path,stroke:colors[k],fill:"none","stroke-width":2}))})}
+$("metric").onchange=history;
+table("raw",["Factor",...names],Object.entries(d.raw_labels).map(([k,v])=>[v,...C.map(c=>pct(c.raw_factors[k])+(c.changes[k]?" (Δ "+pts(c.changes[k].delta)+" pp)":""))]));
+table("risk",["Metric",...names],["return_21d","return_63d","return_126d","return_252d","volatility_252d","beta_spy_252d","max_drawdown_252d"].map(k=>[k,...C.map(c=>k.startsWith("beta")?fmt(c.risk?.[k]):pct(c.risk?.[k]))]));
+$("limitations").textContent=d.limitations.join(" · ");
+legends();controls();radar();history();
+</script></body></html>"""
