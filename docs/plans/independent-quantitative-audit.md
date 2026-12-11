@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Phase 6: S09 QARP4 legacy replication. Before any Phase 7 result, decide whether to add security-master overrides (see the last Log entry).
+- **Next step:** Phase 7: attribution ladder legacy → corrected under protocol v3 (identity overrides and successor linking are decided and built; see the Log).
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -289,8 +289,8 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | 3 — Legacy replication on common34 | Done | `7a9502b`, `a498802`, `6299a98`, `89e1401` | S01-S08, S10, S11 and controls reproduced; S09 is Phase 6 |
 | 4 — Security master, acceptance times, historical SIC | Done | `dcf5cfc`, `7542e6e`, `bda09e6`, `bbfa0ba`, `ef59b6d`, `10b4c5f`, `0e09500`, `590fe3e`, `538caf5` | 725/781 labels verified, 97.0% of member-sessions |
 | 5 — Universe SEC facts, PIT dataset, feature panel | Done | `6d298f8`, `9e073f2`, `384a1aa`, `5ad6ca7`, `5d3431c`, `4e14764` | coverage on R 94.7% (threshold 75%), eligible 49.0% |
-| 6 — S09 QARP4 legacy replication | Next | — | |
-| 7 — Attribution ladder legacy → corrected | Pending | — | |
+| 6 — S09 QARP4 legacy replication | Done | `3fc357f`, `7447add` | S09 not reproduced: CAGR 15.20% against 16.21% (-1.014 pp, bound 1 pp), drawdown as reported |
+| 7 — Attribution ladder legacy → corrected | Next | — | |
 | 8 — Corrected evaluation (periods, universes, latest session) | Pending | — | |
 | 9 — Robustness and random portfolios | Pending | — | |
 | 10 — Search-space inference, walk-forward, factor regressions | Pending | — | |
@@ -502,8 +502,8 @@ criterion is validated.
   ROIC on the same subsample (dossier controls, no new search). Universe: U150 with the original
   filters (current CIK mapping → OperatingIncomeLoss filed <= 2013-01-01).
 - Exit criteria:
-  - [ ] Structural checkpoints 500→150→110→76 and 39–50 (mean 45.4) eligibility compared.
-  - [ ] S09 parity row (R) and QARP controls vs dossier; legacy status assigned.
+  - [x] Structural checkpoints 500→150→110→76 and 39–50 (mean 45.4) eligibility compared.
+  - [x] S09 parity row (R) and QARP controls vs dossier; legacy status assigned.
 - Validation: standard commands + the S09 run.
 
 ### Phase 7 — Attribution ladder legacy → corrected
@@ -805,3 +805,22 @@ publishing any raw or derived market/fundamental data.
   14,174, rev 8,931 (5,726 have another revenue tag), cash 3,579 (1,874), asset 1,421, ni 1,394.
   Only the cfo tag was accepted as a fallback: pre-tax income, goods-only or tax-inclusive revenue
   and cash without equivalents are different measures.
+- 2026-12-11 — Protocol v3 applied (commits `8e0c09b`, `092216a`, `cc337aa`, `3f27281`, `72b5e74`,
+  `ea20296`, `eff689e`): security master, PIT data and factor panel rebuilt (`security-master-v2`,
+  `sp500pit-v2`, `pit34-v2`, `panel-sp500pit-v2`; the v2 datasets are untouched). Coverage on R 94.7%
+  to 98.9%, v7 eligible 49.0% to 61.1% (51.1% with the primary cash flow tag only). 40 of 42 overrides
+  verified, 17 of 27 successor pairs linked (`DATA_COVERAGE.md` section 5). For the next agent: 900 of
+  4,202 periods filled only by the fallback tag also report discontinued operating cash flow, so the
+  tag is not always the whole-company figure; the rule was applied as decided. VTRS uses the Upjohn
+  carve-out for 2019-12 to 2020-11 (no successor notice, not linked).
+  Optional, user only, to get the missing predecessor documents (9 submissions, 11 company facts), from
+  the repository root: `SEC_USER_AGENT="<research name> <contact e-mail>" .venv/bin/python -m
+  ingestion.sec_run --accept-source-terms`; then normalise into `sec-universe-v2-r13` and rebuild the
+  master, PIT data, panel and coverage as version `v3`.
+- 2026-12-11 — Phase 6 done: S09 and controls replicated with legacy rules (run `legacy-s09`, commit
+  `3fc357f`). S09 not reproduced by 0.014 pp over the CAGR bound; nothing was tuned. The data rule of
+  the verdict was applied to the 150-name cohort and its reported mean of 45.4 eligible names (an
+  interpretation fixed before the run); it does not apply. Deviations from the phase text: a separate
+  command (`python -m validation.qarp_replication`) instead of `backtesting.run --strategy S09`, which
+  is tied to the 34-name datasets; prices from `daily_prices_sp500.parquet` (`source='yahoo'`);
+  `core34-v2.json` is unchanged and still lists S09 as `not_run`.
