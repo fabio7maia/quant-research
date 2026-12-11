@@ -80,6 +80,13 @@ class EvidenceTest(unittest.TestCase):
                     seen.append(row["event_id"])
         self.assertEqual(sorted(seen), sorted(wanted))
 
+    def test_every_settlement_has_evidence(self):
+        with open(DATASETS.parent / "results/factor-discovery/integrity/settlements.csv", newline="") as handle:
+            wanted = {f"settlement:{r['label']}:{r['settlement_session']}" for r in csv.DictReader(handle)}
+        have = {r["event_id"] for r in read("settlement_evidence.csv")[1]}
+        self.assertEqual(sorted(wanted - have), [])
+        self.assertEqual(sorted(have - wanted), [])
+
 
 if __name__ == "__main__":
     unittest.main()
