@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Phase 9: robustness and random portfolios on dataset v3 (`corrected-v3` is the reference run).
+- **Next step:** Phase 10: search-space inference, walk-forward and factor regressions on dataset v3.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -292,8 +292,8 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | 6 — S09 QARP4 legacy replication | Done | `3fc357f`, `7447add` | S09 not reproduced: CAGR 15.20% against 16.21% (-1.014 pp, bound 1 pp), drawdown as reported |
 | 7 — Attribution ladder legacy → corrected | Done | `ab50520`, `9fddd5d`, this commit | company selection is the largest cause; S09 gap 0.42 pp cohort reading (not adopted), 0.59 pp unexplained |
 | 8 — Corrected evaluation (periods, universes, latest session) | Done | `613b11d`, `83566d1`, this commit | dataset v3; run `corrected-v3` (1176 runs, 0 failed); statuses provisional |
-| 9 — Robustness and random portfolios | Next | — | |
-| 10 — Search-space inference, walk-forward, factor regressions | Pending | — | |
+| 9 — Robustness and random portfolios | Done | `eb79591`, this commit | run `robustness-v3`; 45 sets of 1,000 random portfolios, 0 failed runs |
+| 10 — Search-space inference, walk-forward, factor regressions | Next | — | |
 | 11 — Final report, verdicts, scores | Pending | — | |
 
 Statuses: `Pending`, `Next`, `In progress`, `Done`, `Blocked`. `Done` only when every exit
@@ -556,8 +556,8 @@ criterion is validated.
   (S04: four random sleeves with each sleeve's PO rule; S11: six random PO5 phase sleeves; S05: random
   PO1) with percentiles of CAGR, Sharpe, MDD and excess vs EqualWeight. Record runtime per batch.
 - Exit criteria:
-  - [ ] >= 1,000 random portfolios per strategy per evaluated universe (or the measured reason it was not viable).
-  - [ ] Legacy vs corrected side-by-side table for every scenario.
+  - [x] >= 1,000 random portfolios per strategy per evaluated universe (or the measured reason it was not viable).
+  - [x] Legacy vs corrected side-by-side table for every scenario.
 - Validation: standard commands + runs; determinism test (same seed → identical trial metrics).
 
 ### Phase 10 — Search-space inference, walk-forward, factor regressions
@@ -839,3 +839,10 @@ publishing any raw or derived market/fundamental data.
   50% in a day, none corroborable locally; DF 2013-05-24 is suspect (possible unadjusted distribution);
   BBBY-202305 has a price gap treated as a halt in S09-EW. Nothing was tuned or removed. All corrected
   results are now known: Phases 9 and 10 must not tune anything to them. Left: Phases 9-11.
+- 2026-12-11 — Phase 9 done (commit `eb79591` for the code; results and report in the next commit). Run
+  `robustness-v3`, report `ROBUSTNESS.md`: 45 strategy-universe sets of 1,000 random portfolios, 0 failed
+  runs, base runs equal the committed results. The existing engines were fast enough (about 25 ms per
+  sleeve), so no second engine. Deviations: new module `validation/robustness_audit.py` (the API still calls
+  `validation.robustness`); S11 has no frequency or phase scenarios. For Phase 11: `summary.json` holds the
+  bootstrap and random-portfolio inputs of the refutation condition (met on U_PIT by S01, S03, S05, S09, S10,
+  S11 through the percentile branch) and the scenario share of the robustness score. Left: Phases 10-11.
