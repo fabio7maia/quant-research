@@ -1,0 +1,219 @@
+{
+ "status": "partial_market_only",
+ "dataset": "market34-v2",
+ "note": "Benchmarks and market-only structural checkpoints. No stock strategy was run: SEC fundamentals were not acquired. Data is reconstructed, not the lost original. The benchmark runs come from backtesting.benchmark, which records no git commit.",
+ "benchmarks": {
+  "R": {
+   "run_file": "data/runs/bench-market34-v2/R.json",
+   "run_sha256": "06122a44662d308de403aa99e140784fbf8f1b6ece919f9545647c29ad7a2b03",
+   "start": "2013-01-01",
+   "end": "2025-12-31",
+   "raw_manifest_sha256": "310173c3fde398265f7cb7230238a51c76912991f358e05fc300260844ca304e",
+   "normalized_manifest_sha256": "502380ba049ae8b3d059d96ccc25fca80e8fd36810aaf273561f97b0a09fa380",
+   "metrics": {
+    "SPY": {
+     "final_nav": 58420.56565586764,
+     "cagr_pct": 14.549857122815958,
+     "total_return_pct": 484.2056565586764,
+     "max_drawdown_pct": -33.71727036119299,
+     "sharpe": 0.8888437843761358,
+     "sessions": 3270
+    },
+    "QQQ": {
+     "final_nav": 101880.23516308275,
+     "cagr_pct": 19.55896392850689,
+     "total_return_pct": 918.8023516308275,
+     "max_drawdown_pct": -35.118721469005884,
+     "sharpe": 0.9632685866774154,
+     "sessions": 3270
+    }
+   }
+  },
+  "Y26N": {
+   "run_file": "data/runs/bench-market34-v2/Y26N.json",
+   "run_sha256": "71b154b3966ef90429ea59660ffe04e9a7febfba721ab02b774bbdc77e22db5f",
+   "start": "2026-01-01",
+   "end": "2026-11-30",
+   "raw_manifest_sha256": "310173c3fde398265f7cb7230238a51c76912991f358e05fc300260844ca304e",
+   "normalized_manifest_sha256": "502380ba049ae8b3d059d96ccc25fca80e8fd36810aaf273561f97b0a09fa380",
+   "metrics": {
+    "SPY": {
+     "final_nav": 10801.205728203673,
+     "cagr_pct": 8.849014877543905,
+     "total_return_pct": 8.012057282036732,
+     "max_drawdown_pct": -11.459526655375551,
+     "sharpe": 0.6248449065445956,
+     "sessions": 229
+    },
+    "QQQ": {
+     "final_nav": 10760.228700437568,
+     "cagr_pct": 8.394799060350678,
+     "total_return_pct": 7.602287004375685,
+     "max_drawdown_pct": -19.904953042554364,
+     "sharpe": 0.45327598386801304,
+     "sessions": 229
+    }
+   }
+  },
+  "Y26R": {
+   "run_file": "data/runs/bench-market34-v2/Y26R.json",
+   "run_sha256": "3e965ccb5dcde04e22b5df1cc0988ce57dfcf134aa92959f95fed9a916d3a2b4",
+   "start": "2026-01-01",
+   "end": "2026-12-09",
+   "raw_manifest_sha256": "310173c3fde398265f7cb7230238a51c76912991f358e05fc300260844ca304e",
+   "normalized_manifest_sha256": "502380ba049ae8b3d059d96ccc25fca80e8fd36810aaf273561f97b0a09fa380",
+   "metrics": {
+    "SPY": {
+     "final_nav": 10680.802862589182,
+     "cagr_pct": 7.30946942093873,
+     "total_return_pct": 6.808028625891827,
+     "max_drawdown_pct": -11.459526655375551,
+     "sharpe": 0.5334384377305003,
+     "sessions": 236
+    },
+    "QQQ": {
+     "final_nav": 10687.310893471773,
+     "cagr_pct": 7.379506658227708,
+     "total_return_pct": 6.873108934717731,
+     "max_drawdown_pct": -19.904953042554364,
+     "sharpe": 0.41375417942156983,
+     "sessions": 236
+    }
+   }
+  }
+ },
+ "structural_run_sha256": "252b7f8a4f102a94080591f4e57473b305f582c9cbcd21321b13d2893804654d",
+ "structural": [
+  {
+   "item": "monthly_signals",
+   "reference": 167.0,
+   "status": "not_computed"
+  },
+  {
+   "item": "eligible_min",
+   "reference": 15.0,
+   "status": "not_computed"
+  },
+  {
+   "item": "eligible_max",
+   "reference": 27.0,
+   "status": "not_computed"
+  },
+  {
+   "item": "eligible_mean",
+   "reference": 21.75,
+   "status": "not_computed"
+  },
+  {
+   "item": "yahoo_sessions",
+   "reference": 4505.0,
+   "actual": 4505,
+   "status": "pass"
+  },
+  {
+   "item": "yahoo_sessions_dg",
+   "reference": 4286.0,
+   "actual": 4286,
+   "status": "pass"
+  },
+  {
+   "item": "quarterly_evaluations",
+   "reference": 56.0,
+   "status": "not_computed"
+  },
+  {
+   "item": "quarterly_evaluations_2013_2025",
+   "reference": 52.0,
+   "status": "not_computed"
+  },
+  {
+   "item": "eligible_mean_quarterly",
+   "reference": 21.7,
+   "status": "not_computed"
+  },
+  {
+   "item": "ff5_count Cnsmr",
+   "reference": 11.0,
+   "actual": 11,
+   "status": "pass"
+  },
+  {
+   "item": "ff5_count Other",
+   "reference": 8.0,
+   "actual": 8,
+   "status": "pass"
+  },
+  {
+   "item": "ff5_count Manuf",
+   "reference": 6.0,
+   "actual": 6,
+   "status": "pass"
+  },
+  {
+   "item": "ff5_count HiTec",
+   "reference": 6.0,
+   "actual": 6,
+   "status": "pass"
+  },
+  {
+   "item": "ff5_count Hlth",
+   "reference": 3.0,
+   "actual": 3,
+   "status": "pass"
+  },
+  {
+   "item": "ff12_count BusEq",
+   "reference": 6.0,
+   "actual": 6,
+   "status": "pass"
+  },
+  {
+   "item": "ff12_count NoDur",
+   "reference": 6.0,
+   "actual": 6,
+   "status": "pass"
+  },
+  {
+   "item": "ff12_count Shops",
+   "reference": 5.0,
+   "actual": 5,
+   "status": "pass"
+  },
+  {
+   "item": "ff12_count Other",
+   "reference": 4.0,
+   "actual": 4,
+   "status": "pass"
+  },
+  {
+   "item": "ff12_count Money",
+   "reference": 4.0,
+   "actual": 4,
+   "status": "pass"
+  },
+  {
+   "item": "ff12_count Utils",
+   "reference": 3.0,
+   "actual": 3,
+   "status": "pass"
+  },
+  {
+   "item": "ff12_count Hlth",
+   "reference": 3.0,
+   "actual": 3,
+   "status": "pass"
+  },
+  {
+   "item": "ff12_count Manuf",
+   "reference": 2.0,
+   "actual": 2,
+   "status": "pass"
+  },
+  {
+   "item": "ff12_count Enrgy",
+   "reference": 1.0,
+   "actual": 1,
+   "status": "pass"
+  }
+ ]
+}
