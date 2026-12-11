@@ -8,7 +8,8 @@ from backtesting import corrected, engine
 from validation import attribution as a
 
 D = [dt.date(2020, 1, 2) + dt.timedelta(days=i) for i in range(8)]
-LADDER = Path("results/independent-audit/attribution/ladder-v3.json")
+LADDERS = [p for p in (Path("results/independent-audit/attribution/ladder-v3.json"),
+                       Path("results/independent-audit/attribution/ladder-v3-d3.json")) if p.is_file()]
 
 
 def signal(scores):
@@ -99,13 +100,14 @@ class PassTests(unittest.TestCase):
         self.assertEqual(a.jaccard({(D[0], 0): {"A", "B"}}, {(D[0], 0): {"A"}, (D[1], 0): {"B"}}), (0.5, 1))
 
 
-@unittest.skipUnless(LADDER.is_file(), "ladder results not committed yet")
+@unittest.skipUnless(LADDERS, "ladder results not committed yet")
 class CommittedLadderTests(unittest.TestCase):
     def test_committed_ladder_adds_up(self):
-        ladder = json.loads(LADDER.read_text())
-        for strategy, windows in ladder["strategies"].items():
+        strategies = [(path.name, k, v) for path in LADDERS
+                      for k, v in json.loads(path.read_text())["strategies"].items()]
+        for name, strategy, windows in strategies:
             for window, r in windows.items():
-                with self.subTest(strategy=strategy, window=window):
+                with self.subTest(ladder=name, strategy=strategy, window=window):
                     for k in a.DELTAS:
                         total = r["corrected"][k] - r["legacy"][k]
                         self.assertTrue(math.isclose(r["total"][k], total, abs_tol=1e-6))

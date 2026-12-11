@@ -68,6 +68,10 @@ FIRST = dt.date(2013, 1, 1)
 # Steps that change what a signal contains; the others only change how it is traded.
 SIGNAL_STEPS = frozenset({SPIN, "A1", "A2", "A3", "A4", "A5", "A8", "A9", "A10", "A11"})
 S09_MODELS = {"S09": ("QARP4", 10), "S09-EqualWeight": ("EqualWeight", 0)}
+# Datasets of the linked identity (A10, A11). Versions share the protocol v3 rules; "v3" adds the
+# predecessor documents downloaded after the first ladder run, which used LINKED version "v2".
+LINKED = dict(pit="v3", derived="security-master-v3", facts="sec-universe-v2-r13",
+              master="coverage/dataset-v3/security_master.csv")
 SOURCES = ("validation/attribution.py", "backtesting/engine.py", "backtesting/corrected.py", "factors/engine.py",
            "strategies/ranking.py", "strategies/qarp.py", "validation/qarp_replication.py", "validation/pit_data.py")
 DEVIATIONS = [
@@ -282,8 +286,8 @@ class Ladder:
         self.indices = [i - 1 for i in range(1, len(self.days))
                         if self.days[i] >= FIRST and self.days[i - 1].month != self.days[i].month]
         pit = data_root / "pit"
-        self.sets = {"v1": Universe(pit / "sp500pit-v1"), "v2": Universe(pit / "sp500pit-v2")}
-        self.cohort_sets = {"v1": Universe(pit / "pit34-v1"), "v2": Universe(pit / "pit34-v2")}
+        self.sets = {"v1": Universe(pit / "sp500pit-v1"), "v2": Universe(pit / ("sp500pit-" + LINKED["pit"]))}
+        self.cohort_sets = {"v1": Universe(pit / "pit34-v1"), "v2": Universe(pit / ("pit34-" + LINKED["pit"]))}
         for u in (*self.sets.values(), *self.cohort_sets.values()):
             if u.pit.days != self.days:
                 raise ValueError("PIT sessions differ from the legacy calendar")
@@ -459,8 +463,8 @@ class Ladder:
 
     def check_final_signals(self):
         """The final configuration selects what PITData selects with the v3 panel."""
-        features = panel.read(Path("data/derived/panel-sp500pit-v2"), "accepted_lt_fallback")
-        pit = PITData(Path("data/pit/sp500pit-v2"), cfo_fallback=True)
+        features = panel.read(Path("data/derived/panel-sp500pit-" + LINKED["pit"]), "accepted_lt_fallback")
+        pit = PITData(Path("data/pit/sp500pit-" + LINKED["pit"]), cfo_fallback=True)
         ids = sorted(pit.prior)
         dates = 0
         for profile in ("v7", "v6"):
@@ -517,7 +521,7 @@ class S09Ladder:
             raise ValueError("S09 sessions differ from the PIT calendar")
         self.sample = self.cohort["sample"]
         self.links = {}
-        derived = data_root / "derived/security-master-v2"
+        derived = data_root / "derived" / LINKED["derived"]
         con = duckdb.connect()
         for successor, predecessor, day in con.execute(
                 "SELECT successor_cik,predecessor_cik,succession_date FROM read_parquet(?)",
@@ -527,8 +531,8 @@ class S09Ladder:
             "SELECT cik,accession,acceptance_datetime_et FROM read_parquet(?)",
             [str(derived / "acceptance.parquet")]).fetchall()}
         masters = {"v1": results_root / "coverage/security_master_v1.csv",
-                   "v2": results_root / "coverage/v3/security_master.csv"}
-        snapshots = {"v1": "sec-universe-v1", "v2": "sec-universe-v1-r13"}
+                   "v2": results_root / LINKED["master"]}
+        snapshots = {"v1": "sec-universe-v1", "v2": LINKED["facts"]}
         self.facts, self.counts = {}, collections.Counter()
         for version, path in masters.items():
             with path.open(newline="", encoding="utf-8") as f:
@@ -802,10 +806,10 @@ def run(data_root, results_root, out, report_path, commit, non_reproducible):
     diagnostic = s09_annual_filter(data_root, cohort_run, checkpoints)
     artifacts = {p.relative_to(out).as_posix(): digest(p) for p in sorted(out.rglob("*")) if p.is_file()}
     inputs = {p.as_posix(): digest(p) for p in (
-        data_root / "pit/sp500pit-v1/manifest.json", data_root / "pit/sp500pit-v2/manifest.json",
-        data_root / "pit/pit34-v1/manifest.json", data_root / "pit/pit34-v2/manifest.json",
-        data_root / "derived/security-master-v2/acceptance.parquet",
-        data_root / "derived/security-master-v2/successor_links.parquet",
+        data_root / "pit/sp500pit-v1/manifest.json", data_root / "pit" / ("sp500pit-" + LINKED["pit"]) / "manifest.json",
+        data_root / "pit/pit34-v1/manifest.json", data_root / "pit" / ("pit34-" + LINKED["pit"]) / "manifest.json",
+        data_root / "derived" / LINKED["derived"] / "acceptance.parquet",
+        data_root / "derived" / LINKED["derived"] / "successor_links.parquet",
         data_root / "runs/legacy-core34-v2/run.json", data_root / "runs/legacy-s09/cohort.json",
         results_root / "coverage/corporate_actions_u34_events.csv")}
     manifest = dict(status="completed_attribution", run_id=out.name, engine="legacy+corrected",
@@ -837,8 +841,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--data-root", type=Path, default=Path("data"))
     p.add_argument("--results-root", type=Path, default=Path("results/independent-audit"))
-    p.add_argument("--out", type=Path, default=Path("data/runs/attribution-v3"))
-    p.add_argument("--report", type=Path, default=Path("results/independent-audit/attribution/ladder-v3.json"))
+    p.add_argument("--out", type=Path, default=Path("data/runs/attribution-v3-d3"))
+    p.add_argument("--report", type=Path, default=Path("results/independent-audit/attribution/ladder-v3-d3.json"))
     p.add_argument("--allow-dirty", action="store_true")
     a = p.parse_args()
     commit, dirty = git_state()
