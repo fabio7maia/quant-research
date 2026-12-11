@@ -1,0 +1,149 @@
+{
+  "universe": {
+    "start": "2013-01-02",
+    "end": "2026-12-09",
+    "labels": 781
+  },
+  "status": {
+    "ambiguous": 13,
+    "unmapped": 1,
+    "verified_auto": 725,
+    "verified_manual": 42
+  },
+  "method": {
+    "current_ticker": 594,
+    "manual_override": 42,
+    "name_match": 126,
+    "xbrl_instance_prefix": 5
+  },
+  "reasons": {
+    "no_independent_name": 3,
+    "no_periodic_report_in_membership": 11
+  },
+  "verified_label_share": 0.9820742637644047,
+  "verified_member_session_share": 0.9990721775618775,
+  "priced_member_session_share": 0.9999325940963757,
+  "unverified": [
+    {
+      "label": "AIRC",
+      "status": "unmapped",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "AMTM",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "ARNC-202308",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "FCPT",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "FRC",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "FTRE",
+      "status": "ambiguous",
+      "reason": "no_independent_name"
+    },
+    {
+      "label": "MBC",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "OKTA",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "RKT",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "SBNY",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "SN",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "SOLS",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "TWLO",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    },
+    {
+      "label": "VYLR",
+      "status": "ambiguous",
+      "reason": "no_periodic_report_in_membership"
+    }
+  ],
+  "acceptance": {
+    "periodic_accessions": 43653,
+    "with_acceptance_time": 43652,
+    "share": 0.9999770920669828,
+    "required_share": 0.95
+  },
+  "acceptance_cross_check": {
+    "matched": 43896,
+    "agree_as_utc": 43892,
+    "agree_as_new_york": 0,
+    "share_as_utc": 0.9999088755239658,
+    "share_as_new_york": 0.0
+  },
+  "sectors": {
+    "fsds_quarters": 71,
+    "fsds_unavailable_quarters": [
+      "2026q4"
+    ],
+    "ciks_with_history": 758,
+    "ciks_current_sic_fallback": 1,
+    "ciks_without_sic": 0
+  },
+  "successor_pairs": {
+    "comparatives_do_not_match": 3,
+    "linked": 24
+  },
+  "successor_pairs_sha256": "7e30d8d07e232d3e592f44951e7c58382ee9b7368c8364b5bb5d5b6a2f266c3e",
+  "mapped_ciks": 759,
+  "inputs": {
+    "fsds": {
+      "snapshot": "fsds-v1",
+      "manifest_sha256": "6d28765a697ae01af5e978baac6ab92a83a7ca9c410cf9ba530637d47033db6a"
+    },
+    "names": {
+      "snapshot": "names-v1",
+      "manifest_sha256": "d1bee7002adf817b26fa7b1e997c2d4675297af4f9b42727125016b48634037b"
+    },
+    "sec-index": {
+      "snapshot": "sec-index-v1",
+      "manifest_sha256": "d5a45b1e07ee7bd9ed1dbcf61fed234b1391c5fe6a95ebc5cc29de9aec9797d0"
+    },
+    "sec-submissions": {
+      "snapshot": "sec-submissions-v2",
+      "manifest_sha256": "98ef3735a2968cb651988d0796a4560809efe1246a9a72a39bc3a1a0b67be1ee"
+    },
+    "sec-universe": {
+      "snapshot": "sec-universe-v2",
+      "manifest_sha256": "6686b762450a99b849f8d90c297a92d7320bc38c9e2052f575063ea43e943854"
+    }
+  },
+  "overrides_sha256": "9f19939e1f1242d669c9a26f11341159a7be97229a08ec701c0cc6cf6cf8bb56"
+}
