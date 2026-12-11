@@ -9,6 +9,9 @@ Historical results are reported checkpoints, not freshly reproduced results. Ori
 | sec-facts | https://data.sec.gov/api/xbrl/companyfacts/ | filing-date-aware fundamentals |
 | sec-tickers | https://www.sec.gov/files/company_tickers.json | current ticker/CIK mapping; survival bias |
 | sec-submissions | https://data.sec.gov/submissions/ | SIC and company identity; current SIC not historical |
+| sec-fsds | https://www.sec.gov/files/dera/data/financial-statement-data-sets/ | `sub.txt`: SIC and acceptance time of each XBRL filing |
+| sec-cik-lookup | https://www.sec.gov/Archives/edgar/cik-lookup-data.txt | issuer name to CIK, for departed issuers |
+| sp500-names | https://github.com/Johnbrick123/sp500-data/releases/tag/data | wiki_changes.csv, perma_names_report.txt: issuer names used to verify mappings |
 | yahoo-chart | https://query1.finance.yahoo.com/v8/finance/chart/ | daily adjusted closes, raw close, split events; benchmark SPY/QQQ |
 | french-library | https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html | monthly factor portfolios and SIC industry mapping |
 | alpaca | https://docs.alpaca.markets/docs/historical-stock-data-1 | 15-minute SIP bars, NVDA, QQQ, SMH; restricted |

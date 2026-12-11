@@ -34,3 +34,27 @@ python -m ingestion.core --snapshot market34-v2 --profile market --end-exclusive
 python -m ingestion.core --snapshot core34-v2 --profile core --seed-market market34-v2 --end-exclusive 2026-12-10 --accept-source-terms
 python -m ingestion.source_manifest --snapshot core34-v2 --out results/independent-audit/sources/core34-v2.json
 ```
+
+## SEC universe downloads (audit Phases 4 and 5)
+
+One resumable command makes every SEC download of the security master and of the universe
+fundamentals:
+
+```sh
+SEC_USER_AGENT="<research name> <e-mail>" .venv/bin/python -m ingestion.sec_run --accept-source-terms
+```
+
+It needs the local snapshots `sp500-v1`, `names-v1` and, to reuse the 34 companyfacts files,
+`core34-v2`. It writes `sec-index-v1` (tickers and CIK name list), `fsds-v1` (`sub.txt` of every
+Financial Statement Data Sets quarter; the zips are deleted), `sec-submissions-v1` and
+`sec-universe-v1` (companyfacts). Allow about 7 GB of transfer, 1 GB of disk and 30-90 minutes.
+Running it again requests only what is missing; a missing document (404) is recorded in the
+manifest as unavailable. Afterwards, with no network:
+
+```sh
+.venv/bin/python -m ingestion.security_master
+```
+
+writes `data/derived/security-master-v1/` (acceptance times, sector events) and the name-by-name
+coverage in `results/independent-audit/coverage/`. Mapping overrides go in
+`datasets/security_master_overrides.csv` and need an EDGAR evidence URL.
