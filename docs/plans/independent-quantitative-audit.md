@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** The user runs the SEC acquisition of `core34-v2` in their own shell (command in the Log of 2026-12-11, Phases 2-3); then normalise, validate, write its source manifest, and run Phase 3.
+- **Next step:** Start Phase 4 (security master, acceptance times, historical SIC); the SEC downloads it needs must be run by the user in their own shell.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -285,9 +285,9 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 |---|---|---|---|
 | 0 — Plan | Done | (orchestrator commit on `develop`) | this file |
 | 1 — Protocol freeze and audit findings | Done | `af414be`, `a55c0fc`, `44531cc`, `e395b82` | no data, no results; protocol v1 frozen |
-| 2 — Acquisition v2 and common34/sp500 snapshots | Blocked | `c6e3e26`, `0d94e58` (partial) | code, `sp500-v1`, `market34-v2` done; no SEC data |
-| 3 — Legacy replication on common34 | Blocked | `7a9502b`, `a498802` (partial) | code tested on synthetic data; needs `core34-v2` |
-| 4 — Security master, acceptance times, historical SIC | Pending | — | |
+| 2 — Acquisition v2 and common34/sp500 snapshots | Done | `c6e3e26`, `0d94e58`, `10f9338`, `b7e1af5` | `sp500-v1`, `market34-v2`, `core34-v2`, END 2026-12-09 |
+| 3 — Legacy replication on common34 | Done | `7a9502b`, `a498802`, `6299a98`, `89e1401` | S01-S08, S10, S11 and controls reproduced; S09 is Phase 6 |
+| 4 — Security master, acceptance times, historical SIC | Next | — | |
 | 5 — Universe SEC facts, PIT dataset, feature panel | Pending | — | |
 | 6 — S09 QARP4 legacy replication | Pending | — | |
 | 7 — Attribution ladder legacy → corrected | Pending | — | |
@@ -364,11 +364,11 @@ criterion is validated.
   aborts below floor (monkeypatched `disk_usage`); tag allowlist drops others with counts; missing
   `--end-exclusive` is an argparse error.
 - Exit criteria:
-  - [ ] Real SEC companyfacts + submissions for all 34 acquired with the runtime UA; Yahoo and sp500-data through END.
-        (Yahoo and sp500-data through END done; SEC not acquired.)
-  - [ ] `core34-v2` validation `passed` or `passed_with_warnings` with 0 errors; END recorded.
-  - [ ] Source manifests committed; no e-mail/UA anywhere in Git (test passes).
-  - [ ] Disk free >= 5 GiB after the phase (reported number).
+  - [x] Real SEC companyfacts + submissions for all 34 acquired with the runtime UA; Yahoo and sp500-data through END.
+        (SEC acquired by the user in their own shell.)
+  - [x] `core34-v2` validation `passed` or `passed_with_warnings` with 0 errors; END recorded (2026-12-09).
+  - [x] Source manifests committed; no e-mail/UA anywhere in Git (test passes).
+  - [x] Disk free >= 5 GiB after the phase (11 GiB).
 - Validation: standard commands + the acquisition commands actually run (recorded in the commit message body and the Log).
 - Block handling: if SEC returns 403 with the runtime UA, stop, record the response status and time,
   mark Phase 2 `Blocked`, and continue with Phases 4 (non-SEC parts) only; never retry with another UA.
@@ -400,10 +400,12 @@ criterion is validated.
   compare handles every checkpoint kind. Real-data regression lives in the committed aggregate (run_id
   + run.json sha256), not in unit tests, because data stays local.
 - Exit criteria:
-  - [ ] Every legacy strategy has a parity row for R (no `not_run`) with status and deltas.
-  - [ ] Structural checkpoints table with pass/fail per item.
-  - [ ] Interpretation-variant table for every divergence; legacy status per strategy.
-  - [ ] LEGACY_REPLICATION.md states clearly that the data is reconstructed, not the lost original.
+  - [x] Every legacy strategy has a parity row for R (no `not_run`) with status and deltas.
+        (S09 is listed as `not_run`: it is Phase 6.)
+  - [x] Structural checkpoints table with pass/fail per item (23 of 23 pass).
+  - [x] Interpretation-variant table for every divergence; legacy status per strategy. (No divergence;
+        V1-V10 reported for every strategy as sensitivity.)
+  - [x] LEGACY_REPLICATION.md states clearly that the data is reconstructed, not the lost original.
 - Validation: standard commands; `.venv/bin/python -m backtesting.run --dataset core34-v2 --strategy all --periods protocol --out data/runs/legacy-core34-v2`; `.venv/bin/python -m validation.parity --run data/runs/legacy-core34-v2/run.json --out data/runs/legacy-core34-v2/comparison.json`.
 
 ### Phase 4 — Security master, acceptance times, historical SIC
@@ -724,3 +726,19 @@ publishing any raw or derived market/fundamental data.
     (the plan named `data/runs/.../comparison.json`); it lists checkpoint
     rows it cannot compute (PO2-PO4 until Phase 10, QARP until Phase 6, labels outside S01-S11) as
     `not_computed` with the reason. `pnpm typecheck`, `test` and `build` run zero tasks.
+- 2026-12-11 — Phases 2-3 done. The user acquired `core34-v2` (END 2026-12-09) in their own shell; no
+  SEC request was made by the agent.
+  - Validation first failed on 2 real facts dated after their filing (McCormick cash, NRG shares:
+    filer context typos). The rule was not changed: normalisation 1.2 keeps such facts in
+    `sec_quarantined_facts`, validation reports them and fails if anything else is there. No legacy
+    feature changes. The failed report stays in `data/validation/core34-v2.failed-normalize-1.1.json`.
+  - Run `legacy-core34-v2` (commit `6299a98`), run.json sha256
+    `c8d88b26435a64b8b5d41680222e01cbce6c50b33f761c84cfb772a6cee52db5`: S01-S08, S10, S11, SPY, QQQ
+    and EqualWeight reproduced; 517 checkpoint rows within tolerance, 0 divergent; 23/23 structural
+    items pass; no parity bug fix; legacy engine unchanged.
+  - Deviations: variants V1-V10 were run for all strategies (`--all-variants`), although the protocol
+    only asks for divergent ones (none); the parity aggregate gained `window_results`.
+  - Validation: 69 Python tests pass; `pnpm check` passes (6 files); `pnpm typecheck`, `test` and
+    `build` exit 0 and run zero tasks.
+  - Left: Phases 4-11. Phase 4 needs new SEC downloads (submissions pages, FSDS, cik-lookup), which
+    again require the user's shell.
