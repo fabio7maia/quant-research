@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** fd-11 (avaliação) e decisão GO/HOLD/STOP
+- **Next step:** fd-15 (relatório final, STOP)
 - **Spec:** missão "Phase 2: Factor Discovery & Sustainable Alpha" (resumo abaixo); decisões confirmadas com o utilizador (abaixo).
 
 ## Missão (condensada)
@@ -502,11 +502,11 @@ A priori, com a potência estatística disponível, STOP ou HOLD são mais prov�
 | fd-08 Painel e cobertura | Done | — | U_EVAL com 13 fatores, 275 nomes em média; C1 em U_OWN |
 | fd-09 Motor de avaliação | Done | — | PR #19; só a parte anterior à decisão |
 | fd-10 Congelamento | Done | — | protocolo ccbf5900, congelado antes de qualquer resultado |
-| fd-11 Fatores | Next | — |  |
-| fd-12 Isolamento | Pending | — | |
-| fd-13 Carteiras | Pending | — | |
-| fd-14 Estatística | Pending | — | |
-| fd-15 Prospetivo e final | Pending | — | |
+| fd-11 Fatores | Done | — | decisão STOP; nenhum fator promovido; indício só no A2 |
+| fd-12 Isolamento | Blocked | — | STOP |
+| fd-13 Carteiras | Blocked | — | STOP |
+| fd-14 Estatística | Blocked | — | STOP |
+| fd-15 Prospetivo e final | Next | — | sem hipóteses prospetivas |
 
 ## Orçamento de disco (livre hoje: 9,9 GB; piso: 5 GiB)
 
