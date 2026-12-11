@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** fd-01 — CI dos testes Python (`research/fd-01-ci`)
+- **Next step:** fd-02 e fd-03; depois fd-04 e fd-05
 - **Spec:** missão "Phase 2: Factor Discovery & Sustainable Alpha" (resumo abaixo); decisões confirmadas com o utilizador (abaixo).
 
 ## Missão (condensada)
@@ -489,13 +489,13 @@ A priori, com a potência estatística disponível, STOP ou HOLD são mais prov�
 
 | Fase | Estado | Commit | Notas |
 |---|---|---|---|
-| fd-00 Plano | In progress | — | sessão principal |
-| fd-01 CI | Next | — | |
-| fd-02 Prospetivo v2 da auditoria | Pending | — | |
-| fd-03 Varrimento de integridade | Pending | — | |
+| fd-00 Plano | Done | d38a86e, 79ba3ac | PR #10 |
+| fd-01 CI | Done | 8ca4d1a | PR #11; CI verde no GitHub, 177 testes, 1 saltado |
+| fd-02 Prospetivo v2 da auditoria | In progress | — |  |
+| fd-03 Varrimento de integridade | In progress | — |  |
 | fd-04 Comando SEC | Pending | — | o utilizador corre |
 | fd-05 Evidência externa | Pending | — | não espera pela SEC |
-| fd-06 Literatura | Pending | — | paralela a fd-01..05 |
+| fd-06 Literatura | Done | — | 14 fatores primários mantidos |
 | fd-07 Datasets v4/HIST | Pending | — | depende de fd-05 |
 | fd-08 Painel e cobertura | Pending | — | |
 | fd-09 Motor de avaliação | Pending | — | só sintético |
