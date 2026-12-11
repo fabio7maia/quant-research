@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from tests import pit_fixture as fixture
+from validation.pit_coverage import report, summarise
 from validation.pit_data import FALLBACK, PITData
 
 D = dt.date
@@ -26,6 +27,16 @@ class CoverageRecords(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             data = PITData(fixture.write(Path(tmp) / "pit", days, tables))
             signals = data.signals(names, D(2020, 6, 1), D(2020, 6, 30))
+            summary, dates, rows = report(data, signals, data.signals(names, D(2020, 6, 1), D(2020, 6, 30), profile="v6"),
+                                          {t: ("", "x") for t in names},
+                                          dict(settlements=[], facts_without_acceptance_time_by_label={}))
+        self.assertEqual(summary["all_signals"]["covered_share"], 0.5)
+        self.assertEqual(summary["uncovered_member_dates_by_first_reason"],
+                         {"no_verified_cik": 1, "no_prior_10k": 0, "no_price_window": 1})
+        by_name = {r["label"]: r for r in rows}
+        self.assertEqual(set(by_name), set(names))  # nothing dropped
+        self.assertEqual((by_name["DUP"]["member_dates"], by_name["DUP"]["duplicate_class_dates"]), (0, 1))
+        self.assertEqual(summarise([(0, 0, 0, 0)])["covered_share"], None)
         (signal,) = signals.values()
         self.assertEqual(signal["status"], {
             "GOOD": "missing:Profitability+ROIC+CashQuality+CFOGrowth+RevenueGrowth",
