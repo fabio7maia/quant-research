@@ -1,0 +1,212 @@
+{
+ "status": "frozen_for_possible_prospective_observation",
+ "frozen_on": "2026-12-11",
+ "code_commit": "68581e0f579f3be551cec246b40d78908e55f4ea",
+ "protocol": {
+  "file": "results/independent-audit/frozen/protocol-v3.json",
+  "sha256": "d7f550bac6415ad9c2fb4122f973e12c2bdec0f19e22fafb634206b66acb01b1"
+ },
+ "code_files": {
+  "factors/engine.py": "59532cf298f95dfb10e847382b1cfc6d325287f1d8f7a22b7b2db321735a84fb",
+  "factors/panel.py": "623f8a23c07f7c1d387ad2007324b0e249f1e9fd11068e4e88ab33322bcaec13",
+  "strategies/ranking.py": "a193ec436f0be5801e9dcca42920da5e7e80d4ed5e33445acb030444071ff87a",
+  "strategies/qarp.py": "762a29f08bcae7d8a25aabad8eff8a1e71107a57869200f479863f3f59735c35",
+  "backtesting/engine.py": "f109209829c0e9927969855a0940ba26cabe8216a0df9d3c7466bf23fa93dd2a",
+  "backtesting/corrected.py": "077c3c4abd154a1eb2eb94c1938bc601d8bc4c7047f277335c762d9f621c937b",
+  "validation/pit_data.py": "d07caa70efe9cbd4f3f47f2b82addf7044cd4f2978a93cafeb02d7f77fd8b7aa",
+  "validation/pit_build.py": "77b0c247afa39cc257ad0db2288cba81e9825f4d2167661ccc5ddb1094ab7e6f"
+ },
+ "data_seen_until": "2026-12-09",
+ "first_prospective_signal": "last session of 2026, executed on the first session of January 2027",
+ "strategies": {
+  "S01": {
+   "score": "CFOGrowth",
+   "allocation": "PO5",
+   "positions": 5,
+   "frequency_months": 6,
+   "rebalance_months": [
+    1,
+    7
+   ],
+   "eligibility_profile": "v7",
+   "universe": "U34"
+  },
+  "S02": {
+   "score": "CFOBlend",
+   "allocation": "PO5",
+   "positions": 5,
+   "frequency_months": 6,
+   "rebalance_months": [
+    1,
+    7
+   ],
+   "eligibility_profile": "v7",
+   "universe": "U34"
+  },
+  "S03": {
+   "score": "CFOGrowth",
+   "allocation": "PO5",
+   "positions": 5,
+   "frequency_months": 3,
+   "rebalance_months": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "eligibility_profile": "v7",
+   "universe": "U34"
+  },
+  "S04": {
+   "type": "ensemble",
+   "name": "E3",
+   "sleeves": [
+    "S01",
+    "S06",
+    "S07",
+    "S10"
+   ],
+   "sleeve_weight": 0.25,
+   "rules": "autonomous sleeves, drift, no netting, fees per sleeve",
+   "eligibility_profile": "v7",
+   "universe": "U34"
+  },
+  "S05": {
+   "score": "Consensus",
+   "allocation": "PO1",
+   "positions": 5,
+   "frequency_months": 3,
+   "rebalance_months": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "eligibility_profile": "v7",
+   "universe": "U34",
+   "name": "E2: votes of CFOGrowth, CFOBlend, Profitability, EqualFactors plus 0.5 mean percentile"
+  },
+  "S06": {
+   "score": "CFOBlend",
+   "allocation": "PO1",
+   "positions": 5,
+   "frequency_months": 3,
+   "rebalance_months": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "eligibility_profile": "v7",
+   "universe": "U34"
+  },
+  "S07": {
+   "score": "Profitability",
+   "allocation": "PO1",
+   "positions": 5,
+   "frequency_months": 3,
+   "rebalance_months": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "eligibility_profile": "v7",
+   "universe": "U34"
+  },
+  "S08": {
+   "score": "CashQuality",
+   "allocation": "PO1",
+   "positions": 5,
+   "frequency_months": 3,
+   "rebalance_months": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "eligibility_profile": "v6",
+   "universe": "U34"
+  },
+  "S09": {
+   "type": "qarp",
+   "name": "QARP4",
+   "implemented_in": "phase-6",
+   "weights": {
+    "ROIC": 0.4,
+    "EarningsYield": 0.3,
+    "Growth": 0.3
+   },
+   "positions": 10,
+   "frequency_months": 3,
+   "rebalance_months": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "percentiles": "ordinal, R = i/(N-1), ticker tie-break",
+   "eligibility_profile": "QARP family rules",
+   "universe": "U150",
+   "prices": "sp500-data prices.parquet rows with source yahoo"
+  },
+  "S10": {
+   "score": "EqualFactors",
+   "allocation": "PO6",
+   "positions": 5,
+   "frequency_months": 3,
+   "rebalance_months": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "eligibility_profile": "v7",
+   "universe": "U34"
+  },
+  "S11": {
+   "type": "ensemble",
+   "name": "E4",
+   "base": "S01",
+   "sleeves": 6,
+   "sleeve_weight": "1/6",
+   "phases": [
+    "Jan/Jul",
+    "Feb/Aug",
+    "Mar/Sep",
+    "Apr/Oct",
+    "May/Nov",
+    "Jun/Dec"
+   ],
+   "rules": "all sleeves enter in January, then follow their own months; no transfers",
+   "eligibility_profile": "v7",
+   "universe": "U34"
+  }
+ },
+ "controls": {
+  "SPY": {
+   "score": "SPY",
+   "allocation": "PO1",
+   "positions": 1,
+   "frequency_months": 3,
+   "rules": "buy and hold with initial fee"
+  },
+  "QQQ": {
+   "score": "QQQ",
+   "allocation": "PO1",
+   "positions": 1,
+   "frequency_months": 3,
+   "rules": "buy and hold with initial fee"
+  },
+  "EqualWeight": {
+   "score": "Universe",
+   "allocation": "PO1",
+   "positions": 0,
+   "frequency_months": 3,
+   "rules": "all eligible names, same calendar as the compared strategy (quarterly by default)"
+  }
+ },
+ "rules": "corrected_rules of protocol v3, universe U_PIT, fee 0.001; no rule or parameter may change",
+ "evaluation": "verdict rules of protocol v3 applied only to sessions after the first prospective signal; not before 3 years of observations; all eleven strategies are recorded, none is dropped",
+ "scope": "Record only. It authorises no deployment, integration, paper trading or order."
+}

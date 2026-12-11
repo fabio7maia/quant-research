@@ -1,0 +1,730 @@
+{
+ "status": "audit_final_summary",
+ "protocol_sha256": "d7f550bac6415ad9c2fb4122f973e12c2bdec0f19e22fafb634206b66acb01b1",
+ "end": "2026-12-09",
+ "score_universe": "U_PIT",
+ "note": "Scores are the frozen rubric applied by code. They are not probabilities of success. Nothing here validates a strategy or is investment advice.",
+ "strategies": {
+  "S01": {
+   "name": "CFOGrowth, 5 nomes, semestral",
+   "legacy_status": "reproduced",
+   "corrected_status": "refuted",
+   "final_verdict": "refutada na versão corrigida",
+   "recommendation": "abandon",
+   "excess_ew_pp": {
+    "U_PIT": -1.649,
+    "U_PIT_at_025_fee": -2.029,
+    "U_UNSEEN": -2.174423067525799
+   },
+   "economically_relevant": false,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 26.0,
+    "reproducibility": 99.7,
+    "risk": 17.7,
+    "research_potential": 23.8
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -15,
+    "robustness": {
+     "share_scenarios_positive": 0.2,
+     "scenarios": 20,
+     "random_cagr_percentile": 0.432,
+     "positive_subperiods": 1,
+     "positive_without_top5": 0
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -51.92243618863125,
+    "mean_max_weight_pct": 23.52649922235568,
+    "worst_rolling_12m_excess_spy_pp": -45.15299,
+    "economic_rationale": 40,
+    "economic_rationale_reason": "crescimento do CFO: sinal de crescimento, suporte económico fraco a moderado"
+   },
+   "robustness_sensitivity": {
+    "U34": 87.4,
+    "U_UNSEEN": 19.9
+   }
+  },
+  "S02": {
+   "name": "CFOBlend, 5 nomes, semestral",
+   "legacy_status": "reproduced",
+   "corrected_status": "inconclusive",
+   "final_verdict": "reproduzida; inconclusiva na versão corrigida",
+   "recommendation": "keep",
+   "excess_ew_pp": {
+    "U_PIT": 8.193,
+    "U_PIT_at_025_fee": 7.695,
+    "U_UNSEEN": 6.469754392859484
+   },
+   "economically_relevant": true,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 88.7,
+    "reproducibility": 99.7,
+    "risk": 22.9,
+    "research_potential": 63.1
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -15,
+    "robustness": {
+     "share_scenarios_positive": 0.85,
+     "scenarios": 20,
+     "random_cagr_percentile": 0.991,
+     "positive_subperiods": 2,
+     "positive_without_top5": 1
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -44.17960087596269,
+    "mean_max_weight_pct": 23.519068941523088,
+    "worst_rolling_12m_excess_spy_pp": -36.458771,
+    "economic_rationale": 55,
+    "economic_rationale_reason": "crescimento do CFO combinado com momentum de 12 meses, que tem literatura ampla"
+   },
+   "robustness_sensitivity": {
+    "U34": 76.7,
+    "U_UNSEEN": 82.4
+   }
+  },
+  "S03": {
+   "name": "CFOGrowth, 5 nomes, trimestral",
+   "legacy_status": "reproduced",
+   "corrected_status": "refuted",
+   "final_verdict": "refutada na versão corrigida",
+   "recommendation": "abandon",
+   "excess_ew_pp": {
+    "U_PIT": -4.028,
+    "U_PIT_at_025_fee": -4.574,
+    "U_UNSEEN": -1.0227462124486895
+   },
+   "economically_relevant": false,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 20.6,
+    "reproducibility": 99.7,
+    "risk": 15.7,
+    "research_potential": 22.2
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -15,
+    "robustness": {
+     "share_scenarios_positive": 0.2,
+     "scenarios": 20,
+     "random_cagr_percentile": 0.255,
+     "positive_subperiods": 1,
+     "positive_without_top5": 0
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -56.2347790910134,
+    "mean_max_weight_pct": 22.47199556525395,
+    "worst_rolling_12m_excess_spy_pp": -52.273361,
+    "economic_rationale": 40,
+    "economic_rationale_reason": "o mesmo sinal da S01, com mais rotação"
+   },
+   "robustness_sensitivity": {
+    "U34": 88.5,
+    "U_UNSEEN": 22.3
+   }
+  },
+  "S04": {
+   "name": "E3: quatro carteiras (S01, S06, S07, S10)",
+   "legacy_status": "reproduced",
+   "corrected_status": "inconclusive",
+   "final_verdict": "reproduzida; inconclusiva na versão corrigida",
+   "recommendation": "abandon",
+   "excess_ew_pp": {
+    "U_PIT": 0.112,
+    "U_PIT_at_025_fee": -0.316,
+    "U_UNSEEN": -2.9781388877638832
+   },
+   "economically_relevant": false,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 44.1,
+    "reproducibility": 99.7,
+    "risk": 31.7,
+    "research_potential": 46.7
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -15,
+    "robustness": {
+     "share_scenarios_positive": 0.429,
+     "scenarios": 21,
+     "random_cagr_percentile": 0.733,
+     "positive_subperiods": 1,
+     "positive_without_top5": 0
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -40.641982593266846,
+    "mean_max_weight_pct": 14.89768812918856,
+    "worst_rolling_12m_excess_spy_pp": -35.695575,
+    "economic_rationale": 45,
+    "economic_rationale_reason": "mistura de sinais correlacionados; a diversificação não acrescenta um mecanismo"
+   },
+   "robustness_sensitivity": {
+    "U34": 70.4,
+    "U_UNSEEN": 7.0
+   }
+  },
+  "S05": {
+   "name": "E2: consenso, 5 nomes, trimestral",
+   "legacy_status": "reproduced",
+   "corrected_status": "refuted",
+   "final_verdict": "refutada na versão corrigida",
+   "recommendation": "abandon",
+   "excess_ew_pp": {
+    "U_PIT": -4.328,
+    "U_PIT_at_025_fee": -4.911,
+    "U_UNSEEN": -3.037930708136006
+   },
+   "economically_relevant": false,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 12.0,
+    "reproducibility": 99.7,
+    "risk": 17.9,
+    "research_potential": 21.1
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -15,
+    "robustness": {
+     "share_scenarios_positive": 0.15,
+     "scenarios": 20,
+     "random_cagr_percentile": 0.201,
+     "positive_subperiods": 0,
+     "positive_without_top5": 0
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -53.25925547444924,
+    "mean_max_weight_pct": 22.090753886393735,
+    "worst_rolling_12m_excess_spy_pp": -32.137683,
+    "economic_rationale": 45,
+    "economic_rationale_reason": "votação entre rankings correlacionados, sem mecanismo próprio"
+   },
+   "robustness_sensitivity": {
+    "U34": 74.3,
+    "U_UNSEEN": 20.5
+   }
+  },
+  "S06": {
+   "name": "CFOBlend, 5 nomes, trimestral",
+   "legacy_status": "reproduced",
+   "corrected_status": "inconclusive",
+   "final_verdict": "reproduzida; inconclusiva na versão corrigida",
+   "recommendation": "improve",
+   "excess_ew_pp": {
+    "U_PIT": 4.93,
+    "U_PIT_at_025_fee": 4.255,
+    "U_UNSEEN": -0.05261028833625403
+   },
+   "economically_relevant": true,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 82.0,
+    "reproducibility": 99.7,
+    "risk": 20.9,
+    "research_potential": 61.1
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -15,
+    "robustness": {
+     "share_scenarios_positive": 0.95,
+     "scenarios": 20,
+     "random_cagr_percentile": 0.967,
+     "positive_subperiods": 3,
+     "positive_without_top5": 0
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -48.34350433613859,
+    "mean_max_weight_pct": 22.476495507885332,
+    "worst_rolling_12m_excess_spy_pp": -37.127757,
+    "economic_rationale": 55,
+    "economic_rationale_reason": "o mesmo sinal da S02, sem limite setorial"
+   },
+   "robustness_sensitivity": {
+    "U34": 74.3,
+    "U_UNSEEN": 48.0
+   }
+  },
+  "S07": {
+   "name": "Rentabilidade, 5 nomes, trimestral",
+   "legacy_status": "reproduced",
+   "corrected_status": "inconclusive",
+   "final_verdict": "reproduzida; inconclusiva na versão corrigida",
+   "recommendation": "abandon",
+   "excess_ew_pp": {
+    "U_PIT": 1.3,
+    "U_PIT_at_025_fee": 1.127,
+    "U_UNSEEN": -3.4046582839140527
+   },
+   "economically_relevant": false,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 57.2,
+    "reproducibility": 99.7,
+    "risk": 30.5,
+    "research_potential": 58.2
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -15,
+    "robustness": {
+     "share_scenarios_positive": 0.6,
+     "scenarios": 20,
+     "random_cagr_percentile": 0.775,
+     "positive_subperiods": 2,
+     "positive_without_top5": 0
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -34.823886635739086,
+    "mean_max_weight_pct": 21.774839272204634,
+    "worst_rolling_12m_excess_spy_pp": -34.505648,
+    "economic_rationale": 70,
+    "economic_rationale_reason": "rentabilidade: mecanismo económico bem estabelecido"
+   },
+   "robustness_sensitivity": {
+    "U34": 28.9,
+    "U_UNSEEN": 16.2
+   }
+  },
+  "S08": {
+   "name": "CashQuality, 5 nomes, trimestral",
+   "legacy_status": "reproduced",
+   "corrected_status": "inconclusive",
+   "final_verdict": "reproduzida; inconclusiva na versão corrigida",
+   "recommendation": "improve",
+   "excess_ew_pp": {
+    "U_PIT": 5.003,
+    "U_PIT_at_025_fee": 4.698,
+    "U_UNSEEN": -0.6327632658071458
+   },
+   "economically_relevant": true,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 76.1,
+    "reproducibility": 99.7,
+    "risk": 18.6,
+    "research_potential": 60.8
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -15,
+    "robustness": {
+     "share_scenarios_positive": 0.8,
+     "scenarios": 20,
+     "random_cagr_percentile": 0.969,
+     "positive_subperiods": 3,
+     "positive_without_top5": 0
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -51.57676741016732,
+    "mean_max_weight_pct": 22.724784631272964,
+    "worst_rolling_12m_excess_spy_pp": -39.912684,
+    "economic_rationale": 60,
+    "economic_rationale_reason": "qualidade dos lucros (accruals): mecanismo documentado"
+   },
+   "robustness_sensitivity": {
+    "U34": 82.3,
+    "U_UNSEEN": 28.5
+   }
+  },
+  "S09": {
+   "name": "QARP4, 10 nomes, trimestral",
+   "legacy_status": "not_reproduced",
+   "corrected_status": "refuted",
+   "final_verdict": "refutada na versão corrigida",
+   "recommendation": "abandon",
+   "excess_ew_pp": {
+    "U_PIT": -0.967,
+    "U_PIT_at_025_fee": -1.364,
+    "U_UNSEEN": -0.24282399023896062
+   },
+   "economically_relevant": false,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 22.1,
+    "reproducibility": 50.7,
+    "risk": 45.8,
+    "research_potential": 31.6
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -5,
+    "robustness": {
+     "share_scenarios_positive": 0.05,
+     "scenarios": 20,
+     "random_cagr_percentile": 0.502,
+     "positive_subperiods": 1,
+     "positive_without_top5": 0
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -31.837952293492865,
+    "mean_max_weight_pct": 11.421392956261151,
+    "worst_rolling_12m_excess_spy_pp": -24.430758,
+    "economic_rationale": 70,
+    "economic_rationale_reason": "qualidade e valor em conjunto: mecanismo económico bem estabelecido"
+   },
+   "robustness_sensitivity": {
+    "U34": 68.2,
+    "U_UNSEEN": 34.3
+   }
+  },
+  "S10": {
+   "name": "EqualFactors, 5 nomes, trimestral",
+   "legacy_status": "reproduced",
+   "corrected_status": "refuted",
+   "final_verdict": "refutada na versão corrigida",
+   "recommendation": "abandon",
+   "excess_ew_pp": {
+    "U_PIT": -8.876,
+    "U_PIT_at_025_fee": -9.226,
+    "U_UNSEEN": -7.511116692359022
+   },
+   "economically_relevant": false,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 2.5,
+    "reproducibility": 99.7,
+    "risk": 19.8,
+    "research_potential": 19.7
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -15,
+    "robustness": {
+     "share_scenarios_positive": 0.05,
+     "scenarios": 20,
+     "random_cagr_percentile": 0.016,
+     "positive_subperiods": 0,
+     "positive_without_top5": 0
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -50.513229859215514,
+    "mean_max_weight_pct": 22.065554682305336,
+    "worst_rolling_12m_excess_spy_pp": -47.054693,
+    "economic_rationale": 50,
+    "economic_rationale_reason": "média de fatores heterogéneos, sem justificação para os pesos iguais"
+   },
+   "robustness_sensitivity": {
+    "U34": 42.8,
+    "U_UNSEEN": 7.0
+   }
+  },
+  "S11": {
+   "name": "E4: seis calendários da S01",
+   "legacy_status": "reproduced",
+   "corrected_status": "refuted",
+   "final_verdict": "refutada na versão corrigida",
+   "recommendation": "abandon",
+   "excess_ew_pp": {
+    "U_PIT": -4.942,
+    "U_PIT_at_025_fee": -5.32,
+    "U_UNSEEN": -4.799570287177102
+   },
+   "economically_relevant": false,
+   "scores": {
+    "methodological_quality": 0,
+    "robustness": 4.1,
+    "reproducibility": 99.7,
+    "risk": 20.7,
+    "research_potential": 17.2
+   },
+   "score_inputs": {
+    "design_findings": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22",
+     "F27"
+    ],
+    "methodological_raw": -15,
+    "robustness": {
+     "share_scenarios_positive": 0.1,
+     "scenarios": 10,
+     "random_cagr_percentile": 0.002,
+     "positive_subperiods": 0,
+     "positive_without_top5": 0
+    },
+    "coverage_share": 0.9913,
+    "max_drawdown_pct": -50.22466315553815,
+    "mean_max_weight_pct": 21.107817576989515,
+    "worst_rolling_12m_excess_spy_pp": -39.756476,
+    "economic_rationale": 40,
+    "economic_rationale_reason": "o mesmo sinal da S01 repartido por calendários: reduz o acaso da data, não cria sinal"
+   },
+   "robustness_sensitivity": {
+    "U34": 71.1,
+    "U_UNSEEN": 0.1
+   }
+  }
+ },
+ "sources": [
+  {
+   "file": "results/independent-audit/legacy/core34-v2.json",
+   "sha256": "be1cbd08c05f71da47ca4983abfe74125649195c5a808ba9c9ef2a03de08b57b",
+   "run_id": "legacy-core34-v2",
+   "run_sha256": "c8d88b26435a64b8b5d41680222e01cbce6c50b33f761c84cfb772a6cee52db5"
+  },
+  {
+   "file": "results/independent-audit/legacy/s09.json",
+   "sha256": "1b2e0e7bd82ef71277347cb31e60c76424014fad3d95fe2ac281ca7595b6a9f6",
+   "run_id": "legacy-s09",
+   "run_sha256": "0cde9157d19b33c0ed6d96db02ccc473f1194568d6a44380be1b99aa3bf2b232"
+  },
+  {
+   "file": "results/independent-audit/attribution/ladder-v3-d3.json",
+   "sha256": "38a82f414d0f0a1270a7101597fd26376d9e63ed045ebe9efa2e047fa49fb4d4",
+   "run_id": "attribution-v3-d3",
+   "run_sha256": "76c8564deb6d4a741460c20bee49661ebda3ea69bb9699cb7a4575c5e9248d6f"
+  },
+  {
+   "file": "results/independent-audit/corrected/results.json",
+   "sha256": "a7462d67b629ebe06a678acd99e20b59469f281abaed964910f82b9580830551",
+   "run_id": "corrected-v3",
+   "run_sha256": "efe306c8ef5d9bae9a5412ccce0f60a1e236073ef963bed697f8d087e0b89482"
+  },
+  {
+   "file": "results/independent-audit/corrected/latest-2026-12-09.json",
+   "sha256": "648bdb29edb3fbf46e0b0cc055407766e6843683bd41ac6e50260381b0fb7dd0",
+   "run_id": "corrected-v3",
+   "run_sha256": "efe306c8ef5d9bae9a5412ccce0f60a1e236073ef963bed697f8d087e0b89482"
+  },
+  {
+   "file": "results/independent-audit/corrected/n_sensitivity.json",
+   "sha256": "df108c3c455c65f4e7efdbe16f834c2a2d6d76597d4725ac9980abc3bf7de2ba",
+   "run_id": "corrected-v3",
+   "run_sha256": "efe306c8ef5d9bae9a5412ccce0f60a1e236073ef963bed697f8d087e0b89482"
+  },
+  {
+   "file": "results/independent-audit/corrected/rolling_12m.json",
+   "sha256": "20504c3786c81529317fd78c526e422ac99d257669ac0da084a48b00f40a4e39",
+   "run_id": "corrected-v3",
+   "run_sha256": "efe306c8ef5d9bae9a5412ccce0f60a1e236073ef963bed697f8d087e0b89482"
+  },
+  {
+   "file": "results/independent-audit/robustness/summary.json",
+   "sha256": "e1830fdaea8a9f3effeedc6b2e3113fc5a18cd4b973778ee3790168d8dd36ba4",
+   "run_id": "robustness-v3",
+   "run_sha256": "837f850871467db6320dab89f63c35eadb156c15f1bd6ae4f12b1d9ec973d102"
+  },
+  {
+   "file": "results/independent-audit/robustness/bootstrap.json",
+   "sha256": "5461f591bbae806b15c165851a83d6524d8ab2dd45c239f3f712035e247edb70",
+   "run_id": "robustness-v3",
+   "run_sha256": "837f850871467db6320dab89f63c35eadb156c15f1bd6ae4f12b1d9ec973d102"
+  },
+  {
+   "file": "results/independent-audit/robustness/exclusion.json",
+   "sha256": "cc5f078f955f6e821f83d81894fb79fd3b3ad000b3010e3bc58460beb7a53f3a",
+   "run_id": "robustness-v3",
+   "run_sha256": "837f850871467db6320dab89f63c35eadb156c15f1bd6ae4f12b1d9ec973d102"
+  },
+  {
+   "file": "results/independent-audit/inference/multiplicity.json",
+   "sha256": "359e4ab1645350806880113d25cb092f36cc21099e81083e5afd7f46837379b0",
+   "run_id": "inference-v3",
+   "run_sha256": "1f35ad72e18abb262cc2e511ccc00d784514771b982d13b03d31d70d77c14438"
+  },
+  {
+   "file": "results/independent-audit/inference/search_space.json",
+   "sha256": "26f6bfbdb91bc7db24405a2e084596807864618206f3975ba1bf38c1c8f91640",
+   "run_id": "inference-v3",
+   "run_sha256": "1f35ad72e18abb262cc2e511ccc00d784514771b982d13b03d31d70d77c14438"
+  },
+  {
+   "file": "results/independent-audit/inference/walk_forward.json",
+   "sha256": "b4a6c84dedde94b797004a1e11bf7acd31fdb27d79500136773e92be8f65c16b",
+   "run_id": "inference-v3",
+   "run_sha256": "1f35ad72e18abb262cc2e511ccc00d784514771b982d13b03d31d70d77c14438"
+  },
+  {
+   "file": "results/independent-audit/inference/ranking.json",
+   "sha256": "3e27150a334b72c7cfe98c9974000025d371fcc86ed619f7062ba318127f9558",
+   "run_id": "inference-v3",
+   "run_sha256": "1f35ad72e18abb262cc2e511ccc00d784514771b982d13b03d31d70d77c14438"
+  },
+  {
+   "file": "results/independent-audit/inference/regressions.json",
+   "sha256": "a27927081c3192abd5438f6b2e02e62262cb5332bad217a70c8b97359db63c27",
+   "run_id": "inference-v3",
+   "run_sha256": "1f35ad72e18abb262cc2e511ccc00d784514771b982d13b03d31d70d77c14438"
+  },
+  {
+   "file": "results/independent-audit/inference/deflated_sharpe.json",
+   "sha256": "f7165029816229980f82519e7226dad4461fe595723dbcc074a29a1f725ee074",
+   "run_id": "inference-v3",
+   "run_sha256": "1f35ad72e18abb262cc2e511ccc00d784514771b982d13b03d31d70d77c14438"
+  },
+  {
+   "file": "results/independent-audit/inference/parity_po.json",
+   "sha256": "7348caba3f14385934abb4e0034ed676c699550cf4114ff1507f7ac509b38d58",
+   "run_id": "inference-v3",
+   "run_sha256": "1f35ad72e18abb262cc2e511ccc00d784514771b982d13b03d31d70d77c14438"
+  },
+  {
+   "file": "results/independent-audit/coverage/dataset-v3/pit_coverage_summary.json",
+   "sha256": "53308495f267e5fd16d15d08e6dd77d5beee637284ce3ab54c1680082a313afa",
+   "run_id": null,
+   "run_sha256": null
+  },
+  {
+   "file": "results/independent-audit/coverage/dataset-v3/security_master_summary.json",
+   "sha256": "0a9f1f7f46cbac3dd2f2690b1425afcbbfcdbb942a29f9587af53e656c9a7cc3",
+   "run_id": null,
+   "run_sha256": null
+  },
+  {
+   "file": "results/independent-audit/coverage/restatements.json",
+   "sha256": "57b0a7024d83c5a006fb0b23fc3e7330061eae9a09105779db833b368ec12d04",
+   "run_id": null,
+   "run_sha256": null
+  },
+  {
+   "file": "results/independent-audit/coverage/survivorship.json",
+   "sha256": "652930a58332682b8b0b49eef58b98a187716a565e1175c776388615ada4a29d",
+   "run_id": null,
+   "run_sha256": null
+  }
+ ]
+}
