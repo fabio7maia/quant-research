@@ -1,6 +1,6 @@
 # Data coverage
 
-Part 1 (sections 1-3, Phase 4) and part 2 (section 4, Phase 5).
+Part 1 (sections 1-3, Phase 4), part 2 (section 4, Phase 5) and the protocol v3 rebuild (section 5).
 
 Written in Phase 4. Sections 1 and 2 need no SEC data and were written before the SEC downloads;
 section 3 was added after them. No strategy was run. The data is reconstructed from the sources in
@@ -320,3 +320,88 @@ worse. Against the other names of its own hash span, the dossier cohort of 34 is
 - Membership announcement dates are unknown.
 - sp500-data labels are not permanent identifiers; one CIK per label (successor gaps, section 3.3).
 - 56 labels have no verified identity and no override was added.
+
+## 5. Protocol v3 rebuild (before any universe strategy result)
+
+[PROTOCOL-v3.md](PROTOCOL-v3.md) adds reviewed identity overrides, successor registrants and the
+operating cash flow fallback to the corrected engine. Sections 1-4 describe v2, which stays as the
+`unlinked_v2` sensitivity (`data/pit/sp500pit-v1`, files in `coverage/`). v3 files are in
+`results/independent-audit/coverage/v3/`. No new download was made.
+
+Commands (no network): `ingestion.normalize --profile partial` (the fallback tag added to the
+allowlist), `ingestion.security_master --out data/derived/security-master-v2 --results
+results/independent-audit/coverage/v3 --name security_master`, `validation.pit_build --version v2
+--derived security-master-v2 --facts sec-universe-v1-r13`, `factors.panel`,
+`validation.pit_coverage` (and once more with `--primary-tag-only`).
+
+### 5.1 Identity
+
+| Status | v2 | v3 |
+|---|---|---|
+| verified automatically | 725 | 725 |
+| verified by override | 0 | 40 |
+| ambiguous / unmapped | 51 / 5 | 15 / 1 |
+| share of member-sessions verified | 97.0% | 99.8% |
+
+Left: AMTM, ARNC-202308, MBC, OKTA, RKT, SN, SOLS, TWLO, VYLR (identity is clear, but no periodic
+report falls inside the short or very recent membership, which the frozen override check requires);
+FRC and SBNY (banks that report to the FDIC, no SEC periodic report); AIRC, FCPT, FTRE (memberships
+of a few days, same check); AABA and WYND (override recorded, filings not downloaded).
+
+### 5.2 Successor registrants (`coverage/v3/successor_links.csv`)
+
+Of 27 reviewed pairs, 17 are linked, 1 fails the comparatives test and 9 lack predecessor
+documents. Baker Hughes fails as it should (0 of 37 periods match: the new company's accounts are
+those of GE Oil & Gas). Not linked until downloaded: Westar (EVRG), Ferguson plc (FERG), Praxair
+(LIN), Walgreen (WBA), Endo Health (ENDP), RF Micro (QRVO), Actavis Inc (AGN), and the company
+facts of the former Apollo (APO) and Marvell (MRVL).
+
+No successor notice, so not linked: Viatris/Mylan (VTRS), DXC/CSC, Perrigo plc (PRGO) and DIRECTV.
+VTRS is a known defect in both versions: from 2019-12 to 2020-11 the mapped registrant reports the
+Upjohn business before the merger, not Mylan, the index member.
+
+### 5.3 Coverage and eligibility (v7), monthly signals
+
+`primary` is v3 identity and linking with the primary cash flow tag only (the legacy input rule).
+
+| Year or window | Covered v2 | Covered v3 | Eligible v2 | Eligible primary | Eligible v3 |
+|---|---|---|---|---|---|
+| 2013 | 88.9% | 97.5% | 39.8% | 44.2% | 52.7% |
+| 2014 | 89.8% | 98.0% | 35.7% | 39.5% | 54.1% |
+| 2015 | 90.6% | 98.0% | 33.9% | 37.2% | 55.7% |
+| 2016 | 92.3% | 98.0% | 33.1% | 35.9% | 56.1% |
+| 2017 | 93.8% | 98.7% | 34.2% | 36.4% | 55.9% |
+| 2018 | 94.9% | 99.3% | 38.1% | 40.4% | 57.8% |
+| 2019 | 96.1% | 99.1% | 48.2% | 50.4% | 62.4% |
+| 2020 | 97.0% | 99.2% | 58.1% | 59.4% | 64.6% |
+| 2021 | 97.5% | 99.6% | 62.9% | 64.0% | 66.7% |
+| 2022 | 97.3% | 99.3% | 63.0% | 64.1% | 66.8% |
+| 2023 | 97.4% | 99.6% | 63.0% | 64.3% | 67.1% |
+| 2024 | 97.6% | 99.4% | 63.0% | 64.1% | 67.2% |
+| 2025 | 98.4% | 99.8% | 63.7% | 64.7% | 67.7% |
+| 2026 | 98.8% | 99.5% | 64.4% | 64.7% | 66.5% |
+| R | 94.7% | 98.9% | 49.0% | 51.1% | 61.1% |
+| R, U_UNSEEN | 95.2% | 98.7% | 50.4% | 52.4% | 62.6% |
+| R, U_SEEN | 93.9% | 99.3% | 46.4% | 48.7% | 58.4% |
+
+Eligible names per signal date go from 165-330 (mean 250.5) to 251-341 (mean 307.6). Member-dates on
+R fall from 78,039 to 77,994 because two second share classes are now recognised. Labels never
+covered fall from 54 to 13.
+
+### 5.4 Other single-tag inputs
+
+Counted before freezing v3, on member-dates of R with a verified identity (75,542), as no fact of
+the input's tags filed in the previous 400 days; then how many of those have another tag.
+
+| Input | Missing | With another tag | Tags found | Fallback in v3 |
+|---|---|---|---|---|
+| Operating cash flow | 9,050 | 7,622 | continuing operations | yes |
+| Operating income | 17,769 | 14,388 | two pre-tax income tags | no: a different measure |
+| Current liabilities | 14,174 | 0 | none | no |
+| Revenue | 8,931 | 5,726 | goods only, tax-inclusive, lease, utility and other revenue | no: not the same total |
+| Cash | 3,579 | 1,874 | cash without equivalents, cash and due from banks, cash and short-term investments | no: different content |
+| Assets | 1,421 | 0 | none | no |
+| Net income | 1,394 | 0 | none of the candidates | no |
+
+The operating cash flow fallback is not always exact: of 4,202 (registrant, period) pairs with only
+the continuing-operations tag, 900 also report a nonzero discontinued operating cash flow.

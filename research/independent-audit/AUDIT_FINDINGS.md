@@ -284,4 +284,6 @@ dossier lists it. Many filers reported
 eligibility: on the July 2016 signal 268 of 501 members lack one of the two factors and 180 of them
 filed the other tag in the previous 200 days (counts in [DATA_COVERAGE.md](DATA_COVERAGE.md) section
 4.3). It does not change the legacy results on the 34 names. The corrected engine keeps the frozen
-formulas; adding the tag would be a new, logged sensitivity.
+formulas. Protocol v3 (frozen before any universe result) adds the tag as a per-period fallback in
+the corrected engine only: v7 eligibility on R goes from 51.1% to 61.1% of member-dates
+([DATA_COVERAGE.md](DATA_COVERAGE.md) section 5).
