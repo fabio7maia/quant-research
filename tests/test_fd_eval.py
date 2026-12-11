@@ -1,6 +1,7 @@
 import datetime as dt
 import json
 import math
+import random
 import statistics as st
 import tempfile
 import unittest
@@ -9,6 +10,7 @@ from pathlib import Path
 from tests import fd_fixture as fx
 from tests import pit_fixture
 from validation import factor_eval as fe, fd_protocol, fd_report, ranking_ic
+from validation.inference import newey_west
 from validation.pit_data import PITData
 
 D = dt.date
@@ -24,20 +26,46 @@ class RankingAdditionsTest(unittest.TestCase):
         self.assertAlmostEqual(ranking_ic.monotonicity(means[::-1]), -1.0)
         self.assertEqual(len(ranking_ic.buckets(scores, returns, 10)), 10)
 
-    def test_ic_inference_matches_the_newey_west_formula(self):
-        series = [0.1, 0.3, -0.1, 0.2, 0.4, 0.0, 0.1, 0.2]
-        out = ranking_ic.ic_inference(series, 6, lags=0, trials=500)
-        n, mean = len(series), st.mean(series)
-        se = math.sqrt(sum((x - mean) ** 2 for x in series)) / n
-        self.assertAlmostEqual(out["hac"]["t"], mean / se)
-        self.assertEqual(out["hac"]["df"], 1)  # floor(8 / 6) - 1, bounded below by 1
-        self.assertAlmostEqual(out["hac"]["p_one_sided"], 0.5 - math.atan(mean / se) / math.pi)
+    def test_hansen_hodrick_known_answer(self):
+        # mean 3, residuals -2..2 reordered: sum e^2 = 10, sum e_t e_(t-1) = 4, variance (10 + 2*4)/25
+        series = [1.0, 2.0, 3.0, 4.0, 5.0]
+        out = ranking_ic.ic_inference(series, 2, trials=500)
+        self.assertAlmostEqual(out["hac"]["se"], math.sqrt(18 / 25))
+        self.assertEqual((out["hac"]["estimator"], out["hac"]["lags"], out["hac"]["df"]), ("hansen_hodrick", 1, 1))
+        t = 3 / math.sqrt(18 / 25)
+        self.assertAlmostEqual(out["hac"]["t"], t)
+        self.assertAlmostEqual(out["hac"]["p_one_sided"], 0.5 - math.atan(t) / math.pi)
         self.assertAlmostEqual(out["hac"]["p_two_sided"], 2 * out["hac"]["p_one_sided"])
-        self.assertAlmostEqual(out["icir"], mean / st.stdev(series))
-        self.assertEqual(out["positive_share"], 6 / 8)
-        self.assertLess(out["ci95"][0], mean)
-        self.assertGreater(out["ci95"][1], mean)
-        self.assertEqual(out, ranking_ic.ic_inference(series, 6, lags=0, trials=500))
+        self.assertAlmostEqual(out["icir"], 3 / st.stdev(series))
+        self.assertEqual(out["positive_share"], 1.0)
+        self.assertLess(out["ci95"][0], 3)
+        self.assertGreater(out["ci95"][1], 3)
+        self.assertEqual(out, ranking_ic.ic_inference(series, 2, trials=500))
+
+    def test_non_positive_variance_falls_back_to_newey_west(self):
+        series = [1.0, -0.8] * 10
+        self.assertLess(ranking_ic.hansen_hodrick_variance(series, 1), 0)
+        out = ranking_ic.hac_mean(series, 2)
+        self.assertEqual((out["estimator"], out["lags"]), ("newey_west", 4))
+        expected = newey_west(series, [], lags=4)["coefficients"]["alpha"]
+        self.assertAlmostEqual(out["t"], expected["t"])
+        self.assertEqual(out["p_one_sided"], ranking_ic.student_t_sf(out["t"], out["df"]))
+        short = ranking_ic.hac_mean([1.0, -0.8] * 2, 2)
+        self.assertEqual((short["estimator"], short["t"]), ("newey_west", None))
+
+    def test_size_under_the_pure_overlap_null(self):
+        """Monthly cohorts of 6 month sums of independent shocks, true mean 0, nominal 5%."""
+        rng, trials, n = random.Random(7), 4000, 156
+        old = new = 0
+        for _ in range(trials):
+            shocks = [rng.gauss(0, 1) for _ in range(n + 5)]
+            series = [math.fsum(shocks[i:i + 6]) for i in range(n)]
+            # The test it replaces: Bartlett with 6 lags against the normal.
+            old += newey_west(series, [], lags=6)["coefficients"]["alpha"]["t"] > st.NormalDist().inv_cdf(0.95)
+            new += ranking_ic.hac_mean(series, 6)["p_one_sided"] < 0.05
+        self.assertGreater(old / trials, 0.08)
+        self.assertLess(new / trials, old / trials - 0.015)
+        self.assertLessEqual(new / trials, 0.07)
 
     def test_student_t_tail_matches_table_values(self):
         table = {(6.314, 1): 0.05, (12.706, 1): 0.025, (2.920, 2): 0.05, (2.015, 5): 0.05, (2.571, 5): 0.025,
@@ -57,16 +85,19 @@ class RankingAdditionsTest(unittest.TestCase):
     def test_degrees_of_freedom_follow_cohorts_and_horizon(self):
         self.assertEqual([ranking_ic.hac_df(n, h) for n, h in ((163, 6), (163, 3), (163, 36), (11, 6), (0, 6))],
                          [26, 53, 3, 1, 1])
-        series = [0.1, 0.3, -0.1, 0.2] * 12
-        hac = ranking_ic.ic_inference(series, 6, trials=0)["hac"]
+        series = [0.1, 0.3, -0.1, 0.4, 0.2, 0.0] * 8
+        hac = ranking_ic.hac_mean(series, 6)
         self.assertEqual(hac["df"], 7)
         self.assertEqual(hac["p_two_sided"], 2 * ranking_ic.student_t_sf(abs(hac["t"]), 7))
         self.assertGreater(hac["p_two_sided"], 2 * (1 - st.NormalDist().cdf(abs(hac["t"]))))
-        self.assertEqual(fd_protocol.design()["statistics"]["p_reference"]["distribution"], "student_t")
+        statistics = fd_protocol.design()["statistics"]
+        self.assertEqual(statistics["p_reference"]["distribution"], "student_t")
+        self.assertEqual(statistics["hac"]["estimator"], "hansen_hodrick")
+        self.assertNotIn("hac_lags", statistics)
 
-    def test_default_lags_and_degenerate_series(self):
-        self.assertEqual(ranking_ic.ic_inference([0.1] * 5, 3, trials=0)["hac"]["lags"], 6)
-        self.assertEqual(ranking_ic.ic_inference([0.1] * 5, 12, trials=0)["hac"]["lags"], 12)
+    def test_lags_and_degenerate_series(self):
+        series = [0.001 * i for i in range(48)]
+        self.assertEqual([ranking_ic.hac_mean(series, h)["lags"] for h in (3, 12)], [2, 11])
         self.assertIsNone(ranking_ic.ic_inference([0.1] * 40, 6, trials=0)["hac"]["p_one_sided"])
         self.assertIsNone(ranking_ic.ic_inference([0.1, 0.2], 6, trials=0)["hac"]["t"])
 
@@ -220,6 +251,14 @@ class UniverseTest(unittest.TestCase):
         self.assertIn("T04", self.names("U_OWN", "C1", c))
         self.assertNotIn("T04", self.names("U_OWN", "D1", c))
         self.assertFalse(self.names("U_UNSEEN", "C1", c) & {t for t, p in self.data.prior.items() if p})
+
+    def test_universe_variants_report_the_member_dates_they_touch(self):
+        by_id = {v["id"]: v for v in self.p["sensitivities"]}
+        months = len(self.signals)
+        for name in ("current_sector", "mrna_excluded", "exclude_debt_assumed_zero", "exclude_mcap_fallback"):
+            sample = fe.Sample(self.data, self.panel, self.p, by_id[name])
+            self.assertEqual(sample.options["changed"], months, name)  # one security at every signal
+        self.assertEqual(fe.Sample(self.data, self.panel, self.p).options["changed"], 0)
 
     def test_variants_of_the_universe(self):
         c = self.cohorts(current_sector=True)[0]

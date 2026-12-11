@@ -127,8 +127,8 @@ class FreezeTest(Repo):
             reason="synthetic fix", code={"code.py": fd_protocol.digest(self.root / "code.py")})))
         self.commit()
 
-    def record_run(self):
-        fd_registry.append(self.root, [dict(kind="factor_run", config={}, state="done",
+    def record_run(self, state="done"):
+        fd_registry.append(self.root, [dict(kind="factor_run", config={}, state=state,
                                             commit=fd_protocol.head(self.root))])
         self.commit()
 
@@ -139,6 +139,13 @@ class FreezeTest(Repo):
         self.assertFalse(fd_protocol.require_frozen(self.root, self.data).post_hoc)
         self.record_run()
         self.assertFalse(fd_protocol.require_frozen(self.root, self.data).post_hoc)
+
+    def test_a_failed_run_counts_as_results_seen(self):
+        self.freeze()
+        self.commit()
+        self.record_run("failed")
+        self.amend()
+        self.assertTrue(fd_protocol.require_frozen(self.root, self.data).post_hoc)
 
     def test_amendment_after_results_is_post_hoc(self):
         self.freeze()
