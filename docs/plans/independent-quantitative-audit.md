@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Phase 11: final report, verdicts and scores.
+- **Next step:** Phase 11: add `validation/report_template.md`, run `python -m validation.final_report`, commit `REPORT.md`.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -294,7 +294,7 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | 8 — Corrected evaluation (periods, universes, latest session) | Done | `613b11d`, `83566d1`, this commit | dataset v3; run `corrected-v3` (1176 runs, 0 failed); statuses provisional |
 | 9 — Robustness and random portfolios | Done | `eb79591`, this commit | run `robustness-v3`; 45 sets of 1,000 random portfolios, 0 failed runs |
 | 10 — Search-space inference, walk-forward, factor regressions | Done | `5eaaf2c`, `bfd70d2`, `cc64a77`, `529bfab` | run `inference-v3`; Reality Check and SPA p >= 0.31; no strategy passes Holm |
-| 11 — Final report, verdicts, scores | Next | — | |
+| 11 — Final report, verdicts, scores | In progress | `083f926`, `9d89ba9` | verdicts, scores and report builder done; `REPORT.md` not written |
 
 Statuses: `Pending`, `Next`, `In progress`, `Done`, `Blocked`. `Done` only when every exit
 criterion is validated.
@@ -599,7 +599,7 @@ criterion is validated.
   test protocol).
 - Exit criteria:
   - [ ] Every number in REPORT.md traces to a committed aggregate with run_id + run.json sha256.
-  - [ ] Every strategy S01–S11 has legacy status, corrected status, final verdict and five scores.
+  - [x] Every strategy S01–S11 has legacy status, corrected status, final verdict and five scores.
   - [ ] Blocks and unconfirmed items listed explicitly.
 - Validation: standard commands; a script check that every run_id cited exists in
   `results/independent-audit/**`.
@@ -856,3 +856,13 @@ publishing any raw or derived market/fundamental data.
   unchanged); one dry run of the uncommitted runner, with identical aggregates. For Phase 11:
   `multiplicity.json` has `supported_inputs`; verdicts, scores and the F02/F13/F15 status remain. Left:
   Phase 11.
+- 2026-12-11 — Phase 11 partly done. Verdicts and the frozen score rubric are applied by
+  `validation/final_report.py` to `results/independent-audit/summary.json`: 6 refuted (S01, S03, S05,
+  S09, S10, S11), 5 inconclusive (S02, S04, S06, S07, S08), none supported. `frozen/prospective-v1.json`
+  and `corrected/rolling_12m.json` written; stale finding statuses, README, validation README and
+  DATA_SOURCES updated. Choices made with the results known: findings counted for methodological quality
+  (the rubric saturates at 0 for all), U_PIT as the score universe, economic rationale values and the
+  keep/improve/abandon rule. **Not done:** `REPORT.md`. The implementation sub-agent's file tool refused
+  to write the report template, so it was handed back to the orchestrator; the four `ReportTests` are
+  skipped until it exists. Then: render, run the tests, update the two "report not written" sentences
+  (audit README, root README), tick the Phase 11 criteria and set the status to Done.

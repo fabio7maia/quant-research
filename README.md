@@ -10,6 +10,13 @@ Public research repository for reproducible quantitative finance experiments. Th
 - [Strategy candidates](strategies/candidates.json) and [reported checkpoints](results/reported-checkpoints.csv): historical research targets, not independently replicated results.
 - [Independent validation protocol](validation/README.md).
 
+## Independent audit
+
+An [independent audit](research/independent-audit/README.md) rebuilt the data, reran the original rules and
+tested them on every S&P 500 member at each date. Original figures reproduce for ten of eleven strategies;
+under the corrected rules six are refuted and five inconclusive, and none is supported
+([verdicts and scores](results/independent-audit/summary.json)). Nothing is validated.
+
 ## Dataset pipeline
 
 Python 3.10+ and DuckDB. From the repository root:
@@ -27,7 +34,9 @@ Only run acquisition after reviewing provider terms. All raw and normalized data
 
 ## Next milestone
 
-Run the full core reconstruction, review validation issues and freeze a usable dataset. Then implement the deterministic factor and backtest engines and reproduce the shortlisted strategies before independent validation.
+Finish the audit's final report, then follow the frozen rules on future data only
+([prospective record](results/independent-audit/frozen/prospective-v1.json)). No deployment, integration or
+paper trading is planned. Open follow-up: run the Python tests in CI.
 
 ## Quantitative engine (parity)
 

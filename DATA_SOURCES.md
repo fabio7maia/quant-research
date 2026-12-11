@@ -14,6 +14,8 @@ Historical results are reported checkpoints, not freshly reproduced results. Ori
 | sp500-names | https://github.com/Johnbrick123/sp500-data/releases/tag/data | wiki_changes.csv, perma_names_report.txt: issuer names used to verify mappings |
 | yahoo-chart | https://query1.finance.yahoo.com/v8/finance/chart/ | daily adjusted closes, raw close, split events; benchmark SPY/QQQ |
 | french-library | https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html | monthly factor portfolios and SIC industry mapping |
+| sec-submissions-pages | https://data.sec.gov/submissions/ (`filings.files[]` pages) | acceptance time of older filings |
+| sp500-repo | https://github.com/Johnbrick123/sp500-data | repository files at a recorded commit: spinoffs.csv, corporate_action_overrides.csv, perma_ids.csv and related identity files |
 | alpaca | https://docs.alpaca.markets/docs/historical-stock-data-1 | 15-minute SIP bars, NVDA, QQQ, SMH; restricted |
 
 For exact windows, cohort selection, filters, factor formulas and simulation conventions see [dossier](research/Fin_Lab_Dossier_Replicacao_Independente.md). Data rights: [DATA_LICENSES.md](DATA_LICENSES.md).

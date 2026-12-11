@@ -19,6 +19,9 @@ Line numbers are those of the tree at commit `0e60f54`. "Dossier" is
 
 ## Summary
 
+The "Status" column below says how well the finding was confirmed in Phase 1. Whether it is fixed today
+is in [Resolution after Phase 11](#resolution-after-phase-11).
+
 | ID | Sev | Status | Short title | Phase |
 |---|---|---|---|---|
 | F01 | P0 | confirmed | 34-name cohort carries survivorship and availability bias | 5, 7, 11 |
@@ -294,3 +297,33 @@ the corrected engine only: v7 eligibility on R goes from 51.1% to 61.1% of membe
   `validation/qarp_replication.py`) and run on the 150-name sample. S09 is **not reproduced** under the
   frozen rule: CAGR 15.20% against 16.21% (-1.014 pp, bound 1 pp), drawdown -35.11% as reported. See
   [LEGACY_REPLICATION.md](LEGACY_REPLICATION.md).
+
+## Resolution after Phase 11
+
+"Fixed" refers to this repository's corrected engine or tooling. A flaw of the original research design
+stays a flaw of the original results.
+
+| ID | State | Where or why |
+|---|---|---|
+| F01 | fixed in corrected, measured | U_PIT universe; company selection is the largest cause (ATTRIBUTION.md) |
+| F02 | measured, cannot be fixed afterwards | Reality Check, SPA, Holm and deflated Sharpe (INFERENCE.md) |
+| F03, F04, F05, F19, F21 | fixed in corrected, kept in legacy | `backtesting/corrected.py`, `validation/pit_data.py` |
+| F06 | fixed, with gaps | security master and successor links; some labels stay unidentified (DATA_COVERAGE.md) |
+| F07 | closed | all strategies run on reconstructed data; S09 not reproduced |
+| F08 | fixed for the audit paths | the older `validation/robustness.py` keeps a 2026 window ending 2026-11-30 and `backtesting.run` still rejects a start before 2013 |
+| F09 | closed | `strategies/qarp.py` |
+| F10, F11 | fixed | tag allowlist and per-company normalisation; factor panel |
+| F12 | resolved, no effect | protocol v2 keeps v6 for S08 |
+| F13 | fixed | PO2, PO3 and PO4 implemented; 95 checkpoint rows within tolerance, 2 reported only |
+| F14 | fixed | `validation/robustness_audit.py` |
+| F15 | fixed | no abort on low coverage; S01-S11 tested against matched equal weight in `validation/inference_run.py`; `validation/independent.py` itself still covers S01-S05 against SPY |
+| F16 | open | no CI; follow-up proposed |
+| F17 | open, suspected | sources differ only on spin-off dates; which one is right is not established |
+| F18 | quantified, rule unchanged | matches the dossier wording |
+| F20 | not fixed | documented approximation in both engines |
+| F22 | cannot be fixed | only future data is a holdout (`frozen/prospective-v1.json`) |
+| F23 | unchanged, no effect | variant V3 |
+| F24 | fixed | `strategies/candidates.json` |
+| F25 | mitigated | checksums per snapshot; the originals cannot be recreated |
+| F26 | confirmed | information only |
+| F27 | fixed in corrected, with a limitation | cash flow fallback of protocol v3; 900 of 4,202 fallback periods also report discontinued cash flow |

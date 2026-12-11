@@ -8,3 +8,17 @@
 6. Gate any future paper deployment on documented independent evidence. No live trading in this repository.
 
 See research/Fin_Lab_Prompt_Segunda_Opiniao.md.
+
+## Audit modules
+
+The [independent audit](../research/independent-audit/README.md) uses `parity`, `legacy_diagnostics`,
+`qarp_replication`, `attribution`, `robustness_audit`, `inference_run` and `final_report`.
+
+```sh
+python -m validation.final_report            # verdicts and scores from the committed aggregates
+python -m validation.final_report --check    # fail if the committed outputs are stale
+python -m validation.final_report --rolling  # needs the local data/runs/corrected-v3
+```
+
+The older `robustness` and `independent` commands remain for the research API and the curated cohort; they
+are not the audit's results.

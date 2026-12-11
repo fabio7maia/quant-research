@@ -20,4 +20,10 @@ Machine-readable files are in `results/independent-audit/`; `frozen/` holds the 
 reported checkpoints, `sources/` the snapshot source manifests, `coverage/` the name-by-name
 data coverage, `legacy/` the replication aggregates, `attribution/` the ladder, `corrected/` the
 corrected evaluation, `robustness/` the robustness aggregates and `inference/` the inference
-aggregates. The final report is not done; nothing here is a validation of any strategy.
+aggregates. `summary.json` holds the legacy and corrected status, final verdict and the five rubric scores
+of every strategy, with their inputs; `frozen/prospective-v1.json` freezes the rules for a possible
+prospective observation (a record only, no paper trading). Both are written by
+`python -m validation.final_report`.
+
+The final report is not written yet: its template (`validation/report_template.md`) is missing, so
+`REPORT.md` does not exist. Nothing here is a validation of any strategy.
