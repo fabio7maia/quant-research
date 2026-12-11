@@ -1,9 +1,9 @@
 # Plan — Independent quantitative audit
 
 - **Date:** 2026-12-11
-- **Status:** In progress
+- **Status:** Paused
 - **Resume prompt:** ask
-- **Next step:** Start Phase 4 (security master, acceptance times, historical SIC); the SEC downloads it needs must be run by the user in their own shell.
+- **Next step:** The user runs, from the repo root in their own shell: `SEC_USER_AGENT="quant-research research <email>" .venv/bin/python -m ingestion.sec_run --accept-source-terms`; then finish Phase 4 as in the last Log entry.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -287,7 +287,7 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | 1 — Protocol freeze and audit findings | Done | `af414be`, `a55c0fc`, `44531cc`, `e395b82` | no data, no results; protocol v1 frozen |
 | 2 — Acquisition v2 and common34/sp500 snapshots | Done | `c6e3e26`, `0d94e58`, `10f9338`, `b7e1af5` | `sp500-v1`, `market34-v2`, `core34-v2`, END 2026-12-09 |
 | 3 — Legacy replication on common34 | Done | `7a9502b`, `a498802`, `6299a98`, `89e1401` | S01-S08, S10, S11 and controls reproduced; S09 is Phase 6 |
-| 4 — Security master, acceptance times, historical SIC | Next | — | |
+| 4 — Security master, acceptance times, historical SIC | In progress | `dcf5cfc`, `7542e6e`, `bda09e6`, `bbfa0ba`, `ef59b6d`, `10b4c5f`, `0e09500` | code and non-SEC parts done; waiting for the user's SEC run |
 | 5 — Universe SEC facts, PIT dataset, feature panel | Pending | — | |
 | 6 — S09 QARP4 legacy replication | Pending | — | |
 | 7 — Attribution ladder legacy → corrected | Pending | — | |
@@ -447,7 +447,7 @@ criterion is validated.
   - [ ] Every label has a status; verified share and unmapped list with reasons published.
   - [ ] Acceptance timestamps for >= 95% of 10-K/10-Q accessions of mapped CIKs, or the gap documented.
   - [ ] Historical SIC events built, or FSDS unavailability documented with fallback counts.
-  - [ ] Corporate-action comparison table for U34.
+  - [x] Corporate-action comparison table for U34.
 - Validation: standard commands + acquisition/build commands actually run.
 
 ### Phase 5 — Universe SEC facts, PIT dataset, feature panel
@@ -742,3 +742,31 @@ publishing any raw or derived market/fundamental data.
     `build` exit 0 and run zero tasks.
   - Left: Phases 4-11. Phase 4 needs new SEC downloads (submissions pages, FSDS, cik-lookup), which
     again require the user's shell.
+- 2026-12-11 — Phase 4, part 1 (implementation stage). No request was made to sec.gov, no mapping
+  result over the universe exists and no strategy was run.
+  - Done: `names-v1` (sp500-data `wiki_changes.csv`, `perma_names_report.txt`); FSDS reader;
+    security-master mapping rules; one resumable command, `ingestion.sec_run`, for every SEC download
+    of Phases 4 and 5 (company_tickers, cik-lookup, FSDS `sub.txt` 2009q1 onwards, submissions with
+    all pages, companyfacts); 781 universe labels with price coverage (1,765,305 of 1,765,424
+    member-sessions priced); U34 corporate-action table (differences above 0.5 pp only on nine
+    spin-off dates); `DATA_COVERAGE.md` part 1.
+  - Verified only on synthetic data: the SEC command end to end (in-memory sec.gov), FSDS zips and
+    `sub.txt`, the FSDS URL pattern (a web search agrees; not requested), submissions page files, the
+    cik-lookup format. Checked on real local data: the submissions main documents of the 34 (parser,
+    UTC reading of acceptance times, 33 of 34 verified by current ticker; VIAV, departed and without
+    a published name, stays `no_independent_name`), the universe and name inputs and the reuse of
+    the 34 companyfacts files.
+  - Choices beyond the plan, fixed before any mapping result, are listed in `DATA_COVERAGE.md`
+    section 3 (FSDS instance-prefix candidates, name sources, override check). `.gitignore` now keeps
+    `results/independent-audit/coverage`.
+  - **User step** (own terminal, repo root, `<email>` replaced; about 7-10 GB of transfer, at most
+    1 GB on disk, 20-90 minutes; rerun the same command if it says INCOMPLETE; a leftover
+    `data/staging/*.lock` after a killed process must be removed first):
+    `SEC_USER_AGENT="quant-research research <email>" .venv/bin/python -m ingestion.sec_run --accept-source-terms`
+  - **Then** (no network): `.venv/bin/python -m ingestion.security_master`; read the printed summary
+    (acceptance share >= 95%, FSDS agreement as UTC, header, unavailable quarters); write
+    `results/independent-audit/sources/{sec-index-v1,fsds-v1,sec-submissions-v1,sec-universe-v1}.json`
+    with `ingestion.source_manifest --raw-only`; commit those, the master CSV and summary; complete
+    `DATA_COVERAGE.md` section 3 and the Phase 4 exit criteria. Overrides, if added, need one more run
+    only for CIKs not already downloaded. Then Phase 5 (normalise `sec-universe`, PIT dataset).
+  - Tests: 86 Python tests pass; `pnpm check` passes (6 files).
