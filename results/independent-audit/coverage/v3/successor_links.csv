@@ -1,0 +1,28 @@
+successor_cik,predecessor_cik,relationship,status,succession_date,common_periods,matching_periods
+0001841666,0000006769,APA Corp holding company over Apache Corp,linked,2021-03-01,39,39
+0001858681,0001411494,new Apollo Global Management holding company over Apollo Asset Management (former AGM),predecessor_documents_missing,2022-01-03,,
+0001730168,0001649338,Broadcom Inc. redomiciliation from Broadcom Pte. Ltd.,linked,2018-04-04,42,42
+0001649338,0001441634,Broadcom Ltd successor of Avago Technologies Ltd,linked,2016-02-02,37,37
+0001996862,0001144519,Bunge Global SA redomiciliation of Bunge Ltd,linked,2023-11-01,69,69
+0001701605,0000808362,Baker Hughes a GE company successor issuer to Baker Hughes Inc,comparatives_do_not_match,2017-07-03,37,0
+0002012383,0001364742,new BlackRock Inc holding company over the former BlackRock Inc,linked,2024-10-01,43,43
+0001739940,0000701221,Cigna holding company (Halfmoon) over Cigna Corp,linked,2018-12-20,41,40
+0001666700,0000029915,DowDuPont holding company over The Dow Chemical Co (accounting predecessor),linked,2017-09-01,46,41
+0001744489,0001001039,new Walt Disney holding company over TWDC Enterprises 18,linked,2019-03-20,37,37
+0001551182,0000031277,Eaton Corp plc over Eaton Corp,linked,2012-12-04,44,44
+0001711269,0000054507,Evergy holding company over Westar Energy,predecessor_documents_missing,2018-06-04,,
+0002011641,0001832433,Ferguson Enterprises redomiciliation of Ferguson plc,predecessor_documents_missing,2024-08-01,,
+0001652044,0001288776,Alphabet holding company over Google Inc,linked,2015-10-02,36,30
+0001571949,0001174746,IntercontinentalExchange Group holding company over IntercontinentalExchange Inc,linked,2013-11-13,49,49
+0001707925,0000884905,Linde plc holding company over Praxair,predecessor_documents_missing,2018-11-02,,
+0001613103,0000064670,Medtronic plc over Medtronic Inc,linked,2015-01-27,25,25
+0001835632,0001058057,Marvell Technology Inc redomiciliation of Marvell Technology Group Ltd,predecessor_documents_missing,2021-04-20,,
+0002041610,0000813828,Paramount Skydance holding company over Paramount Global,linked,2025-08-07,36,36
+0001618921,0000104207,Walgreens Boots Alliance holding company over Walgreen Co,predecessor_documents_missing,2014-12-31,,
+0002115436,0000034088,ExxonMobil Holdings over Exxon Mobil Corp,linked,2026-07-01,21,21
+0001770450,0000108772,Xerox Holdings over Xerox Corp,linked,2019-07-31,27,24
+0001593034,0001100962,Endo International over Endo Health Solutions,predecessor_documents_missing,2014-02-28,,
+0001604778,0000911160,Qorvo holding company over RF Micro Devices (accounting predecessor),predecessor_documents_missing,2015-01-02,,
+0001578845,0000884629,Actavis plc (later Allergan plc) over Actavis Inc (former Watson Pharmaceuticals),predecessor_documents_missing,2013-10-02,,
+0001532063,0000885721,Express Scripts Holding over Express Scripts Inc,linked,2012-04-02,38,37
+0001732845,0001636023,WestRock holding company over WRKCo (former WestRock Co),linked,2018-11-07,45,37
