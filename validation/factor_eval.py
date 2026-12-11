@@ -195,7 +195,7 @@ def universe_cohorts(data, panel, signals, options=None, hist=False):
         raise ValueError("The primary dataset must carry verified identities")
     out = []
     for i, s in signals:
-        names, excluded = {}, collections.Counter()
+        names, excluded, replaced = {}, collections.Counter(), 0
         for t in sorted(data.prior):
             if not data.member(t, s):
                 continue
@@ -228,9 +228,11 @@ def universe_cohorts(data, panel, signals, options=None, hist=False):
                     continue
                 if options["current_sector"] and row["sector_ff12"] == UNKNOWN:
                     ff5, ff12 = pit_sector(data, t, s, with_fallback=True)
+                    replaced += ff12 != UNKNOWN
                     row = dict(row, sector_ff5=ff5, sector_ff12=ff12)
             names[t] = dict(row, prior=data.prior[t])
-        out.append(dict(i=i, signal=s, entry=data.days[i + 1], names=names, excluded=excluded))
+        affected = replaced + excluded["variant_excluded"] + excluded["variant_excluded_flag"]
+        out.append(dict(i=i, signal=s, entry=data.days[i + 1], names=names, excluded=excluded, affected=affected))
     return out
 
 
@@ -400,12 +402,11 @@ def cell_stats(series, horizon, protocol, two_sided, full=True, sample="explorat
     """Aggregates of a cohort series. Every return is already in the direction of the score."""
     spec = protocol["statistics"]
     boot = spec["bootstrap"]
-    if spec["p_reference"]["distribution"] != "student_t":
-        raise ValueError("Unknown p-value reference distribution")
+    if spec["p_reference"]["distribution"] != "student_t" or spec["hac"]["estimator"] != "hansen_hodrick":
+        raise ValueError("Unknown HAC estimator or p-value reference distribution")
     trials = boot["trials"] if full else 0
-    lags = spec["hac_lags"] if horizon == protocol["primary_horizon"] else max(spec["hac_lags"], horizon)
     ics = [r["ic"] for r in series]
-    ic = ranking_ic.ic_inference(ics, horizon, lags, boot["mean_block"], trials, boot["seed"])
+    ic = ranking_ic.ic_inference(ics, horizon, boot["mean_block"], trials, boot["seed"])
 
     def average(values):
         values = [v for v in values if v is not None]
@@ -454,6 +455,8 @@ class Sample:
         self.period = protocol["periods"]["historical" if hist else "exploratory"]
         signals = period_signals(self.data, protocol, name)
         self.cohorts = universe_cohorts(self.data, panel, signals, self.options, hist)
+        # Price and terminal variants count events or securities; universe variants member-dates.
+        self.options["changed"] += sum(c["affected"] for c in self.cohorts)
         horizons = [protocol["primary_horizon"]] if hist else (
             protocol["horizons_months"] if mine is None
             else sorted({protocol["primary_horizon"], *protocol["gates"]["consistency_horizons"]}))
@@ -634,7 +637,7 @@ def regression(y, columns):
     return [math.fsum(cross[a][b] * moments[b] for b in range(k)) for a in range(k)]
 
 
-def fama_macbeth(sample, ids, directions, horizon, lags):
+def fama_macbeth(sample, ids, directions, horizon):
     """Per cohort regression of the return on percentile ranks in U_EVAL; HAC t of the mean slopes."""
     protocol = sample.protocol
     factors, required = protocol["factors"], protocol["universes"]["required_factors"]
@@ -657,7 +660,7 @@ def fama_macbeth(sample, ids, directions, horizon, lags):
         for values, b in zip(slopes, beta[1:]):
             values.append(b)
     return dict(factors=ids, horizon=horizon, cohorts=len(slopes[0]),
-                slopes={k: dict(mean_pp=100 * st.mean(v) if v else None, **ranking_ic.hac_mean(v, lags, horizon))
+                slopes={k: dict(mean_pp=100 * st.mean(v) if v else None, **ranking_ic.hac_mean(v, horizon))
                         for k, v in zip(ids, slopes)})
 
 
@@ -686,14 +689,14 @@ def redundancy(sample, cells, directions, protocol):
         pairs.append(dict(
             a=a, b=b, mean_spearman=st.mean(values) if values else None,
             ic_series_correlation=correlation([x[d] for d in common], [y[d] for d in common]),
-            fama_macbeth=fama_macbeth(sample, [a, b], directions, horizon, protocol["statistics"]["hac_lags"])))
+            fama_macbeth=fama_macbeth(sample, [a, b], directions, horizon)))
     return pairs
 
 
 def cfo_momentum(sample, cells, directions, protocol):
     """Descriptive only: does CFO growth add to momentum? Never enters the decision."""
     spec = protocol["cfo_momentum"]
-    horizon, lags = spec["horizon"], protocol["statistics"]["hac_lags"]
+    horizon = spec["horizon"]
     momentum = spec["factors"][0]
     base = dict(sample.cell(factor_scorer(momentum, "U_EVAL", directions[momentum], protocol), horizon)["series"])
     blends = {}
@@ -702,11 +705,11 @@ def cfo_momentum(sample, cells, directions, protocol):
         diff = [v - base[d] for d, v in cell["series"] if d in base]
         blends[name] = dict(weights=weights, ic=cell["ic"], q1_excess_pp_year=cell["q1_excess_pp_year"],
                             ic_minus_momentum=ranking_ic.ic_inference(
-                                diff, horizon, lags, protocol["statistics"]["bootstrap"]["mean_block"],
+                                diff, horizon, protocol["statistics"]["bootstrap"]["mean_block"],
                                 protocol["statistics"]["bootstrap"]["trials"],
                                 protocol["statistics"]["bootstrap"]["seed"]) if diff else None)
     return dict(role=spec["role"], blends=blends,
-                fama_macbeth=fama_macbeth(sample, spec["factors"], directions, horizon, lags))
+                fama_macbeth=fama_macbeth(sample, spec["factors"], directions, horizon))
 
 
 # ---------------------------------------------------------------- the whole stage

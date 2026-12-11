@@ -46,9 +46,10 @@ def block_primary(read):
         c = cells[f"{k}|{f['universe']}|6"]
         ci = c["ic"]["ci95"] or [None, None]
         rows.append([k, f["universe"], f["direction"], num(f["ic"]), f"[{num(ci[0])}; {num(ci[1])}]",
-                     num(c["ic"]["hac"]["t"], 2), num(f["p"], 4), num(f["holm"]), num(f["bh"]),
+                     num(c["ic"]["hac"]["t"], 2),
+                     "HH" if c["ic"]["hac"]["estimator"] == "hansen_hodrick" else "NW", num(f["p"], 4), num(f["holm"]), num(f["bh"]),
                      num(f["q1_excess_pp_year"], 2), num(f["unseen_ic"]), num(f["hist_ic"]), num(f["promoted"])])
-    return table(["Fator", "Universo", "Sinal", "IC 6M", "IC 95%", "t HAC", "p", "Holm", "BH",
+    return table(["Fator", "Universo", "Sinal", "IC 6M", "IC 95%", "t HAC", "Estimador", "p", "Holm", "BH",
                   "Q1 − U (pp/ano)", "IC não visto", "IC HIST", "Promovido"], rows)
 
 
@@ -73,7 +74,7 @@ def block_sensitivities(read):
         indications = [k for k, f in values.items() if f["indication"]]
         rows.append([name, d["sensitivity_changes"][name], ", ".join(promoted) or "nenhum",
                      ", ".join(indications) or "nenhum"])
-    return table(["Sensibilidade", "Alterações", "Promovidos", "Com indício"], rows)
+    return table(["Sensibilidade", "Alterações (eventos, títulos ou datas-membro)", "Promovidos", "Com indício"], rows)
 
 
 def block_cfo_momentum(read):

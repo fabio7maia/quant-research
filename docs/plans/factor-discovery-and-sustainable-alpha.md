@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** fd-10 (congelar o protocolo), depois fd-11 e a decisão GO/HOLD/STOP
+- **Next step:** fd-11 (avaliação) e decisão GO/HOLD/STOP
 - **Spec:** missão "Phase 2: Factor Discovery & Sustainable Alpha" (resumo abaixo); decisões confirmadas com o utilizador (abaixo).
 
 ## Missão (condensada)
@@ -128,7 +128,7 @@ Ordem: integridade dos dados (fase 0), literatura (1), motor de fatores (2), ava
 
 - Horizontes de 3, 6, 12, 24 e 36 meses. O retorno futuro vai do fecho de `E` à primeira sessão ≥ `E` + h meses (`ranking_ic.forward_return`): liquidação usada quando existe, `last_price` marcado, `no_entry_price` contado.
 - **Métrica primária:** IC médio de Spearman entre o fator (com o sinal pré-registado aplicado) e o retorno total a **6 meses**, coortes mensais sobrepostas, em U_EVAL, no período exploratório.
-- **Inferência:** t de Newey-West com intercepto apenas (`inference.newey_west(y, [], lags=6)`). p unilateral na direção pré-registada; bilateral em B2. IC de 95% por bootstrap estacionário (`inference.stationary_blocks`, bloco médio de 12 meses, 10 000 réplicas, seed 0).
+- **Inferência (revista antes do congelamento):** t com erro de Hansen-Hodrick (kernel uniforme, h−1 desfasamentos; Newey-West com 2h se a variância não for positiva) e distribuição t de Student com df = max(1, floor(n/h)−1). O Newey-West com 6 desfasamentos, antes previsto, rejeitava cerca de 9% a um nível nominal de 5%; o estimador atual fica perto de 6%. p unilateral na direção pré-registada; bilateral em B2. IC de 95% por bootstrap estacionário (`inference.stationary_blocks`, bloco médio de 12 meses, 10 000 réplicas, seed 0).
 - **Por coorte e fator:** IC; ICIR; % de IC>0; médias por quintil e por decil; Q1 − universo e Q1 − Q5; monotonia (média do Spearman entre posição do quintil e retorno; teste MR de Patton-Timmermann só descritivo); cobertura; nomes por coorte.
 - **Anualização:** (média de r_Q1 − r_U a h meses) × 12/h, simples e declarada.
 - **Coortes sem sobreposição:** de h em h meses a partir de janeiro, com t simples, só como verificação. A 24M e 36M são apenas descritivas.
@@ -501,8 +501,8 @@ A priori, com a potência estatística disponível, STOP ou HOLD são mais prov�
 | fd-07 Datasets v4/HIST | Done | — | PR #18 |
 | fd-08 Painel e cobertura | Done | — | U_EVAL com 13 fatores, 275 nomes em média; C1 em U_OWN |
 | fd-09 Motor de avaliação | Done | — | PR #19; só a parte anterior à decisão |
-| fd-10 Congelamento | Next | — |  |
-| fd-11 Fatores | Pending | — | |
+| fd-10 Congelamento | Done | — | protocolo ccbf5900, congelado antes de qualquer resultado |
+| fd-11 Fatores | Next | — |  |
 | fd-12 Isolamento | Pending | — | |
 | fd-13 Carteiras | Pending | — | |
 | fd-14 Estatística | Pending | — | |

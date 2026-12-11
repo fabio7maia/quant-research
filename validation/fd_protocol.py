@@ -14,7 +14,7 @@ intersection after the 250 names rule (validation.factor_eval.coverage_rule).
 
 Amendments (committed files in results/factor-discovery/frozen/amendments/*.json) may only
 replace code or data hashes: {"reason": "...", "code": {path: sha}, "data": {name: sha}}.
-An amendment that was not part of the commit of the first completed evaluation is post hoc:
+An amendment that was not part of the commit of the first evaluation run (done or failed) is post hoc:
 nothing can be promoted by a run that uses it.
 """
 import argparse
@@ -204,10 +204,14 @@ def design(required=None, f17_events=(), verified=VERIFIED, rights=None):
         statistics=dict(
             metric="Spearman IC of the signed factor against total return, monthly overlapping cohorts",
             forward_return="close of E to the first session >= E + h months (ranking_ic.forward_return)",
-            hac_lags=6, hac_lags_other_horizons="max(6, h)",
+            hac=dict(estimator="hansen_hodrick", kernel="uniform", lags="horizon_months - 1",
+                     fallback="newey_west (Bartlett) when the Hansen-Hodrick variance is not positive",
+                     fallback_lags="2 * horizon_months",
+                     applies_to="every overlapping cohort t: promotion, indication, Holm, BH, secondary, "
+                                "Fama-MacBeth, blend differences"),
             p_value="one-sided in the registered direction; two-sided for B2",
             p_reference=dict(distribution="student_t", df="max(1, floor(monthly_cohorts / horizon_months) - 1)",
-                             applies_to="every Newey-West t: promotion, indication, Holm and BH"),
+                             applies_to="every HAC t: promotion, indication, Holm and BH"),
             bootstrap=dict(kind="stationary", mean_block=12, trials=10000, seed=0, level=0.95),
             monotonic_relation_test="Patton-Timmermann over quintiles, descriptive",
             min_names_per_cohort=20, min_names_per_sector=10,
@@ -437,7 +441,8 @@ def require_frozen(root=".", data_root="data"):
     require_clean(root)
 
     code, data, inputs = dict(protocol["code"]), dict(protocol["data"]), dict(protocol["inputs"])
-    first = next((e for e in fd_registry.load(root) if e["kind"] == "factor_run" and e["state"] == "done"), None)
+    # A run in any state may have shown results.
+    first = next((e for e in fd_registry.load(root) if e["kind"] == "factor_run"), None)
     post_hoc = False
     for path in sorted((root / AMENDMENTS).glob("*.json")):
         relative = path.relative_to(root)

@@ -202,32 +202,54 @@ def hac_df(cohorts, horizon):
     return max(1, cohorts // horizon - 1)
 
 
-def hac_mean(series, lags, horizon):
-    """Newey-West (intercept only) t of the mean; p None when too short or without variance.
+def hansen_hodrick_variance(series, lags):
+    """Variance of the mean with a uniform kernel; may be zero or negative."""
+    n = len(series)
+    mean = math.fsum(series) / n
+    e = [v - mean for v in series]
+    total = math.fsum(v * v for v in e)
+    for lag in range(1, lags + 1):
+        total += 2 * math.fsum(a * b for a, b in zip(e[lag:], e))
+    return total / n ** 2
 
-    The p-values refer to a Student t with hac_df(len(series), horizon) degrees of freedom.
-    p_one_sided tests mean > 0, so the series must already carry the pre-registered sign.
+
+def hac_mean(series, horizon):
+    """HAC t of the mean of monthly cohorts with overlapping horizon-month returns.
+
+    Hansen-Hodrick (uniform kernel, horizon - 1 lags). When that variance is not positive,
+    Newey-West (Bartlett) with 2 * horizon lags; "estimator" and "lags" say which was used.
+    The p-values refer to a Student t with hac_df(len(series), horizon) degrees of freedom and
+    are None when the series is too short or without variance. p_one_sided tests mean > 0, so
+    the series must already carry the pre-registered sign.
     """
-    df = hac_df(len(series), horizon)
-    out = dict(lags=lags, df=df, t=None, se=None, p_one_sided=None, p_two_sided=None)
-    if len(series) <= 1 + lags or max(series) - min(series) < 1e-12:
+    n = len(series)
+    df = hac_df(n, horizon)
+    out = dict(estimator="hansen_hodrick", lags=horizon - 1, df=df, t=None, se=None, p_one_sided=None,
+               p_two_sided=None)
+    if n <= horizon or max(series) - min(series) < 1e-12:
         return out
-    c = newey_west(list(series), [], lags=lags)["coefficients"]["alpha"]
-    if c["t"] is not None:
-        out.update(t=c["t"], se=c["se"], p_two_sided=2 * student_t_sf(abs(c["t"]), df),
-                   p_one_sided=student_t_sf(c["t"], df))
+    mean = math.fsum(series) / n
+    variance = hansen_hodrick_variance(series, horizon - 1)
+    # Rounding must not turn a variance that cancels exactly into a tiny positive one.
+    if variance > 1e-12 * math.fsum((v - mean) ** 2 for v in series) / n ** 2:
+        se = math.sqrt(variance)
+    else:
+        out.update(estimator="newey_west", lags=2 * horizon)
+        if n <= 1 + 2 * horizon:
+            return out
+        se = newey_west(list(series), [], lags=2 * horizon)["coefficients"]["alpha"]["se"]
+        if not se:
+            return out
+    t = mean / se
+    out.update(t=t, se=se, p_two_sided=2 * student_t_sf(abs(t), df), p_one_sided=student_t_sf(t, df))
     return out
 
 
-def ic_inference(ics, horizon, lags=None, mean_block=12, trials=10000, seed=0):
-    """Mean, ICIR, share positive, Newey-West (Student t p-values) and bootstrap interval of cohort ICs.
-
-    lags defaults to max(6, horizon): the registered 6 at the primary horizon, more at longer ones.
-    """
+def ic_inference(ics, horizon, mean_block=12, trials=10000, seed=0):
+    """Mean, ICIR, share positive, HAC t (hac_mean) and bootstrap interval of cohort ICs."""
     n = len(ics)
-    lags = max(6, horizon) if lags is None else lags
     base = mean_t(ics)
     return dict(n=n, mean=base["mean"], sd=base["sd"], icir=base["ratio"],
                 positive_share=sum(v > 0 for v in ics) / n if n else None,
-                hac=hac_mean(ics, lags, horizon),
+                hac=hac_mean(ics, horizon),
                 ci95=percentile_interval(bootstrap_means(ics, trials, mean_block, seed)) if trials and n >= 2 else None)

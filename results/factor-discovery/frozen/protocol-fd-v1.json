@@ -1,0 +1,1826 @@
+{
+  "id": "protocol-fd-v1",
+  "factors": {
+    "A1": {
+      "name": "MOM_12_1",
+      "family": "momentum",
+      "sign": 1,
+      "kind": "price",
+      "uses_mcap": false,
+      "previously_exposed": true,
+      "formula": "TR(i-21)/TR(i-252)-1",
+      "role": "primary"
+    },
+    "A2": {
+      "name": "MOM_6_1",
+      "family": "momentum",
+      "sign": 1,
+      "kind": "price",
+      "uses_mcap": false,
+      "previously_exposed": false,
+      "formula": "TR(i-21)/TR(i-126)-1",
+      "role": "primary"
+    },
+    "A3": {
+      "name": "RESMOM_12_1",
+      "family": "momentum",
+      "sign": 1,
+      "kind": "price",
+      "uses_mcap": false,
+      "previously_exposed": false,
+      "formula": "OLS of monthly R_k on SPY R_k, k=2..37, >=30 months; sum(e_2..e_12)/sd(e_2..e_12)",
+      "role": "primary"
+    },
+    "B1": {
+      "name": "CFO_GROWTH",
+      "family": "growth",
+      "sign": 1,
+      "kind": "accounting",
+      "uses_mcap": false,
+      "previously_exposed": true,
+      "formula": "(TTM CFO - previous TTM CFO)/Assets at dates[4]; 9 quarter chain",
+      "role": "primary"
+    },
+    "B2": {
+      "name": "REV_GROWTH",
+      "family": "growth",
+      "sign": 0,
+      "kind": "accounting",
+      "uses_mcap": false,
+      "previously_exposed": true,
+      "formula": "TTM revenue/previous TTM revenue-1, previous > 0, both from one tag, else merged tags",
+      "role": "primary"
+    },
+    "B3": {
+      "name": "ASSET_GROWTH",
+      "family": "growth",
+      "sign": -1,
+      "kind": "accounting",
+      "uses_mcap": false,
+      "previously_exposed": false,
+      "formula": "Assets(e)/Assets(e-1y)-1",
+      "role": "primary"
+    },
+    "C1": {
+      "name": "GP_A",
+      "family": "quality",
+      "sign": 1,
+      "kind": "accounting",
+      "uses_mcap": false,
+      "previously_exposed": false,
+      "formula": "TTM GrossProfit/AvgAssets",
+      "role": "primary"
+    },
+    "C2": {
+      "name": "OP_A",
+      "family": "quality",
+      "sign": 1,
+      "kind": "accounting",
+      "uses_mcap": false,
+      "previously_exposed": true,
+      "formula": "TTM OperatingIncomeLoss/AvgAssets",
+      "role": "primary"
+    },
+    "C3": {
+      "name": "ACCRUALS",
+      "family": "quality",
+      "sign": -1,
+      "kind": "accounting",
+      "uses_mcap": false,
+      "previously_exposed": true,
+      "formula": "(TTM NI - TTM CFO)/AvgAssets",
+      "role": "primary"
+    },
+    "D1": {
+      "name": "EBIT_EV",
+      "family": "value",
+      "sign": 1,
+      "kind": "accounting",
+      "uses_mcap": true,
+      "previously_exposed": false,
+      "formula": "TTM OperatingIncomeLoss/(MCAP+debt+preferred+minority-cash); EV<=0 missing",
+      "role": "primary"
+    },
+    "D2": {
+      "name": "FCF_YIELD",
+      "family": "value",
+      "sign": 1,
+      "kind": "accounting",
+      "uses_mcap": true,
+      "previously_exposed": false,
+      "formula": "(TTM CFO - TTM CapEx)/MCAP",
+      "role": "primary"
+    },
+    "D3": {
+      "name": "BM",
+      "family": "value",
+      "sign": 1,
+      "kind": "accounting",
+      "uses_mcap": true,
+      "previously_exposed": false,
+      "formula": "StockholdersEquity(e)/MCAP; <=0 missing",
+      "role": "primary"
+    },
+    "E1": {
+      "name": "SUE",
+      "family": "surprise",
+      "sign": 1,
+      "kind": "accounting",
+      "uses_mcap": false,
+      "previously_exposed": false,
+      "formula": "d=NI_q(t)-NI_q(t-4); d_e/sd(8 previous d), >=6, (s-e)<=135d",
+      "role": "primary"
+    },
+    "F1": {
+      "name": "LOW_VOL",
+      "family": "risk",
+      "sign": 1,
+      "kind": "price",
+      "uses_mcap": false,
+      "previously_exposed": true,
+      "formula": "-sd(252 daily total returns)*sqrt(252), >=240 valid",
+      "role": "primary"
+    },
+    "S1": {
+      "name": "MOM_3M",
+      "family": "momentum",
+      "sign": 1,
+      "kind": "price",
+      "uses_mcap": false,
+      "previously_exposed": false,
+      "formula": "TR(i)/TR(i-63)-1",
+      "role": "secondary"
+    },
+    "S2": {
+      "name": "MOM_IND_REL",
+      "family": "momentum",
+      "sign": 1,
+      "kind": "price",
+      "uses_mcap": false,
+      "previously_exposed": true,
+      "formula": "A1 - FF12 (PIT) median of A1 in U_PIT",
+      "role": "secondary"
+    },
+    "S3": {
+      "name": "MOM_PERSIST",
+      "family": "momentum",
+      "sign": 1,
+      "kind": "price",
+      "uses_mcap": false,
+      "previously_exposed": false,
+      "formula": "share of positive R_2..R_12",
+      "role": "secondary"
+    },
+    "S4": {
+      "name": "ROIC",
+      "family": "quality",
+      "sign": 1,
+      "kind": "accounting",
+      "uses_mcap": false,
+      "previously_exposed": true,
+      "formula": "factors.engine ROIC",
+      "role": "secondary"
+    },
+    "S5": {
+      "name": "EP",
+      "family": "value",
+      "sign": 1,
+      "kind": "accounting",
+      "uses_mcap": true,
+      "previously_exposed": false,
+      "formula": "TTM NI/MCAP",
+      "role": "secondary"
+    },
+    "S6": {
+      "name": "LOW_BETA",
+      "family": "risk",
+      "sign": 1,
+      "kind": "price",
+      "uses_mcap": false,
+      "previously_exposed": false,
+      "formula": "-beta of the A3 regression",
+      "role": "secondary"
+    }
+  },
+  "controls": {
+    "SIZE": "ln MCAP",
+    "DV63": "median close*volume over 63 sessions",
+    "LEVERAGE": "debt/Assets",
+    "note": "no IC; attribution and correlation only"
+  },
+  "tags": {
+    "ni": "factors.engine.TAGS['ni']",
+    "cfo": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+    ],
+    "revenue": [
+      "Revenues",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "SalesRevenueNet",
+      "RevenueFromContractWithCustomerIncludingAssessedTax"
+    ],
+    "revenue_growth": "first revenue tag with both TTM ending no earlier than the merged TTM, else merged series",
+    "gross_profit": [
+      "GrossProfit",
+      "revenue - (CostOfRevenue|CostOfGoodsAndServicesSold|CostOfGoodsSold)"
+    ],
+    "operating_income": [
+      "OperatingIncomeLoss"
+    ],
+    "assets": [
+      "Assets"
+    ],
+    "cash": "factors.engine.TAGS['cash']",
+    "equity": [
+      "StockholdersEquity",
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest - MinorityInterest"
+    ],
+    "capex": [
+      "PaymentsToAcquirePropertyPlantAndEquipment",
+      "PaymentsToAcquireProductiveAssets",
+      "0 flagged"
+    ],
+    "debt": [
+      "LongTermDebt",
+      "LongTermDebtAndCapitalLeaseObligations",
+      "LongTermDebtNoncurrent + (LongTermDebtCurrent|DebtCurrent|0)",
+      "+ (ShortTermBorrowings|0)",
+      "no long-term tag: 0 flagged debt_assumed_zero"
+    ],
+    "ev_extra": [
+      "PreferredStockValue",
+      "MinorityInterest"
+    ],
+    "shares": [
+      "dei:EntityCommonStockSharesOutstanding",
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+    ],
+    "public_float": [
+      "dei:EntityPublicFloat"
+    ]
+  },
+  "notation": {
+    "signal": "last session of each month",
+    "execution": "next session",
+    "visibility": "available_date < s",
+    "ttm_max_age_days": 180,
+    "ttm_annual_fallback_days": 456,
+    "instant_max_age_days": 200,
+    "sector": "last non-FALLBACK sector_events row, else UNKNOWN",
+    "mcap_float_ratio_range": [
+      0.5,
+      5
+    ],
+    "financials": "FF12 Money: no accounting factors, not in U_EVAL"
+  },
+  "universes": {
+    "required_factors": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3",
+      "C2",
+      "C3",
+      "D1",
+      "D2",
+      "D3",
+      "E1",
+      "F1"
+    ],
+    "dropped_factors": [
+      "C1"
+    ],
+    "min_mean_u_eval": 250,
+    "dropped_factor_rule": "u_own_primary",
+    "u_pit": "S&P 500 member at s, verified identity, no duplicate class, not terminal, priced and not halted",
+    "u_eval": "U_PIT, known non-Money sector, mcap reliable, all required factors present",
+    "u_own": "U_PIT with the factor; accounting factors also known non-Money sector (value: mcap reliable); primary universe of a dropped factor, gated and promotable on it",
+    "u_pit_all": "price factors only, financials included",
+    "u_unseen": "primary universe without the prior_research ledger",
+    "hist": "sp500hist-v1 members 1996-2012, price factors only"
+  },
+  "periods": {
+    "exploratory": {
+      "first_signal": "2012-12-01",
+      "horizon_end_before": "2026-12-09",
+      "subperiods": [
+        [
+          "2012-12-01",
+          "2016-11-30"
+        ],
+        [
+          "2016-12-01",
+          "2020-11-30"
+        ],
+        [
+          "2020-12-01",
+          "2026-12-31"
+        ]
+      ]
+    },
+    "historical": {
+      "first_signal": "1996-12-01",
+      "last_signal": "2012-12-31",
+      "horizon_end_on_or_before": "2012-12-31"
+    },
+    "prospective": "first quarterly signal strictly after the prospective protocol commit (2026-12-31 if frozen before, else 2027-03-31); no historical holdout"
+  },
+  "horizons_months": [
+    3,
+    6,
+    12,
+    24,
+    36
+  ],
+  "primary_horizon": 6,
+  "cells": [
+    {
+      "id": "A1|U_EVAL|3",
+      "factor": "A1",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "A1|U_EVAL|6",
+      "factor": "A1",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "A1|U_EVAL|12",
+      "factor": "A1",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "A1|U_EVAL|24",
+      "factor": "A1",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "A1|U_EVAL|36",
+      "factor": "A1",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "A1|U_UNSEEN|6",
+      "factor": "A1",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "A1|U_PIT_ALL|6",
+      "factor": "A1",
+      "universe": "U_PIT_ALL",
+      "horizon": 6
+    },
+    {
+      "id": "A1|HIST|6",
+      "factor": "A1",
+      "universe": "HIST",
+      "horizon": 6
+    },
+    {
+      "id": "A2|U_EVAL|3",
+      "factor": "A2",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "A2|U_EVAL|6",
+      "factor": "A2",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "A2|U_EVAL|12",
+      "factor": "A2",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "A2|U_EVAL|24",
+      "factor": "A2",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "A2|U_EVAL|36",
+      "factor": "A2",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "A2|U_UNSEEN|6",
+      "factor": "A2",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "A2|U_PIT_ALL|6",
+      "factor": "A2",
+      "universe": "U_PIT_ALL",
+      "horizon": 6
+    },
+    {
+      "id": "A2|HIST|6",
+      "factor": "A2",
+      "universe": "HIST",
+      "horizon": 6
+    },
+    {
+      "id": "A3|U_EVAL|3",
+      "factor": "A3",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "A3|U_EVAL|6",
+      "factor": "A3",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "A3|U_EVAL|12",
+      "factor": "A3",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "A3|U_EVAL|24",
+      "factor": "A3",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "A3|U_EVAL|36",
+      "factor": "A3",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "A3|U_UNSEEN|6",
+      "factor": "A3",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "A3|U_PIT_ALL|6",
+      "factor": "A3",
+      "universe": "U_PIT_ALL",
+      "horizon": 6
+    },
+    {
+      "id": "A3|HIST|6",
+      "factor": "A3",
+      "universe": "HIST",
+      "horizon": 6
+    },
+    {
+      "id": "B1|U_EVAL|3",
+      "factor": "B1",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "B1|U_EVAL|6",
+      "factor": "B1",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "B1|U_EVAL|12",
+      "factor": "B1",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "B1|U_EVAL|24",
+      "factor": "B1",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "B1|U_EVAL|36",
+      "factor": "B1",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "B1|U_UNSEEN|6",
+      "factor": "B1",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "B1|U_OWN|6",
+      "factor": "B1",
+      "universe": "U_OWN",
+      "horizon": 6
+    },
+    {
+      "id": "B2|U_EVAL|3",
+      "factor": "B2",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "B2|U_EVAL|6",
+      "factor": "B2",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "B2|U_EVAL|12",
+      "factor": "B2",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "B2|U_EVAL|24",
+      "factor": "B2",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "B2|U_EVAL|36",
+      "factor": "B2",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "B2|U_UNSEEN|6",
+      "factor": "B2",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "B2|U_OWN|6",
+      "factor": "B2",
+      "universe": "U_OWN",
+      "horizon": 6
+    },
+    {
+      "id": "B3|U_EVAL|3",
+      "factor": "B3",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "B3|U_EVAL|6",
+      "factor": "B3",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "B3|U_EVAL|12",
+      "factor": "B3",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "B3|U_EVAL|24",
+      "factor": "B3",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "B3|U_EVAL|36",
+      "factor": "B3",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "B3|U_UNSEEN|6",
+      "factor": "B3",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "B3|U_OWN|6",
+      "factor": "B3",
+      "universe": "U_OWN",
+      "horizon": 6
+    },
+    {
+      "id": "C1|U_OWN|3",
+      "factor": "C1",
+      "universe": "U_OWN",
+      "horizon": 3
+    },
+    {
+      "id": "C1|U_OWN|6",
+      "factor": "C1",
+      "universe": "U_OWN",
+      "horizon": 6
+    },
+    {
+      "id": "C1|U_OWN|12",
+      "factor": "C1",
+      "universe": "U_OWN",
+      "horizon": 12
+    },
+    {
+      "id": "C1|U_OWN|24",
+      "factor": "C1",
+      "universe": "U_OWN",
+      "horizon": 24
+    },
+    {
+      "id": "C1|U_OWN|36",
+      "factor": "C1",
+      "universe": "U_OWN",
+      "horizon": 36
+    },
+    {
+      "id": "C1|U_UNSEEN|6",
+      "factor": "C1",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "C2|U_EVAL|3",
+      "factor": "C2",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "C2|U_EVAL|6",
+      "factor": "C2",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "C2|U_EVAL|12",
+      "factor": "C2",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "C2|U_EVAL|24",
+      "factor": "C2",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "C2|U_EVAL|36",
+      "factor": "C2",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "C2|U_UNSEEN|6",
+      "factor": "C2",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "C2|U_OWN|6",
+      "factor": "C2",
+      "universe": "U_OWN",
+      "horizon": 6
+    },
+    {
+      "id": "C3|U_EVAL|3",
+      "factor": "C3",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "C3|U_EVAL|6",
+      "factor": "C3",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "C3|U_EVAL|12",
+      "factor": "C3",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "C3|U_EVAL|24",
+      "factor": "C3",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "C3|U_EVAL|36",
+      "factor": "C3",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "C3|U_UNSEEN|6",
+      "factor": "C3",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "C3|U_OWN|6",
+      "factor": "C3",
+      "universe": "U_OWN",
+      "horizon": 6
+    },
+    {
+      "id": "D1|U_EVAL|3",
+      "factor": "D1",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "D1|U_EVAL|6",
+      "factor": "D1",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "D1|U_EVAL|12",
+      "factor": "D1",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "D1|U_EVAL|24",
+      "factor": "D1",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "D1|U_EVAL|36",
+      "factor": "D1",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "D1|U_UNSEEN|6",
+      "factor": "D1",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "D1|U_OWN|6",
+      "factor": "D1",
+      "universe": "U_OWN",
+      "horizon": 6
+    },
+    {
+      "id": "D2|U_EVAL|3",
+      "factor": "D2",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "D2|U_EVAL|6",
+      "factor": "D2",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "D2|U_EVAL|12",
+      "factor": "D2",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "D2|U_EVAL|24",
+      "factor": "D2",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "D2|U_EVAL|36",
+      "factor": "D2",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "D2|U_UNSEEN|6",
+      "factor": "D2",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "D2|U_OWN|6",
+      "factor": "D2",
+      "universe": "U_OWN",
+      "horizon": 6
+    },
+    {
+      "id": "D3|U_EVAL|3",
+      "factor": "D3",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "D3|U_EVAL|6",
+      "factor": "D3",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "D3|U_EVAL|12",
+      "factor": "D3",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "D3|U_EVAL|24",
+      "factor": "D3",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "D3|U_EVAL|36",
+      "factor": "D3",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "D3|U_UNSEEN|6",
+      "factor": "D3",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "D3|U_OWN|6",
+      "factor": "D3",
+      "universe": "U_OWN",
+      "horizon": 6
+    },
+    {
+      "id": "E1|U_EVAL|3",
+      "factor": "E1",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "E1|U_EVAL|6",
+      "factor": "E1",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "E1|U_EVAL|12",
+      "factor": "E1",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "E1|U_EVAL|24",
+      "factor": "E1",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "E1|U_EVAL|36",
+      "factor": "E1",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "E1|U_UNSEEN|6",
+      "factor": "E1",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "E1|U_OWN|6",
+      "factor": "E1",
+      "universe": "U_OWN",
+      "horizon": 6
+    },
+    {
+      "id": "F1|U_EVAL|3",
+      "factor": "F1",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "F1|U_EVAL|6",
+      "factor": "F1",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "F1|U_EVAL|12",
+      "factor": "F1",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "F1|U_EVAL|24",
+      "factor": "F1",
+      "universe": "U_EVAL",
+      "horizon": 24
+    },
+    {
+      "id": "F1|U_EVAL|36",
+      "factor": "F1",
+      "universe": "U_EVAL",
+      "horizon": 36
+    },
+    {
+      "id": "F1|U_UNSEEN|6",
+      "factor": "F1",
+      "universe": "U_UNSEEN",
+      "horizon": 6
+    },
+    {
+      "id": "F1|U_PIT_ALL|6",
+      "factor": "F1",
+      "universe": "U_PIT_ALL",
+      "horizon": 6
+    },
+    {
+      "id": "F1|HIST|6",
+      "factor": "F1",
+      "universe": "HIST",
+      "horizon": 6
+    },
+    {
+      "id": "S1|U_EVAL|3",
+      "factor": "S1",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "S1|U_EVAL|6",
+      "factor": "S1",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "S1|U_EVAL|12",
+      "factor": "S1",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "S2|U_EVAL|3",
+      "factor": "S2",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "S2|U_EVAL|6",
+      "factor": "S2",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "S2|U_EVAL|12",
+      "factor": "S2",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "S3|U_EVAL|3",
+      "factor": "S3",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "S3|U_EVAL|6",
+      "factor": "S3",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "S3|U_EVAL|12",
+      "factor": "S3",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "S4|U_EVAL|3",
+      "factor": "S4",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "S4|U_EVAL|6",
+      "factor": "S4",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "S4|U_EVAL|12",
+      "factor": "S4",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "S5|U_EVAL|3",
+      "factor": "S5",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "S5|U_EVAL|6",
+      "factor": "S5",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "S5|U_EVAL|12",
+      "factor": "S5",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "S6|U_EVAL|3",
+      "factor": "S6",
+      "universe": "U_EVAL",
+      "horizon": 3
+    },
+    {
+      "id": "S6|U_EVAL|6",
+      "factor": "S6",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "S6|U_EVAL|12",
+      "factor": "S6",
+      "universe": "U_EVAL",
+      "horizon": 12
+    },
+    {
+      "id": "K2|U_EVAL|6",
+      "factor": "K2",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "K3|U_EVAL|6",
+      "factor": "K3",
+      "universe": "U_EVAL",
+      "horizon": 6
+    },
+    {
+      "id": "K4|U_EVAL|6",
+      "factor": "K4",
+      "universe": "U_EVAL",
+      "horizon": 6
+    }
+  ],
+  "statistics": {
+    "metric": "Spearman IC of the signed factor against total return, monthly overlapping cohorts",
+    "forward_return": "close of E to the first session >= E + h months (ranking_ic.forward_return)",
+    "hac": {
+      "estimator": "hansen_hodrick",
+      "kernel": "uniform",
+      "lags": "horizon_months - 1",
+      "fallback": "newey_west (Bartlett) when the Hansen-Hodrick variance is not positive",
+      "fallback_lags": "2 * horizon_months",
+      "applies_to": "every overlapping cohort t: promotion, indication, Holm, BH, secondary, Fama-MacBeth, blend differences"
+    },
+    "p_value": "one-sided in the registered direction; two-sided for B2",
+    "p_reference": {
+      "distribution": "student_t",
+      "df": "max(1, floor(monthly_cohorts / horizon_months) - 1)",
+      "applies_to": "every HAC t: promotion, indication, Holm and BH"
+    },
+    "bootstrap": {
+      "kind": "stationary",
+      "mean_block": 12,
+      "trials": 10000,
+      "seed": 0,
+      "level": 0.95
+    },
+    "monotonic_relation_test": "Patton-Timmermann over quintiles, descriptive",
+    "min_names_per_cohort": 20,
+    "min_names_per_sector": 10,
+    "annualisation": "mean(r_Q1 - r_universe) * 12 / h",
+    "non_overlapping": "cohorts every h months from January, simple t; 24M and 36M descriptive",
+    "redundancy": "mean cross-sectional Spearman, IC series correlation, pairwise Fama-MacBeth on ranks",
+    "multiple_testing": "Holm 5% = strong; Benjamini-Hochberg q <= 0.10 = promising; secondary cells raw p"
+  },
+  "families": {
+    "F_P": {
+      "members": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "D3",
+        "E1",
+        "F1"
+      ],
+      "holm_alpha": 0.05,
+      "bh_q": 0.1,
+      "missing_p": 1.0
+    },
+    "F_S": {
+      "members": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "holm_alpha": 0.05,
+      "bh_q": 0.1,
+      "missing_p": 1.0,
+      "promotable": false
+    },
+    "F_C": {
+      "max_tests": 8,
+      "holm_alpha": 0.05,
+      "bh_q": 0.1,
+      "only_after": "GO"
+    }
+  },
+  "gates": {
+    "bh_q": 0.1,
+    "min_ic": 0.02,
+    "consistency_horizons": [
+      3,
+      12
+    ],
+    "min_subperiods": 2,
+    "min_q1_excess_pp_year": 1.0,
+    "exposed_requires_positive_unseen_q1_excess": true,
+    "abandoned_if_fails": [
+      "g1_sign",
+      "g2_bh"
+    ]
+  },
+  "decision": {
+    "family": "F_P",
+    "factor_families": [
+      "momentum",
+      "growth",
+      "quality",
+      "value",
+      "surprise",
+      "risk"
+    ],
+    "go": "at least one promoted factor that stays promoted in every mandatory sensitivity",
+    "indication": {
+      "max_p": 0.05,
+      "min_ic": 0.02,
+      "min_q1_excess_pp_year": 1.0,
+      "min_subperiods": 2,
+      "requires": [
+        "unseen_same_sign",
+        "hist_same_sign_for_price_factors"
+      ],
+      "evaluated_on": "base",
+      "note": "two-sided p for B2"
+    },
+    "hold": "no GO, and indications in >= min_families families or a promoted factor that is not robust",
+    "min_families": 2,
+    "stop": "everything else",
+    "composites_count": false,
+    "max_hold_hypotheses": 3,
+    "post_hoc_amendment": "no decision: nothing is promoted"
+  },
+  "cfo_momentum": {
+    "factors": [
+      "A1",
+      "B1"
+    ],
+    "blends": {
+      "K2": {
+        "B1": 0.7,
+        "A1": 0.3
+      },
+      "K3": {
+        "B1": 0.5,
+        "A1": 0.5
+      },
+      "K4": {
+        "B1": 0.3,
+        "A1": 0.7
+      }
+    },
+    "horizon": 6,
+    "universe": "U_EVAL",
+    "role": "Fama-MacBeth and blends are descriptive and do not enter the decision"
+  },
+  "composites": {
+    "ranks": "ordinal percentile ranks in U_EVAL, ties by mean, each factor signed",
+    "F_C": {
+      "K2": {
+        "B1": 0.7,
+        "A1": 0.3
+      },
+      "K3": {
+        "B1": 0.5,
+        "A1": 0.5
+      },
+      "K4": {
+        "B1": 0.3,
+        "A1": 0.7
+      },
+      "K6": {
+        "C1": 0.5,
+        "A1": 0.5
+      },
+      "K7": {
+        "C1": 0.5,
+        "D1": 0.5
+      },
+      "K8": {
+        "D1": 0.5,
+        "A1": 0.5
+      },
+      "K9": {
+        "C1": 0.3333333333333333,
+        "D1": 0.3333333333333333,
+        "A1": 0.3333333333333333
+      },
+      "K10": "equal weight of all promoted primaries, only if >= 2"
+    },
+    "weight_grid": [
+      1.0,
+      0.7,
+      0.5,
+      0.3,
+      0.0
+    ],
+    "cross_validation": {
+      "folds": 5,
+      "purge_months": 6,
+      "embargo_months": 1,
+      "select_by": "training IC"
+    }
+  },
+  "portfolios": {
+    "only": "promoted hypotheses, at most 3, by HAC t of the 6M IC, after GO and user confirmation",
+    "primary": {
+      "long_only": true,
+      "universe": "U_EVAL",
+      "names": 30,
+      "weights": "equal",
+      "calendar": "quarterly",
+      "signal_months": [
+        12,
+        3,
+        6,
+        9
+      ],
+      "band_rank": 60,
+      "sector_cap": 0.3,
+      "fee": 0.001,
+      "engine": "backtesting.corrected.simulate"
+    },
+    "grid": {
+      "names": [
+        5,
+        10,
+        20,
+        50,
+        "top_quintile"
+      ],
+      "weights": [
+        "linear_rank",
+        "inverse_vol63_cap_2_over_n"
+      ],
+      "calendar": [
+        "quarterly x3 offsets",
+        "semiannual x6",
+        "annual x12"
+      ],
+      "band": [
+        "none"
+      ],
+      "sector_cap": [
+        "none"
+      ],
+      "fee": [
+        0.0025,
+        0.005
+      ],
+      "core_satellite_spy": [
+        0.7,
+        0.5
+      ],
+      "max_configs": 32
+    },
+    "isolation": {
+      "cfo_weights": [
+        1.0,
+        0.7,
+        0.5,
+        0.3,
+        0.0
+      ],
+      "specs": [
+        "S02",
+        "S06"
+      ],
+      "dataset": "sp500pit-v4",
+      "reconciliation": "w=0.7 reproduces the audit S02 on v3"
+    }
+  },
+  "costs": {
+    "base_fee": 0.001,
+    "sensitivities": [
+      0.0025,
+      0.005
+    ]
+  },
+  "benchmarks": {
+    "primary": "SPY",
+    "others": [
+      "QQQ",
+      "EW U_EVAL",
+      "EW U_PIT",
+      "random N from U_EVAL",
+      "random sector matched",
+      "random beta tercile matched",
+      "French five factors plus momentum"
+    ],
+    "random_portfolios": 1000
+  },
+  "overfitting": {
+    "tests": [
+      "White Reality Check",
+      "Hansen SPA",
+      "deflated Sharpe",
+      "CSCV PBO (S=16)",
+      "paired block bootstrap (block 63)",
+      "yearly selection walk-forward from 2016"
+    ],
+    "bootstrap_trials": 5000,
+    "mean_block": 63,
+    "audit_trials": 144
+  },
+  "success_criteria": {
+    "1": "CAGR excess over SPY >= 1.0pp at 10bp and >= 0.5pp at 25bp",
+    "2": "excess over EW U_EVAL >= 1.0pp",
+    "3": "max drawdown <= SPY + 5pp, volatility <= 1.2x SPY, beta <= 1.2",
+    "4": "positive excess in >= 2 of 3 subperiods and >= 50% of calendar years",
+    "5": "excess > 0 without the 5 largest contributors",
+    "6": "percentile >= 90 against random portfolios",
+    "7": "mean of calendar offsets >= 0.5pp",
+    "8": ">= 70% of grid variants with excess > 0",
+    "9": "factor or composite promoted (BH q <= 0.10)",
+    "10": "paired bootstrap one-sided p of excess over EW <= 0.20",
+    "11": "price hypotheses: excess over EW in HIST >= 0",
+    "abandon_if_fails": [
+      "1",
+      "2",
+      "6"
+    ]
+  },
+  "sensitivities": [
+    {
+      "id": "df_void",
+      "kind": "void_day",
+      "events": [
+        [
+          "DF",
+          "2013-05-24"
+        ]
+      ],
+      "changes_prices": true
+    },
+    {
+      "id": "dxc_frc_void",
+      "kind": "void_day",
+      "events": [
+        [
+          "DXC",
+          "2020-03-24"
+        ],
+        [
+          "FRC",
+          "2023-05-03"
+        ]
+      ],
+      "changes_prices": true
+    },
+    {
+      "id": "sivb_sbny_zero",
+      "kind": "settlement_zero",
+      "labels": [
+        "SIVB",
+        "SBNY"
+      ]
+    },
+    {
+      "id": "unverified_minus30",
+      "kind": "terminal_return",
+      "value": -0.3,
+      "verified": [
+        "ABMD",
+        "ADT-201604",
+        "AES",
+        "AET-201811",
+        "AGN",
+        "AGN-201503",
+        "ALTR-201512",
+        "ANSS",
+        "APC-201908",
+        "ARG-201605",
+        "ATVI",
+        "AVB",
+        "BCR-201712",
+        "BEAM-201404",
+        "BMC-201309",
+        "BMS",
+        "CA-201811",
+        "CAM-201604",
+        "CB-201601",
+        "CCE",
+        "CELG",
+        "CERN",
+        "CFN-201503",
+        "CMCSK-201512",
+        "COL-201811",
+        "COV-201501",
+        "CPGX-201606",
+        "CSRA-201804",
+        "CTLT",
+        "CTRA",
+        "CTXS",
+        "CVC-201606",
+        "CVH-201305",
+        "CXO",
+        "DAY",
+        "DD-201708",
+        "DELL-201310",
+        "DFS",
+        "DISCK",
+        "DOW-201708",
+        "DRE",
+        "DTV-201507",
+        "EA",
+        "ESRX-201812",
+        "ETFC",
+        "EVHC-201810",
+        "FDO-201507",
+        "FLIR",
+        "FOX-201903",
+        "FOXA-201903",
+        "FRX-201406",
+        "FTI-201701",
+        "GAS-201606",
+        "GMCR-201603",
+        "HAR-201703",
+        "HCBK-201510",
+        "HES",
+        "HNZ-201306",
+        "HOLX",
+        "HOT-201609",
+        "HSP-201509",
+        "INFO-202203",
+        "IPG",
+        "JCI-201609",
+        "JNPR",
+        "K",
+        "KRFT-201507",
+        "KVUE",
+        "LLL",
+        "LLTC-201703",
+        "LO-201506",
+        "LSI-201405",
+        "MJN-201706",
+        "MOLX-201312",
+        "MON-201806",
+        "MRO",
+        "MWV-201507",
+        "MXIM",
+        "NBL",
+        "NLSN",
+        "NYX-201311",
+        "PBCT",
+        "PCL-201602",
+        "PCP-201601",
+        "PETM-201503",
+        "PLL-201508",
+        "POM-201603",
+        "PXD",
+        "RAI-201707",
+        "RHT",
+        "RTN",
+        "SCG-201812",
+        "SNDK-201605",
+        "SNI-201803",
+        "SPLS-201709",
+        "STI-201912",
+        "STJ-201701",
+        "TE-201606",
+        "TECH",
+        "TEG-201506",
+        "TIF",
+        "TSS",
+        "TWC-201605",
+        "TWTR",
+        "TWX-201806",
+        "VAR",
+        "VIAB",
+        "WBA",
+        "WBD",
+        "WCG",
+        "WFM-201708",
+        "WRK",
+        "XL-201809",
+        "XLNX"
+      ],
+      "excluded_labels": [
+        "SIVB",
+        "SBNY"
+      ]
+    },
+    {
+      "id": "unverified_0",
+      "kind": "terminal_return",
+      "value": 0.0,
+      "verified": [
+        "ABMD",
+        "ADT-201604",
+        "AES",
+        "AET-201811",
+        "AGN",
+        "AGN-201503",
+        "ALTR-201512",
+        "ANSS",
+        "APC-201908",
+        "ARG-201605",
+        "ATVI",
+        "AVB",
+        "BCR-201712",
+        "BEAM-201404",
+        "BMC-201309",
+        "BMS",
+        "CA-201811",
+        "CAM-201604",
+        "CB-201601",
+        "CCE",
+        "CELG",
+        "CERN",
+        "CFN-201503",
+        "CMCSK-201512",
+        "COL-201811",
+        "COV-201501",
+        "CPGX-201606",
+        "CSRA-201804",
+        "CTLT",
+        "CTRA",
+        "CTXS",
+        "CVC-201606",
+        "CVH-201305",
+        "CXO",
+        "DAY",
+        "DD-201708",
+        "DELL-201310",
+        "DFS",
+        "DISCK",
+        "DOW-201708",
+        "DRE",
+        "DTV-201507",
+        "EA",
+        "ESRX-201812",
+        "ETFC",
+        "EVHC-201810",
+        "FDO-201507",
+        "FLIR",
+        "FOX-201903",
+        "FOXA-201903",
+        "FRX-201406",
+        "FTI-201701",
+        "GAS-201606",
+        "GMCR-201603",
+        "HAR-201703",
+        "HCBK-201510",
+        "HES",
+        "HNZ-201306",
+        "HOLX",
+        "HOT-201609",
+        "HSP-201509",
+        "INFO-202203",
+        "IPG",
+        "JCI-201609",
+        "JNPR",
+        "K",
+        "KRFT-201507",
+        "KVUE",
+        "LLL",
+        "LLTC-201703",
+        "LO-201506",
+        "LSI-201405",
+        "MJN-201706",
+        "MOLX-201312",
+        "MON-201806",
+        "MRO",
+        "MWV-201507",
+        "MXIM",
+        "NBL",
+        "NLSN",
+        "NYX-201311",
+        "PBCT",
+        "PCL-201602",
+        "PCP-201601",
+        "PETM-201503",
+        "PLL-201508",
+        "POM-201603",
+        "PXD",
+        "RAI-201707",
+        "RHT",
+        "RTN",
+        "SCG-201812",
+        "SNDK-201605",
+        "SNI-201803",
+        "SPLS-201709",
+        "STI-201912",
+        "STJ-201701",
+        "TE-201606",
+        "TECH",
+        "TEG-201506",
+        "TIF",
+        "TSS",
+        "TWC-201605",
+        "TWTR",
+        "TWX-201806",
+        "VAR",
+        "VIAB",
+        "WBA",
+        "WBD",
+        "WCG",
+        "WFM-201708",
+        "WRK",
+        "XL-201809",
+        "XLNX"
+      ],
+      "excluded_labels": [
+        "SIVB",
+        "SBNY"
+      ]
+    },
+    {
+      "id": "contingent_nominal",
+      "kind": "contingent",
+      "rights": {
+        "WBA": {
+          "cash_usd": 11.45,
+          "contingent_usd": 3.0
+        },
+        "ABMD": {
+          "cash_usd": 380.0,
+          "contingent_usd": 35.0
+        },
+        "CELG": {
+          "cash_usd": 106.41,
+          "contingent_usd": 9.0
+        },
+        "HOLX": {
+          "cash_usd": 76.0,
+          "contingent_usd": 3.0
+        }
+      }
+    },
+    {
+      "id": "f17_yahoo",
+      "kind": "day_return",
+      "events": [
+        [
+          "A",
+          "2014-11-03",
+          0.03282
+        ],
+        [
+          "EBAY",
+          "2015-07-20",
+          0.024021
+        ],
+        [
+          "YUM",
+          "2016-11-01",
+          -0.021560000000000003
+        ],
+        [
+          "CAG",
+          "2016-11-10",
+          -0.078689
+        ],
+        [
+          "PNR",
+          "2018-05-01",
+          -0.008071
+        ],
+        [
+          "BBWI",
+          "2021-08-03",
+          0.021547
+        ],
+        [
+          "ZBH",
+          "2022-03-01",
+          0.005301
+        ],
+        [
+          "GE",
+          "2023-01-04",
+          0.058204000000000006
+        ],
+        [
+          "MMM",
+          "2024-04-01",
+          0.060129
+        ]
+      ],
+      "changes_prices": true
+    },
+    {
+      "id": "current_sector",
+      "kind": "current_sector"
+    },
+    {
+      "id": "mrna_excluded",
+      "kind": "exclude",
+      "labels": [
+        "MRNA"
+      ]
+    },
+    {
+      "id": "exclude_debt_assumed_zero",
+      "kind": "exclude_flag",
+      "flag": "debt_assumed_zero"
+    },
+    {
+      "id": "exclude_mcap_fallback",
+      "kind": "exclude_flag",
+      "flag": "mcap_fallback"
+    },
+    {
+      "id": "hist_delisting_minus30",
+      "kind": "hist_delisting",
+      "sample": "hist",
+      "value": -0.3,
+      "drop": 0.8,
+      "sessions": 252
+    }
+  ],
+  "f17_events_expected": 9,
+  "budgets": {
+    "factor_cell": 130,
+    "portfolio_config": 120
+  },
+  "primary_tests": 14,
+  "secondary_tests": 6,
+  "seed": 0,
+  "data_paths": {
+    "pit": "pit/sp500pit-v4",
+    "hist": "pit/sp500hist-v1",
+    "panel": "derived/panel-fd-v1",
+    "panel_hist": "derived/panel-fdhist-v1",
+    "panel:df_void": "derived/panel-fd-v1-df_void",
+    "panel:dxc_frc_void": "derived/panel-fd-v1-dxc_frc_void",
+    "panel:f17_yahoo": "derived/panel-fd-v1-f17_yahoo"
+  },
+  "panel_feature_sets": {
+    "panel": "fd-v1",
+    "panel_hist": "fdhist-v1"
+  },
+  "amendments": "code or data hashes only; after results they are post hoc and promote nothing",
+  "code": {
+    "factors/engine.py": "59532cf298f95dfb10e847382b1cfc6d325287f1d8f7a22b7b2db321735a84fb",
+    "factors/library.py": "6c88f44c5df3f9196d10d35d68619790f846719c9b2d976a2f9a8db5a8b85a93",
+    "factors/market_cap.py": "80333618e8f768da8f1f667257c4dc4a89fd9ac2556e9978ffe0e343d506803c",
+    "factors/panel.py": "0e647fea30faa4541bbd237b05cc84860406a1b5d31241fe19dac4d179badb6f",
+    "validation/pit_data.py": "1a672a84d5dff6cc51837a2ede81d6bf8ec27966bf8ffcd2689b1d01aec0da24",
+    "validation/independent.py": "c80863ba367c7bfe25005749a56978a4817cc263c157468c758d879859ba3ce8",
+    "validation/inference.py": "be5f8f9a47d23fbffaa9cc255241d8524c4e4d4c4d1d490579fdee09087216cc",
+    "validation/ranking_ic.py": "780a98b19e323ec0a3317787d8f0ced47765621995097e116ae46190f5bc9349",
+    "validation/factor_eval.py": "6d0f9ebd73305400bd2f04266e89d6d95bba6ade23b487e2f34a499f8b5b582e",
+    "validation/fd_protocol.py": "9afa0a7f8658e2bc87e59413f7d92dfdbd8bd0ce54511f8458085164729b52c0",
+    "validation/fd_registry.py": "1b9eb61757ea20f973fe5af96f80832289ddc397a22328fd84a0d49dbbf861be",
+    "backtesting/corrected.py": "077c3c4abd154a1eb2eb94c1938bc601d8bc4c7047f277335c762d9f621c937b"
+  },
+  "inputs": {
+    "results/factor-discovery/integrity/spinoff_consistency.csv": "c364ce64227a8cfc408b0e5bd02d2981234b66e96acaa5b13db59aa11c582842",
+    "datasets/price_overrides.csv": "a13c049ebc225eeb75763fe8d3aa6bf163aec53850f447440ab87b726a054df8",
+    "datasets/settlement_evidence.csv": "190cebcf158c53a84aa96fc813e7bd1046b128ba93ac812870ebe24973912d37",
+    "datasets/settlement_overrides.csv": "73b8ffa7c2eaf07c126c6b74b3c0d45f386814985adbfa4493c87d2c0de7da83",
+    "datasets/settlement_contingents.csv": "4862aa566762e3a465f77adafbeb261a45116eccf9cc8e0a39978d1f782a56da"
+  },
+  "data": {
+    "pit": "f5de1b20c634fe6d13216773a7c1bae65244186b33d663ab655cea32c9ca9592",
+    "hist": "5bcbfbcdd5e2c637fab8f7e1573311a8e35a65730237c80a9721b200a990f513",
+    "panel": "f29ba8fedce9a1ab2508f4c4492887416009826af09cfb891472a9f05fa92a7d",
+    "panel_hist": "3c3cc4a05c0340c3773675600c9dfa516ef49b369b7cd686955d85759c7e1f14",
+    "panel:df_void": "c4863c64e0ef7d4fb88a75e4b2abd2030b83c20ab3dea8c2b17fc9c08de0f62a",
+    "panel:dxc_frc_void": "bcd19627cd90bf1b890357a53eb038d797d9b7c23a14b88c53affaed8450ee16",
+    "panel:f17_yahoo": "5dc26546978adf91031586d2444f155d4ccac904881dd241a890697c5a8a57f2"
+  },
+  "code_commit": "56f5743fac11c1dea354a3741cc908856f266236",
+  "frozen_on": "2026-12-11"
+}
