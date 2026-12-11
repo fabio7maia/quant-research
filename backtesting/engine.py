@@ -8,18 +8,23 @@ import math
 import statistics as st
 from strategies.ranking import SPECS, plan
 
-def simulate(data, signals, start, end, spec, fee=.001, initial=10000., phase=0, planner=None):
+def simulate(data, signals, start, end, spec, fee=.001, initial=10000., phase=0, planner=None,
+             exec_filter=True, last_day_exit=False):
+    """exec_filter=False (V5) and last_day_exit=True (V6) are diagnostics, never the legacy rule."""
     mode,allocation,n,freq=spec
     dates=[d for d in data.days if start<=d<=end]
     if len(dates)<2: raise ValueError("At least two common sessions required")
     cash=initial; holdings={}; last={}; nav=[]; fills=[]; decisions=[]
     initialized=False; missing=forced=0
+    following=dict(zip(data.days,data.days[1:])) if last_day_exit else {}
+    def stays(t,d):
+        return data.member(t,d) and (not last_day_exit or d not in following or data.member(t,following[d]))
     for d in dates:
         flow=0.; fees=0.
         for t in list(holdings):
             if d in data.P[t] and (t,d) not in data.halts:
                 last[t]=data.P[t][d]
-                if t not in ("SPY","QQQ") and not data.member(t,d):
+                if t not in ("SPY","QQQ") and not stays(t,d):
                     qty=holdings.pop(t); v=qty*last[t]; c=v*fee
                     cash+=v-c; flow+=v; fees+=c; forced+=1
                     fills.append(dict(date=d,symbol=t,delta_shares=-qty,price=last[t],notional=v,reason="membership_exit"))
@@ -29,7 +34,8 @@ def simulate(data, signals, start, end, spec, fee=.001, initial=10000., phase=0,
             initialized=True
             w=(planner(d,signals[d],mode,allocation,n,holdings,data.G5) if planner is not None
                else plan(signals[d],mode,allocation,n,holdings,data.G5))
-            w={t:v for t,v in w.items() if t in ("SPY","QQQ") or data.member(t,d)}
+            if exec_filter:
+                w={t:v for t,v in w.items() if t in ("SPY","QQQ") or stays(t,d)}
             locked={t:q for t,q in holdings.items() if d not in data.P[t] or (t,d) in data.halts}
             lv=sum(q*last[t] for t,q in locked.items())
             cur={t:q*last[t] for t,q in holdings.items() if t not in locked}
@@ -70,17 +76,44 @@ def combine(sleeves, initial=10000.):
                 missing_position_days=sum(s["missing_position_days"] for s in sleeves),
                 forced_exits=sum(s["forced_exits"] for s in sleeves))
 
-def run(data, signals, strategy,start,end,fee=.001,initial=10000.):
+def run(data, signals, strategy,start,end,fee=.001,initial=10000.,phase=0,**options):
+    """strategy is a legacy ID or a (selector, allocation, positions, frequency) tuple."""
     if strategy=="S04":
         ids=["S01","S06","S07","S10"]
-        return combine([simulate(data,signals,start,end,SPECS[k],fee,initial/4) for k in ids],initial)
+        return combine([simulate(data,signals,start,end,SPECS[k],fee,initial/4,**options) for k in ids],initial)
     if strategy=="S11":
-        return combine([simulate(data,signals,start,end,SPECS["S01"],fee,initial/6,p) for p in range(6)],initial)
-    return simulate(data,signals,start,end,SPECS[strategy],fee,initial)
+        return combine([simulate(data,signals,start,end,SPECS["S01"],fee,initial/6,p,**options) for p in range(6)],initial)
+    spec=SPECS[strategy] if isinstance(strategy,str) else strategy
+    return simulate(data,signals,start,end,spec,fee,initial,phase,**options)
 
-def metrics(result):
-    nav=result["nav"]; v=[r["nav"] for r in nav]; initial=result["initial"]
+def extended(result, g5):
+    """Reported checkpoint measures beyond metrics(): concentration and pre-v8 turnover."""
+    nav=result["nav"]
     years=(nav[-1]["date"]-nav[0]["date"]).days/365.25
+    forced=collections.defaultdict(float)
+    for f in result["fills"]:
+        if f["reason"]=="membership_exit": forced[f["date"]]+=f["notional"]
+    top=[]; group=[]
+    for row in nav:
+        groups=collections.defaultdict(float)
+        for t,v in row["book"].items(): groups[g5.get(t,t)]+=v
+        top.append(max(row["book"].values(),default=0)/row["nav"])
+        group.append(max(groups.values(),default=0)/row["nav"])
+    return dict(annual_turnover_excl_forced=sum((r["turnover_notional"]-forced[r["date"]])/r["nav"] for r in nav)/years,
+                mean_max_weight_pct=100*st.mean(top), mean_max_group_weight_pct=100*st.mean(group))
+
+def annual_returns(result):
+    out={}; last={}
+    for r in result["nav"]: last[r["date"].year]=r["nav"]
+    previous=result["initial"]
+    for year,v in sorted(last.items()):
+        out[str(year)]=100*(v/previous-1); previous=v
+    return out
+
+def metrics(result, anchor=None):
+    """anchor (V7) replaces the first execution date as the start of the CAGR clock."""
+    nav=result["nav"]; v=[r["nav"] for r in nav]; initial=result["initial"]
+    years=(nav[-1]["date"]-(anchor or nav[0]["date"])).days/365.25
     r=[v[0]/initial-1]+[y/x-1 for x,y in zip(v,v[1:])]
     peak=initial; dd=0
     for x in v: peak=max(peak,x); dd=min(dd,x/peak-1)

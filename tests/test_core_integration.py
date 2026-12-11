@@ -14,6 +14,9 @@ from factors.engine import Data
 from strategies.ranking import SUPPORTED
 from backtesting.engine import run, metrics
 from validation.robustness import summarize
+from backtesting.run import run_protocol
+from validation.parity import protocol_report
+from validation.legacy_diagnostics import variant_table
 
 class CoreIntegration(unittest.TestCase):
     def test_complete_synthetic_core(self):
@@ -41,7 +44,7 @@ class CoreIntegration(unittest.TestCase):
                     rec={"end":str(end),"val":val,"filed":str(end+dt.timedelta(days=25)),"accn":f"{cik}-{end.year}-{end.month:02d}","form":"10-K" if end.month==12 else "10-Q"}
                     if start is not None: rec["start"]=str(start)
                     facts.setdefault(tag,{"units":{"USD":[]}})["units"]["USD"].append(rec)
-                for year in range(2021,2026):
+                for year in range(2009,2027):
                     for q in range(1,5):
                         month=q*3; end=dt.date(year,month,calendar.monthrange(year,month)[1]);start=dt.date(year,month-2,1)
                         fact("Assets",1000+i*10,end)
@@ -101,4 +104,26 @@ class CoreIntegration(unittest.TestCase):
             ensemble=summarize(data,signals,start,end,"S04",random_trials=5,bootstrap_trials=20,seed=12)
             self.assertIsNone(ensemble["random_control"])
             self.assertEqual(len(ensemble["costs"]),4)
+            self.protocol(data,root)
+    def protocol(self,data,root):
+        """The frozen-protocol run, its parity report and the variant table, on synthetic data."""
+        manifest=run_protocol(data,root/"legacy",commit="0"*40,non_reproducible=True)
+        self.assertEqual(manifest["end"],dt.date(2026,11,30))
+        self.assertEqual(manifest["coverage"]["signals"],167)
+        report=protocol_report(root/"legacy/run.json")
+        refs=report["rows"]
+        self.assertEqual(len(refs),len(Path("results/independent-audit/frozen/checkpoints-v1.csv").read_text().splitlines())-1)
+        missing={r["reason"] for r in refs if r["status"]=="not_computed"}
+        self.assertNotIn("no run for this configuration",missing)
+        self.assertEqual(set(report["strategies"]),set(SUPPORTED)|{"S09"})
+        self.assertTrue(all("reproduced" in report["strategies"][k] for k in SUPPORTED))
+        # S08 is run with v6 eligibility, with v7 kept as the V9 sensitivity.
+        profiles={r["profile"] for r in manifest["results"] if r["strategy"]=="S08" and r["window"]=="R"}
+        self.assertEqual(profiles,{"v6","v7"})
+        table,_=variant_table(data,["S01","S08","SPY"])
+        self.assertEqual(table["SPY"]["variants"]["V1"]["status"],"not_applicable")
+        self.assertEqual(table["S01"]["variants"]["V9"]["status"],"not_applicable")
+        for variant in ("V1","V2","V3","V4","V5","V6","V7","V8","V10"):
+            self.assertIn("cagr_pct",table["S01"]["variants"][variant],variant)
+        self.assertIn("cagr_pct",table["S08"]["variants"]["V9"])
 if __name__=="__main__": unittest.main()

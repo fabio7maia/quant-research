@@ -17,7 +17,7 @@ import subprocess
 from backtesting.engine import simulate, run, metrics
 from factors.engine import Data
 from ingestion.normalize import digest
-from strategies.ranking import SPECS
+from strategies.ranking import ELIGIBILITY, SPECS
 
 STOCK_IDS=("S01","S02","S03","S04","S05","S06","S07","S08","S10","S11")
 FEES=(0.,.001,.0025,.005)
@@ -194,7 +194,7 @@ def subperiods(data,strategy):
         if data.days[0]>start or data.days[-1]<end:
             # Jan 1 can be a holiday; data contains warm-up before the window.
             out.append(dict(period=label,status="outside_available_data"));continue
-        signals=data.signals(start,end)
+        signals=data.signals(start,end,ELIGIBILITY.get(strategy,"v7"))
         out.append(dict(period=label,status="executed",metrics={k:metrics(run(data,signals,k,start,end))
                          for k in (strategy,"SPY","QQQ","EqualWeight")}))
     return out
@@ -214,7 +214,7 @@ def main():
     data=Data(root/"raw"/a.dataset,root/"normalized"/a.dataset,root/"validation"/(a.dataset+".json"))
     start,end=dt.date(2013,1,1),dt.date(2025,12,31)
     if data.days[0]>start or data.days[-1]<end: raise ValueError("Full frozen period required")
-    signals=data.signals(start,end)
+    profiles={p:data.signals(start,end,p) for p in sorted({ELIGIBILITY.get(k,"v7") for k in (STOCK_IDS if a.strategy=="all" else (a.strategy,))})}
     a.out.mkdir(parents=True,exist_ok=False)
     ids=STOCK_IDS if a.strategy=="all" else (a.strategy,)
     def write(path,obj):
@@ -230,7 +230,7 @@ def main():
     write(a.out/"config.json",config)
     summary={}
     for k in ids:
-        report=summarize(data,signals,start,end,k,a.random_trials,a.bootstrap_trials,a.seed)
+        report=summarize(data,profiles[ELIGIBILITY.get(k,"v7")],start,end,k,a.random_trials,a.bootstrap_trials,a.seed)
         report["subperiods"]=subperiods(data,k)
         write(a.out/(k+".json"),report)
         summary[k]={"baseline":report["baseline"],"random_candidate_percentile":report["random_control"]["candidate_percentile"] if report["random_control"] else None}
