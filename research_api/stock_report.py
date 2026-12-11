@@ -45,7 +45,7 @@ const names=C.map(c=>c.ticker);
 $("meta").textContent=d.as_of+" · "+d.dataset+" · "+d.coverage.complete+"/"+d.coverage.active+" complete scores · historical snapshot";
 $("notice").textContent=d.notice;
 $("missing").textContent=Object.entries(d.unavailable).map(([k,v])=>k+": "+v).join(" · ");
-table("overview",["Metric",...names],[["Company",...C.map(c=>c.company)],["Sector",...C.map(c=>c.sector)],["Close (USD)",...C.map(c=>fmt(c.price_close_usd))],["Coverage",...C.map(c=>c.status)],["Balanced score /100",...C.map(c=>pts(c.balanced))],["Weight stability ≥85",...C.map(c=>pct(c.stability85))]]);
+table("overview",["Metric",...names],[["Company",...C.map(c=>c.company)],["Sector",...C.map(c=>c.sector)],["Close (USD)",...C.map(c=>fmt(c.price_close_usd))],["Coverage",...C.map(c=>c.status)],["Balanced score /100",...C.map(c=>pts(c.balanced))],["Score change (points)",...C.map(c=>{const h=c.history;return h.length>1&&num(h[h.length-2].row?.balanced)&&num(c.balanced)?pts(c.balanced-h[h.length-2].row.balanced):"—"})],["Weight stability ≥85",...C.map(c=>pct(c.stability85))]]);
 const methods=Object.keys(d.evidence);
 table("methods",["Method",...names,"Historical verdict"],methods.map(k=>[k+" · "+d.evidence[k].name,...C.map(c=>Object.entries(c.methods[k].components).map(([m,z])=>m+": "+(z?fmt(z.score*(m==="Consensus"?1:100))+" (#"+z.rank+"/"+z.universe_size+")":"—")).join(" / ")),d.evidence[k].final_verdict]));
 let weights=[...d.presets.balanced].map(x=>x*100);
@@ -58,8 +58,10 @@ C.forEach((c,i)=>{if(!active[i]||!A.every(a=>num(c.signals[a])))return;s.append(
 function legends(){for(const id of ["legend","histlegend"]){$(id).replaceChildren();C.forEach((c,i)=>{const l=el("label"),b=el("input");b.type="checkbox";b.checked=active[i];b.onchange=()=>{active[i]=b.checked;legends();radar();history()};l.style.color=colors[i];l.append(b,document.createTextNode(c.ticker+(c.status==="complete"?"":" (incomplete)")));$(id).append(l)})}}
 function updateWeights(){const sum=weights.reduce((a,b)=>a+b,0);A.forEach((_,i)=>{$("w"+i).textContent=sum?(weights[i]/sum*100).toFixed(1)+"%":"—"});table("weighted",["Company","Weighted score /100"],C.map(c=>[c.ticker,sum&&A.every(a=>num(c.signals[a]))?pts(A.reduce((s,a,i)=>s+c.signals[a]*weights[i]/sum,0)):"—"]))}
 function controls(){$("weights").replaceChildren();A.forEach((a,i)=>{let l=el("label",a);l.className="weight";let input=el("input");input.type="range";input.min=0;input.max=100;input.step=.1;input.value=weights[i];input.oninput=()=>{weights[i]=Number(input.value);updateWeights()};let val=el("span");val.id="w"+i;l.append(input,val);$("weights").append(l)});updateWeights()}
+$("presets").replaceChildren();
 Object.entries(d.presets).forEach(([k,v])=>{let b=el("button",k.replace("_"," "));b.onclick=()=>{weights=v.map(x=>x*100);controls()};$("presets").append(b," ")});
 const metrics=[["balanced","Balanced score"],...A.map(a=>["signal:"+a,a]),...Object.entries(d.raw_labels).map(([k,v])=>["raw:"+k,v])];
+$("metric").replaceChildren();
 metrics.forEach(([k,v])=>{let o=el("option",v);o.value=k;$("metric").append(o)});
 function history(){let s=$("history");s.replaceChildren();let key=$("metric").value;
 function value(r){if(!r)return null;if(key.startsWith("raw:"))return r.raw_factors[key.slice(4)];if(key.startsWith("signal:"))return r.signals[key.slice(7)];return r[key]}
@@ -76,3 +78,44 @@ table("risk",["Metric",...names],["return_21d","return_63d","return_126d","retur
 $("limitations").textContent=d.limitations.join(" · ");
 legends();controls();radar();history();
 </script></body></html>"""
+
+
+def dashboard_assets():
+    """Use the same renderer in the authenticated dashboard, with strict CSP."""
+    css=TEMPLATE.split("<style>",1)[1].split("</style>",1)[0]
+    css+="\n.query{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.query label{display:grid;gap:4px;flex:1;min-width:150px}.query input{font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}a{color:var(--accent)}[hidden]{display:none!important}.query button{font-weight:600}"
+    html=TEMPLATE.split('<script id="payload"',1)[0]
+    html=html.replace("<style>"+TEMPLATE.split("<style>",1)[1].split("</style>",1)[0]+"</style>",
+                      '<link rel="stylesheet" href="/stock-research.css"><script defer src="/stock-research.js"></script>')
+    html=html.replace('<header>', '<a href="/">← Research workspace</a><header>',1)
+    html=html.replace('<section class="panel"><h2>Selected companies', '''<section class="panel">
+<h2>Compare companies</h2><form id="stock-query" class="query">
+<label>Tickers (comma or space separated)<input id="tickers" value="NVDA,AAPL,AMD,AVGO" required maxlength="410"></label>
+<label>History snapshots<input id="months" type="number" min="1" max="168" value="60" required></label>
+<button id="run-compare" type="submit">Analyse</button></form>
+<p id="query-status" role="status" aria-live="polite" class="muted">Select up to ten companies. Results use the latest local cache.</p>
+</section><div id="report-content" hidden><section class="panel"><h2>Selected companies''',1)
+    html=html.replace('</main>','</div></main>')+'</body></html>'
+    js=TEMPLATE.split("<script>",1)[1].split("</script>",1)[0]
+    js=js.replace('const d=JSON.parse(document.getElementById("payload").textContent), C=d.companies, A=d.axes;',
+                  'const C=d.companies, A=d.axes;',1)
+    js="\"use strict\";\nfunction mount(d){\n"+js+"\n}\n"+'''
+const query=document.getElementById("stock-query"), statusNode=document.getElementById("query-status"),
+      runButton=document.getElementById("run-compare"), content=document.getElementById("report-content");
+query.addEventListener("submit",async e=>{
+  e.preventDefault();runButton.disabled=true;content.hidden=true;statusNode.textContent="Analysing local snapshot…";
+  try{
+    const tickers=document.getElementById("tickers").value.split(/[ ,;]+/).filter(Boolean);
+    const history_months=Number(document.getElementById("months").value);
+    const response=await fetch("/v1/stock-research/compare",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify({tickers,history_months})});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||("HTTP "+response.status));
+    mount(result);content.hidden=false;statusNode.textContent="Loaded "+result.companies.length+" companies · "+result.as_of;
+  }catch(error){statusNode.textContent="Unable to compare: "+error.message}
+  finally{runButton.disabled=false}
+});
+'''
+    return {"/stock-research":(html,"text/html; charset=utf-8"),
+            "/stock-research.css":(css,"text/css; charset=utf-8"),
+            "/stock-research.js":(js,"text/javascript; charset=utf-8")}

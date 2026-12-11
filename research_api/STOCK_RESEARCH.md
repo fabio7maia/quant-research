@@ -68,3 +68,12 @@ one concurrent comparison; 503 when busy or cache absent. No job creation,
 downloads, trading or selection endpoints. No new public service.
 Suggested Fin Lab tool: research_compare_companies(tickers, history_months).
 Fin Lab must apply its own user authorization and data entitlement checks.
+
+
+## 5. Existing local dashboard
+
+With the opt-in API running, start the existing dashboard as documented in
+dashboard/README.md. Open its Stock Research link, select tickers and history,
+then Analyse. The dashboard uses the existing authenticated same-origin proxy;
+no bearer token is passed to the browser. The report renderer is shared with
+the offline HTML export. Content security policy remains unchanged.

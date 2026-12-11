@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from research_api.stock_research import (AXES, METHODS, weighted_score, order_ranks,
     method_matrix, resolve, report, sha, changes, validate_request)
-from research_api.stock_report import render
+from research_api.stock_report import render, dashboard_assets
 
 
 class StockResearchTests(unittest.TestCase):
@@ -60,6 +60,16 @@ class StockResearchTests(unittest.TestCase):
                      {"tickers":["A"],"cache":"/tmp"},{"tickers":[]},{"tickers":["A"]*11}):
             with self.assertRaises(ValueError):
                 validate_request(body)
+
+    def test_dashboard_assets_csp(self):
+        assets=dashboard_assets()
+        html=assets["/stock-research"][0]
+        self.assertIn('src="/stock-research.js"',html)
+        self.assertNotIn("<style>",html)
+        self.assertNotIn("<script>",html)
+        self.assertNotIn("__PAYLOAD__",html)
+        self.assertIn('fetch("/v1/stock-research/compare"',assets["/stock-research.js"][0])
+        self.assertIn("function mount(d)",assets["/stock-research.js"][0])
 
     def test_no_interpolation(self):
         self.assertEqual(changes([{"row":None},{"row":{"raw_factors":{"ROIC":.2}}}]),{})
