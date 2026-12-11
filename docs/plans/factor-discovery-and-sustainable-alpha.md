@@ -1,9 +1,9 @@
 # Plano — Descoberta de fatores e alfa sustentável
 
 - **Date:** 2026-12-11
-- **Status:** In progress
+- **Status:** Done
 - **Resume prompt:** ask
-- **Next step:** fd-15 (relatório final, STOP)
+- **Next step:** nenhum; terminado com STOP. Falta o utilizador rever e fundir os PRs
 - **Spec:** missão "Phase 2: Factor Discovery & Sustainable Alpha" (resumo abaixo); decisões confirmadas com o utilizador (abaixo).
 
 ## Missão (condensada)
@@ -506,7 +506,7 @@ A priori, com a potência estatística disponível, STOP ou HOLD são mais prov�
 | fd-12 Isolamento | Blocked | — | STOP |
 | fd-13 Carteiras | Blocked | — | STOP |
 | fd-14 Estatística | Blocked | — | STOP |
-| fd-15 Prospetivo e final | Next | — | sem hipóteses prospetivas |
+| fd-15 Prospetivo e final | Done | — | relatório final; zero hipóteses prospetivas |
 
 ## Orçamento de disco (livre hoje: 9,9 GB; piso: 5 GiB)
 
@@ -544,3 +544,4 @@ Dados pagos; estimativas de analistas; ML complexo, otimização massiva e algor
 
 - 2026-12-11: o utilizador acrescentou o ponto de decisão GO/HOLD/STOP, definido antes de qualquer resultado.
 - 2026-12-11: plano escrito (Opus) a partir das decisões confirmadas. Verificados no código e nos dados: a base de split por fonte, os eventos MRNA, a cobertura de etiquetas, as liquidações e halts do v3, a cobertura de preços desde 1995, o poder estatístico e o disco. Próximo: fd-01.
+- 2026-12-11: fd-11 corrida uma vez; decisão STOP (nenhum fator promovido, indício só no A2). fd-12 a fd-14 bloqueadas pelo STOP. fd-15 concluída. Os PRs empilhados (#10 em diante) estão por fundir.
