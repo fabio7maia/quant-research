@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** fd-02 e fd-03; depois fd-04 e fd-05
+- **Next step:** fd-04 (comando SEC) e fd-05 (evidência externa)
 - **Spec:** missão "Phase 2: Factor Discovery & Sustainable Alpha" (resumo abaixo); decisões confirmadas com o utilizador (abaixo).
 
 ## Missão (condensada)
@@ -34,7 +34,7 @@ Ordem: integridade dos dados (fase 0), literatura (1), motor de fatores (2), ava
 - **`sp500pit-v3`:**
   - 126 liquidações (124 `series_end` ao último fecho e 2 `exit_gap`: SIVB, SBNY).
   - 8505 linhas HALT (8481 `unpriced_session`, quase todas fora de membro; 119 sessões-membro sem preço desde 2013).
-  - Cada um dos 766 títulos tem uma linha de setor FALLBACK (SIC atual, efetiva em 1900-01-01), usada em 1227 datas-membro.
+  - Cada um dos 766 títulos tem uma linha de setor FALLBACK (SIC atual, efetiva em 1900-01-01), usada em 250 datas-membro no v3 (1227 era a cobertura v1).
   - 135 etiquetas com FF12 `Money`.
 - **Fundamentais:**
   - `data/raw/sec-universe-v2` tem 917 companyfacts completos. Quantas empresas reportam cada etiqueta (de 917): NetIncomeLoss 902, Assets 914, CFO 906, OperatingIncomeLoss 765, GrossProfit 447 (CostOfRevenue 242, CostOfGoodsAndServicesSold 445), StockholdersEquity 884, LongTermDebt 737, PaymentsToAcquirePropertyPlantAndEquipment 706, EarningsPerShareDiluted 863, dei:EntityCommonStockSharesOutstanding 874, dei:EntityPublicFloat 898, WeightedAverageNumberOfDilutedSharesOutstanding 864.
@@ -264,6 +264,7 @@ A priori, com a potência estatística disponível, STOP ou HOLD são mais prov�
 - **Sobrevivência antes de 2013:** HIST usa todas as etiquetas `membership_intervals` (incluindo as `-YYYYMM`). `sp500pit-v3` só tem etiquetas com membro desde 2013, por isso não serve para 2011-2012.
 - **Dividendos:** `adj_close` reinveste no ex-date. Não há impostos (fora de âmbito).
 - **Execução:** o preço de execução é o fecho em unidades de retorno total (F20 mantém-se; documentar). Os custos cobrem comissão e spread de forma agregada (10/25/50 pb).
+- **Achados da fd-03:** 52 séries acabam depois da saída do índice sem liquidação registada (o retorno futuro usa o último preço: entram na sensibilidade das liquidações). A base do `close` deteta-se por evento, porque há `crsp-splice` com closes ajustados (sobretudo antes de 1995). A coluna `dividends` ainda tem o valor da cisão em 7 datas (não somar). `available_date < filed_date` é esperado (aceitação depois das 17h30). DF 2013-05-24 cai 50% sem ação registada.
 - **Disponibilidade do SUE:** conta a data do 10-Q, não a do 8-K 2.02 (conservador; limitação documentada).
 
 ## Fases
@@ -491,8 +492,8 @@ A priori, com a potência estatística disponível, STOP ou HOLD são mais prov�
 |---|---|---|---|
 | fd-00 Plano | Done | d38a86e, 79ba3ac | PR #10 |
 | fd-01 CI | Done | 8ca4d1a | PR #11; CI verde no GitHub, 177 testes, 1 saltado |
-| fd-02 Prospetivo v2 da auditoria | In progress | — |  |
-| fd-03 Varrimento de integridade | In progress | — |  |
+| fd-02 Prospetivo v2 da auditoria | Done | — | PR #13 |
+| fd-03 Varrimento de integridade | Done | — | 126 liquidações (115 sem classe), 122 movimentos a verificar desde 2013 |
 | fd-04 Comando SEC | Pending | — | o utilizador corre |
 | fd-05 Evidência externa | Pending | — | não espera pela SEC |
 | fd-06 Literatura | Done | — | 14 fatores primários mantidos |
