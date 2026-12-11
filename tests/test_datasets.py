@@ -37,7 +37,7 @@ class DatasetTests(unittest.TestCase):
         self.seal()
         dest=self.root/"out"
         m=normalize(self.raw,dest,"partial")
-        self.assertEqual(len(m["artifacts"]),4)
+        self.assertEqual(len(m["artifacts"]),5)  # includes sec_accessions
         r=validate(dest,self.root/"report.json")
         self.assertEqual(r["status"],"passed_with_warnings")
         con=duckdb.connect()

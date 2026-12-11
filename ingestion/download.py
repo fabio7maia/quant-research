@@ -3,6 +3,7 @@ Python 3.10+, standard library only. Review DATA_LICENSES.md first.
 """
 import argparse
 import datetime as dt
+import gzip
 import hashlib
 import json
 import os
@@ -11,6 +12,8 @@ import re
 import time
 import urllib.request
 from urllib.parse import quote
+from ingestion import sec
+from ingestion.disk import ensure_disk
 
 COHORT = "DLTR MA EXPE NRG GL YUM ZBH WY JBL AON A BBWI PM PEG APH FAST SYK FSLR MKC TSN HAS CRM MMM DG BEN NBR PNR EBAY GE WU VIAV CAG OKE GIS".split()
 BASE = "https://github.com/Johnbrick123/sp500-data/releases/download/data/"
@@ -18,6 +21,14 @@ FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 INDEX = "https://raw.githubusercontent.com/fja05680/dow-sp500-100-years/master/"
 def utc():
     return dt.datetime.now(dt.timezone.utc).isoformat()
+
+def read_json(path):
+    """Read a JSON document, gzip-compressed when the name ends in .gz."""
+    path = Path(path)
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    return json.loads(path.read_text(encoding="utf-8"))
 
 def epoch(s):
     return int(dt.datetime.fromisoformat(s).replace(tzinfo=dt.timezone.utc).timestamp())
@@ -27,15 +38,16 @@ def main():
     p.add_argument("--snapshot", required=True)
     p.add_argument("--source", required=True, choices=["sec", "yahoo", "indices", "sp500", "french", "alpaca"], action="append")
     p.add_argument("--start", default="2009-01-01")
-    p.add_argument("--end-exclusive", default="2026-12-01")
+    p.add_argument("--end-exclusive", required=True)
     p.add_argument("--symbols", nargs="+", default=COHORT+["SPY", "QQQ"])
-    p.add_argument("--sec-user-agent", default=os.environ.get("SEC_USER_AGENT"))
     p.add_argument("--accept-source-terms", action="store_true", required=True)
     a = p.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", a.snapshot):
         p.error("Use a safe snapshot identifier")
-    if "sec" in a.source and not a.sec_user_agent:
-        p.error("Set SEC_USER_AGENT to your real research organization and contact email")
+    agent_sec = None
+    if "sec" in a.source:
+        try: agent_sec = sec.user_agent()
+        except ValueError as ex: p.error(str(ex))
     if "alpaca" in a.source:
         p.error("Alpaca is restricted; see ingestion/README.md for the authorized local retrieval protocol")
     root = Path("data/raw") / a.snapshot
@@ -49,10 +61,12 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp=dest.with_suffix(dest.suffix+".partial")
         h=hashlib.sha256(); size=0
+        ensure_disk(dest)
         with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":agent}), timeout=120) as r, tmp.open("wb") as f:
             while True:
                 b=r.read(1024*1024)
                 if not b: break
+                ensure_disk(tmp, len(b))
                 f.write(b); h.update(b); size+=len(b)
             expected=r.headers.get("Content-Length")
             if expected and size!=int(expected):
@@ -63,16 +77,19 @@ def main():
         print(path,size,flush=True)
         return dest
     if "sec" in a.source:
-        agent=a.sec_user_agent
-        f=fetch("sec-tickers","https://www.sec.gov/files/company_tickers.json",Path("sec/tickers.json"),agent)
-        mapping={x["ticker"]:x["cik_str"] for x in json.loads(f.read_text()).values()}
+        def fetch_sec(source, url, path):
+            entry=sec.fetch(root,(source,url,str(path)),agent_sec)
+            manifest["files"].append(entry); save()
+            print(path,entry["bytes"],flush=True)
+            return root/path
+        f=fetch_sec("sec-tickers","https://www.sec.gov/files/company_tickers.json",Path("sec/tickers.json.gz"))
+        mapping={x["ticker"]:x["cik_str"] for x in read_json(f).values()}
         for s in a.symbols:
             if s in ("SPY","QQQ","DIA"): continue
             if s not in mapping: raise ValueError("No current ticker mapping: "+s)
             cik=f"{mapping[s]:010d}"
             for typ,url in [("facts",f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"),("submissions",f"https://data.sec.gov/submissions/CIK{cik}.json")]:
-                time.sleep(.25)
-                fetch("sec-"+typ,url,Path("sec")/f"{cik}-{typ}.json",agent)
+                fetch_sec("sec-"+typ,url,Path("sec")/f"{cik}-{typ}.json.gz")
     if "yahoo" in a.source:
         for s in a.symbols:
             if not re.fullmatch(r"[A-Za-z0-9.^=-]+",s): raise ValueError("Invalid symbol")

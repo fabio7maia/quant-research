@@ -10,6 +10,7 @@ import math
 import statistics as st
 from pathlib import Path
 import duckdb
+from ingestion.download import read_json
 from ingestion.normalize import COHORT, digest, verified
 
 TAGS = {
@@ -146,7 +147,8 @@ class Data:
             if not p.resolve().is_relative_to(normalized.resolve()) or p.stat().st_size!=a["bytes"] or digest(p)!=a["sha256"]:
                 raise ValueError("Normalized artifact integrity failure: "+a["path"])
         self.provenance={"snapshot_id":nm["snapshot_id"],"raw_manifest_sha256":nm["raw_manifest_sha256"],"normalized_manifest_sha256":vr["normalized_manifest_sha256"],"validation_sha256":digest(report),"validation_status":vr["status"]}
-        mapping={x["ticker"]:str(x["cik_str"]).zfill(10) for x in json.loads(entries["sec/tickers.json"].read_text()).values()}
+        tickers=entries.get("sec/tickers.json.gz") or entries["sec/tickers.json"]
+        mapping={x["ticker"]:str(x["cik_str"]).zfill(10) for x in read_json(tickers).values()}
         by_cik=collections.defaultdict(list)
         for t in COHORT: by_cik[mapping[t]].append(t)
         self.P=collections.defaultdict(dict); self.M=collections.defaultdict(list)

@@ -71,7 +71,7 @@ class CoreIntegration(unittest.TestCase):
                 with zipfile.ZipFile(p,"w") as z:
                     z.writestr("source.txt"," 1 Cnsmr Synthetic\n          0100-9999\n")
                 register(p)
-            (raw/"manifest.json").write_text(json.dumps(dict(snapshot_id="synthetic",status="reconstructed",files=entries)))
+            (raw/"manifest.json").write_text(json.dumps(dict(snapshot_id="synthetic",status="reconstructed",end_exclusive="2026-12-01",files=entries)))
             norm=root/"normalized"; report=root/"report.json"
             normalize(raw,norm,"core")
             result=validate(norm,report)

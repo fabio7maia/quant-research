@@ -13,16 +13,18 @@ controls. Use a permitted environment and a genuine SEC requester contact.
    are acquired separately; completed files survive a transient failure.
 4. Normalize, validate, run frozen candidates and compare with checkpoints.
 
+`--end-exclusive` is required and is the day after END, the last session of the snapshot.
+
 ```sh
 pip install -r requirements-data.txt
 python -m unittest discover -s tests -v
-python -m ingestion.core --snapshot market34-v1 --profile market --accept-source-terms
+python -m ingestion.core --snapshot market34-v2 --profile market --end-exclusive 2026-12-10 --accept-source-terms
 export SEC_USER_AGENT="Your research organization actual-contact@example.org"
-python -m ingestion.core --snapshot common34-v1 --profile core --seed-market market34-v1 --accept-source-terms
-python -m ingestion.normalize --raw data/raw/common34-v1 --out data/normalized/common34-v1
-python -m ingestion.validate --snapshot data/normalized/common34-v1 --report data/validation/common34-v1.json
-python -m backtesting.run --dataset common34-v1 --strategy all --out data/runs/common34-v1
-python -m validation.parity --run data/runs/common34-v1/run.json --out data/runs/common34-v1/comparison.json
+python -m ingestion.core --snapshot core34-v2 --profile core --seed-market market34-v2 --end-exclusive 2026-12-10 --accept-source-terms
+python -m ingestion.normalize --raw data/raw/core34-v2 --out data/normalized/core34-v2
+python -m ingestion.validate --snapshot data/normalized/core34-v2 --report data/validation/core34-v2.json
+python -m backtesting.run --dataset core34-v2 --strategy all --out data/runs/core34-v2
+python -m validation.parity --run data/runs/core34-v2/run.json --out data/runs/core34-v2/comparison.json
 ```
 
 Review provider rights before running. Replace the illustrative contact.

@@ -1,7 +1,10 @@
-"""Resumable, local-only acquisition of the frozen common34 inputs.
+"""Resumable, local-only acquisition of the frozen research inputs.
 
+Profiles: market (common34 prices and index history), core (market plus SEC), sp500
+(survivorship-free price panel, memberships, repository files and French data).
 Market-only snapshots can be collected separately and used as a seed for core.
 No access-control workarounds: HTTP 401/403 stops acquisition immediately.
+--end-exclusive is the day after the last session wanted (END).
 """
 import argparse
 import datetime as dt
@@ -15,21 +18,45 @@ import time
 import urllib.error
 import urllib.request
 from urllib.parse import quote
-from ingestion.download import COHORT, BASE, FRENCH, epoch, utc
+from ingestion import sec
+from ingestion.disk import ensure_disk
+from ingestion.download import COHORT, BASE, FRENCH, epoch, read_json, utc
 from ingestion.normalize import digest, verified
+
+REPO="Johnbrick123/sp500-data"
+RELEASE_FILES=("prices.parquet","membership_intervals.parquet","members.parquet","no_trade_days.csv",
+               "exit_gaps.csv","renames.csv","recycled_tickers.csv","no_data_tickers.txt",
+               "delisted_suffix_tickers.txt","dropped_placeholders.csv","verification_report.txt","nightly_guard.txt")
+REPO_FILES=("spinoffs.csv","corporate_action_overrides.csv","crsp_permnos.csv","perma_ids.csv",
+            "tiingo_aliases.csv","series_end.csv")
+FACTOR_FILES=("Siccodes5.zip","Siccodes12.zip","F-F_Research_Data_5_Factors_2x3_CSV.zip","F-F_Momentum_Factor_CSV.zip")
+PROFILES=("core","market","sp500")
 
 def safe_id(s):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*",s):
         raise ValueError("Invalid snapshot ID")
     return s
 
-def market_jobs():
+def market_jobs(end_exclusive):
     for t in COHORT+["SPY","QQQ"]:
-        url=f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(t,safe='')}?period1={epoch('2009-01-01')}&period2={epoch('2026-12-01')}&interval=1d&events=split"
+        url=f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(t,safe='')}?period1={epoch('2009-01-01')}&period2={epoch(end_exclusive)}&interval=1d&events=split"
         yield ("yahoo-chart",url,f"yahoo/{t}.json")
     for name in ("membership_intervals.parquet","no_trade_days.csv","exit_gaps.csv"):
         yield ("sp500-history",BASE+name,"sp500/"+name)
     for name in ("Siccodes5.zip","Siccodes12.zip"):
+        yield ("french-library",FRENCH+name,"french/"+name)
+
+def sp500_meta_jobs():
+    yield ("sp500-meta",f"https://api.github.com/repos/{REPO}/releases/tags/data","sp500-meta/release.json")
+    yield ("sp500-meta",f"https://api.github.com/repos/{REPO}/commits/HEAD","sp500-meta/head.json")
+
+def sp500_jobs(sha):
+    if not re.fullmatch(r"[0-9a-f]{40}",sha): raise ValueError("Invalid repository SHA")
+    for name in RELEASE_FILES:
+        yield ("sp500-history",BASE+name,"sp500/"+name)
+    for name in REPO_FILES:
+        yield ("sp500-repo",f"https://raw.githubusercontent.com/{REPO}/{sha}/{name}","sp500-repo/"+name)
+    for name in FACTOR_FILES:
         yield ("french-library",FRENCH+name,"french/"+name)
 
 def sec_jobs(mapping):
@@ -39,10 +66,10 @@ def sec_jobs(mapping):
         if not re.fullmatch(r"\d{10}",cik): raise ValueError("Invalid CIK")
         if cik in seen: continue
         seen.add(cik)
-        yield ("sec-facts",f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",f"sec/{cik}-facts.json")
-        yield ("sec-submissions",f"https://data.sec.gov/submissions/CIK{cik}.json",f"sec/{cik}-submissions.json")
+        yield ("sec-facts",f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",f"sec/{cik}-facts.json.gz")
+        yield ("sec-submissions",f"https://data.sec.gov/submissions/CIK{cik}.json",f"sec/{cik}-submissions.json.gz")
 
-TICKERS=("sec-tickers","https://www.sec.gov/files/company_tickers.json","sec/tickers.json")
+TICKERS=("sec-tickers","https://www.sec.gov/files/company_tickers.json","sec/tickers.json.gz")
 
 def atomic_json(path,obj):
     tmp=path.with_suffix(".tmp")
@@ -58,17 +85,20 @@ def check_file(root,entry):
 
 def download(root,job,agent):
     source,url,name=job
+    if source.startswith("sec-"): return sec.fetch(root,job,agent)
     p=root/name; p.parent.mkdir(parents=True,exist_ok=True)
     tmp=p.with_suffix(p.suffix+".partial")
     # Staged partial bytes are not eligible data; restart the individual file.
     if tmp.exists(): tmp.unlink()
     if p.exists(): raise ValueError("Unmanifested staged file: "+name)
     h=hashlib.sha256(); size=0
+    ensure_disk(p)
     try:
         with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":agent}),timeout=120) as r,tmp.open("xb") as f:
             while True:
                 b=r.read(1024*1024)
                 if not b: break
+                ensure_disk(tmp,len(b))
                 f.write(b); h.update(b); size+=len(b)
             expected=r.headers.get("Content-Length")
             if expected and size!=int(expected): raise IOError("Truncated response")
@@ -80,9 +110,10 @@ def download(root,job,agent):
     return dict(source_id=source,url=url,path=name,sha256=h.hexdigest(),bytes=size,
                 retrieved_at=utc(),redistribution="pending_review")
 
-def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("data"),fetch=download):
+def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("data"),fetch=download,*,end_exclusive):
     safe_id(snapshot)
-    if profile not in ("core","market"): raise ValueError("Invalid profile")
+    if profile not in PROFILES: raise ValueError("Invalid profile")
+    end_exclusive=dt.date.fromisoformat(end_exclusive).isoformat()
     if profile=="core" and not sec_agent: raise ValueError("Set SEC_USER_AGENT to actual organization and contact")
     if seed and profile!="core": raise ValueError("Seed is only for core acquisition")
     if seed: safe_id(seed)
@@ -98,11 +129,11 @@ def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("dat
         mp=stage/"manifest.json"
         if mp.exists():
             m=json.loads(mp.read_text())
-            if (m.get("snapshot_id"),m.get("profile"),m.get("seed_market"))!=(snapshot,profile,seed):
-                raise ValueError("Resume requires identical snapshot/profile/seed")
+            if (m.get("snapshot_id"),m.get("profile"),m.get("seed_market"),m.get("end_exclusive"))!=(snapshot,profile,seed,end_exclusive):
+                raise ValueError("Resume requires identical snapshot/profile/seed/end")
         else:
-            m=dict(snapshot_id=snapshot,profile=profile,seed_market=seed,created_at=utc(),
-                   status="acquiring",files=[])
+            m=dict(snapshot_id=snapshot,profile=profile,seed_market=seed,end_exclusive=end_exclusive,
+                   created_at=utc(),status="acquiring",files=[])
             atomic_json(mp,m)
         entries={}
         for e in m["files"]:
@@ -113,10 +144,11 @@ def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("dat
             entries[e["path"]]=e
             m["files"]=sorted(entries.values(),key=lambda x:x["path"])
             atomic_json(mp,m)
-        market=list(market_jobs())
+        market=list(market_jobs(end_exclusive)) if profile!="sp500" else []
         if seed:
             sm,se=verified(data_root/"raw"/seed)
             if sm.get("profile")!="market": raise ValueError("Seed must be a frozen market snapshot")
+            if sm.get("end_exclusive")!=end_exclusive: raise ValueError("Seed END differs")
             indexed={e["path"]:e for e in sm["files"]}
             for source,url,name in market:
                 e=indexed[name]
@@ -134,8 +166,14 @@ def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("dat
                 e=entries[name]
                 if (e["source_id"],e["url"])!=(source,url): raise ValueError("Source changed: "+name)
                 return stage/name
-            agent=sec_agent if source.startswith("sec-") else "Mozilla/5.0" if source=="yahoo-chart" else "QuantResearch/1.0"
-            if source.startswith("sec-"): time.sleep(.25)
+            if source.startswith("sec-"):
+                # The SEC client rate-limits and retries; a refusal is recorded and stops the run.
+                try: e=fetch(stage,job,sec_agent)
+                except sec.SecBlocked as ex:
+                    m["blocked"]=dict(status=ex.status,at=ex.at,url=ex.url); atomic_json(mp,m); raise
+                register(e); print(name,e["bytes"],flush=True)
+                return stage/name
+            agent="Mozilla/5.0" if source=="yahoo-chart" else "QuantResearch/1.0"
             for attempt in range(3):
                 try:
                     e=fetch(stage,job,agent); register(e); print(name,e["bytes"],flush=True); break
@@ -152,9 +190,19 @@ def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("dat
             return stage/name
         for job in market: get(job)
         expected={j[2] for j in market}
+        if profile=="sp500":
+            for job in sp500_meta_jobs(): get(job); expected.add(job[2])
+            release=read_json(stage/"sp500-meta/release.json")
+            sizes={a["name"]:a["size"] for a in release["assets"]}
+            sha=read_json(stage/"sp500-meta/head.json")["sha"]
+            for job in sp500_jobs(sha):
+                get(job); expected.add(job[2])
+                name=job[2].split("/",1)[1]
+                if job[0]=="sp500-history" and entries[job[2]]["bytes"]!=sizes.get(name):
+                    raise ValueError("Release asset changed during acquisition: "+name)
         if profile=="core":
             tickerfile=get(TICKERS); expected.add(TICKERS[2])
-            mapping={x["ticker"]:x["cik_str"] for x in json.loads(tickerfile.read_text()).values()}
+            mapping={x["ticker"]:x["cik_str"] for x in read_json(tickerfile).values()}
             for job in sec_jobs(mapping): get(job); expected.add(job[2])
         if set(entries)!=expected: raise ValueError("Unexpected or missing staged files")
         actual={p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()}
@@ -172,10 +220,12 @@ def acquire(snapshot,profile="core",seed=None,sec_agent=None,data_root=Path("dat
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--snapshot",required=True)
-    p.add_argument("--profile",choices=["core","market"],default="core")
+    p.add_argument("--profile",choices=list(PROFILES),default="core")
     p.add_argument("--seed-market")
+    p.add_argument("--end-exclusive",required=True,help="day after the last session wanted (YYYY-MM-DD)")
     p.add_argument("--accept-source-terms",action="store_true",required=True)
     a=p.parse_args()
-    m=acquire(a.snapshot,a.profile,a.seed_market,os.environ.get("SEC_USER_AGENT"))
+    agent=sec.user_agent() if a.profile=="core" else None
+    m=acquire(a.snapshot,a.profile,a.seed_market,agent,end_exclusive=a.end_exclusive)
     print(json.dumps({"snapshot_id":m["snapshot_id"],"profile":m["profile"],"files":len(m["files"]),"bytes":sum(x["bytes"] for x in m["files"])},indent=2))
 if __name__=="__main__": main()

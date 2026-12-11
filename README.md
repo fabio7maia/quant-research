@@ -20,7 +20,7 @@ python -m venv .venv
 pip install -r requirements-data.txt
 python -m unittest discover -s tests -v
 export SEC_USER_AGENT="Your research organization your-contact@example.org"
-python -m ingestion.rebuild --snapshot common34-rebuild-001 --accept-source-terms
+python -m ingestion.rebuild --snapshot common34-rebuild-001 --end-exclusive 2026-12-10 --accept-source-terms
 ```
 
 Only run acquisition after reviewing provider terms. All raw and normalized data remain in ignored local data/ directories. No original full historical snapshot is preserved in Git; reconstructing a snapshot is not the same as reproducing the reported backtests. See [smoke-test evidence](datasets/SMOKE_TESTS.md). No broker orders or credentials are part of this pipeline.

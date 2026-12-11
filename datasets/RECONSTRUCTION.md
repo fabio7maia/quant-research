@@ -13,7 +13,7 @@ python -m venv .venv
 . .venv/bin/activate
 pip install -r requirements-data.txt
 export SEC_USER_AGENT="Your research organization your-contact@example.org"
-python -m ingestion.rebuild --snapshot common34-rebuild-001 --accept-source-terms
+python -m ingestion.rebuild --snapshot common34-rebuild-001 --end-exclusive 2026-12-10 --accept-source-terms
 ```
 
 The downloader downloads SEC, Yahoo, historical membership/price data, Fama–French and historical index files. The command stops on acquisition, normalization or validation errors. It requires external connectivity and source permission. No credentials or raw data are written to Git. The source manifest records SHA-256, retrieval time and URLs; normalized manifest links to its hash and adds output hashes, counts and DuckDB version. Each stage refuses to overwrite an existing successful snapshot.

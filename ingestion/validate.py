@@ -1,5 +1,6 @@
 """Validate normalized snapshots; emit a separate report, never mutate data."""
 import argparse
+import datetime as dt
 import json
 from pathlib import Path
 import duckdb
@@ -26,6 +27,12 @@ def validate(root, report_path):
         n=con.execute(sql).fetchone()[0]
         if n: (warnings if warning else errors).append({"check":label,"count":n})
     def table(name): return tables.get(name+".parquet")
+    end=None
+    if m.get("end_exclusive"):
+        end=(dt.date.fromisoformat(m["end_exclusive"])-dt.timedelta(days=1)).isoformat()
+        coverage["end"]=end
+    elif m["profile"] in ("core","sp500"):
+        errors.append("Snapshot manifest records no END date")
     y=table("daily_prices_yahoo")
     if y:
         count("duplicate Yahoo symbol/session",f"SELECT count(*) FROM (SELECT symbol,session_date FROM {y} GROUP BY ALL HAVING count(*)>1)")
@@ -37,8 +44,8 @@ def validate(root, report_path):
             if absent: errors.append("Missing core price series: "+",".join(sorted(absent)))
             count("SPY/QQQ session mismatch",f"SELECT count(*) FROM (SELECT session_date FROM {y} WHERE symbol IN ('SPY','QQQ') AND adjusted_close IS NOT NULL GROUP BY session_date HAVING count(DISTINCT symbol)<>2)")
             # A core pass asserts minimum date coverage, not historical identity.
-            for symbol,start,end,rows,usable in coverage["yahoo"]:
-                if symbol in {"SPY","QQQ"} and (start>"2009-01-05" or end<"2026-11-30" or usable<4400):
+            for symbol,start,last,rows,usable in coverage["yahoo"]:
+                if symbol in {"SPY","QQQ"} and (start>"2009-01-05" or (end is not None and last!=end) or usable<4400):
                     errors.append("Insufficient benchmark date coverage: "+symbol)
             coverage["missing_vs_benchmark"]=con.execute(f"""WITH b AS (SELECT DISTINCT session_date FROM {y} WHERE symbol='SPY' AND adjusted_close IS NOT NULL),
                 s AS (SELECT symbol,min(session_date) lo,max(session_date) hi FROM {y} GROUP BY symbol)
@@ -68,6 +75,17 @@ def validate(root, report_path):
     if h:
         count("duplicate upstream ticker/date",f"SELECT count(*) FROM (SELECT ticker,date FROM {h} GROUP BY ALL HAVING count(*)>1)")
         count("invalid upstream adjusted close",f"SELECT count(*) FROM {h} WHERE ticker IS NULL OR date IS NULL OR adj_close IS NULL OR adj_close<=0 OR NOT isfinite(adj_close)")
+    if h and m["profile"]=="sp500":
+        coverage["sp500"]=con.execute(f"SELECT min(date)::VARCHAR,max(date)::VARCHAR,count(*),count(DISTINCT ticker),count(DISTINCT date) FROM {h}").fetchone()
+        coverage["sp500_sources"]=con.execute(f"SELECT source,count(*) FROM {h} GROUP BY source ORDER BY source").fetchall()
+        coverage["benchmarks"]=con.execute(f"SELECT ticker,min(date)::VARCHAR,max(date)::VARCHAR,count(*) FROM {h} WHERE ticker IN ('SPY','QQQ') GROUP BY ticker ORDER BY ticker").fetchall()
+        rows={r[0]:r for r in coverage["benchmarks"]}
+        if "SPY" not in rows:
+            errors.append("SPY absent from the sp500-data prices: END rule cannot be checked")
+        elif end is not None and rows["SPY"][2][:10]<end:
+            errors.append("sp500-data SPY ends before END")
+        for name in ["universe_membership_sp500","no_trade_days_sp500","exit_gaps_sp500","sic_industry_ranges","academic_monthly_returns"]:
+            if not table(name): errors.append("Missing normalized sp500 table: "+name)
     a=table("corporate_actions_yahoo")
     if a:
         count("invalid corporate action",f"SELECT count(*) FROM {a} WHERE effective_date IS NULL OR symbol IS NULL OR (action_type='splits' AND (ratio IS NULL OR ratio<=0)) OR (action_type='dividends' AND (amount IS NULL OR amount<0))")
@@ -91,7 +109,7 @@ def validate(root, report_path):
     if m["profile"]=="core":
         for name in ["daily_prices_yahoo","fundamental_facts_sec","identity_sec_current","universe_membership_sp500","no_trade_days_sp500","exit_gaps_sp500","sic_industry_ranges"]:
             if not table(name): errors.append("Missing normalized core table: "+name)
-    else:
+    elif m["profile"]=="partial":
         warnings.append("Partial profile: never a full core reconstruction.")
     warnings.append("Data-quality checks do not certify redistribution rights, survivorship-free coverage or strategy replication.")
     result={"snapshot_id":m["snapshot_id"],"profile":m["profile"],"normalized_manifest_sha256":digest(root/"manifest.json"),

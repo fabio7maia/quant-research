@@ -29,8 +29,8 @@ Both real-source tests used the partial profile. The validation warnings explici
 ## Reproduction
 
 ```sh
-python ingestion/download.py --snapshot smoke-spy-qqq --source yahoo --symbols SPY QQQ --start 2025-01-01 --end-exclusive 2025-02-01 --accept-source-terms
-python ingestion/download.py --snapshot smoke-academic --source indices --source french --accept-source-terms
+python -m ingestion.download --snapshot smoke-spy-qqq --source yahoo --symbols SPY QQQ --start 2025-01-01 --end-exclusive 2025-02-01 --accept-source-terms
+python -m ingestion.download --snapshot smoke-academic --end-exclusive 2025-02-01 --source indices --source french --accept-source-terms
 # For each snapshot:
 python -m ingestion.normalize --raw data/raw/smoke-academic --out data/normalized/smoke-academic --profile partial
 python -m ingestion.validate --snapshot data/normalized/smoke-academic --report data/validation/smoke-academic.json

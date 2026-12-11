@@ -24,21 +24,21 @@ class CoreTests(unittest.TestCase):
             return self.fake(root,job,agent)
         with patch("ingestion.core.market_jobs",return_value=self.jobs):
             with self.assertRaises(RuntimeError):
-                acquire("test","market",data_root=self.root,fetch=fail)
+                acquire("test","market",data_root=self.root,end_exclusive="2026-12-01",fetch=fail)
             self.assertFalse((self.root/"raw/test").exists())
             with self.assertRaises(ValueError): verified(self.root/"staging/test")
-            acquire("test","market",data_root=self.root,fetch=self.fake)
+            acquire("test","market",data_root=self.root,end_exclusive="2026-12-01",fetch=self.fake)
             self.assertEqual(self.calls,[x[2] for x in self.jobs])
             self.assertEqual(len(verified(self.root/"raw/test")[1]),2)
-            with self.assertRaises(FileExistsError): acquire("test","market",data_root=self.root,fetch=self.fake)
+            with self.assertRaises(FileExistsError): acquire("test","market",data_root=self.root,end_exclusive="2026-12-01",fetch=self.fake)
     def test_core_seed_and_blocked_sec(self):
         import urllib.error
         with patch("ingestion.core.market_jobs",return_value=self.jobs):
-            acquire("market","market",data_root=self.root,fetch=self.fake)
+            acquire("market","market",data_root=self.root,end_exclusive="2026-12-01",fetch=self.fake)
             def blocked(root,job,agent):
                 raise urllib.error.HTTPError(job[1],403,"Forbidden",{},None)
             with self.assertRaises(urllib.error.HTTPError):
-                acquire("core","core","market","Actual contact",self.root,blocked)
+                acquire("core","core","market","Actual contact",self.root,blocked,end_exclusive="2026-12-01")
             self.assertFalse((self.root/"raw/core").exists())
             m=json.loads((self.root/"staging/core/manifest.json").read_text())
             self.assertEqual(len(m["files"]),2)
@@ -48,9 +48,9 @@ class CoreTests(unittest.TestCase):
             if job==self.jobs[1]: raise RuntimeError("interrupted")
             return self.fake(root,job,agent)
         with patch("ingestion.core.market_jobs",return_value=self.jobs):
-            with self.assertRaises(RuntimeError): acquire("test","market",data_root=self.root,fetch=fail)
+            with self.assertRaises(RuntimeError): acquire("test","market",data_root=self.root,end_exclusive="2026-12-01",fetch=fail)
             (self.root/"staging/test/yahoo/A.json").write_text("corrupt")
-            with self.assertRaisesRegex(ValueError,"integrity"): acquire("test","market",data_root=self.root,fetch=self.fake)
+            with self.assertRaisesRegex(ValueError,"integrity"): acquire("test","market",data_root=self.root,end_exclusive="2026-12-01",fetch=self.fake)
     def test_parity_comparison(self):
         refs={("CashQuality" if k=="S08" else k):dict(cagr_pct="10",max_drawdown_pct="-30",sharpe="1") for k in NAV}
         run=dict(status="completed_exploratory_parity",start="2013-01-01",end="2025-12-31",fee=.001,
