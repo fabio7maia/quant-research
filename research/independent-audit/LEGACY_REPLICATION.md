@@ -36,7 +36,7 @@ rule (CAGR within 0.05 pp, maximum drawdown within 0.10 pp, Sharpe within 0.01, 
 0.5% on 2013-2025). Of the checkpoint rows, 517 are within tolerance, 245 have no tolerance
 (all agree within 0.008 in their own unit), none diverges and 406 are not computed here (see the last
 section). The largest final-capital difference over all computed rows is USD 0.07. S09 (QARP4) is not
-run in this phase; it belongs to Phase 6.
+run in this phase; it belongs to Phase 6 (see the S09 section at the end).
 
 ## 2013-2025: reported against reproduced
 
@@ -293,9 +293,9 @@ Names with at least one excluded monthly signal (January 2013 to November 2026, 
 | Rows | Reason |
 |---|---|
 | PO2, PO3, PO4 configurations | Implemented in Phase 10 (F13) |
-| QARP tables and S09 | Phase 6 |
+| QARP tables and S09 | Not in this aggregate; see the S09 section below (`s09.json`) |
 | E1, E34, E4 blends, dynamic and static weighting and other labels outside S01-S11 | Not part of the audited strategies; not implemented |
-| QARP structural items | Phase 6 |
+| QARP structural items | See the S09 section below |
 
 The 23 structural items of the 34-name cohort appear above; the aggregate lists them as not computed
 because they are produced by the diagnostics.
@@ -308,4 +308,95 @@ From a clean tree, with the local `core34-v2` snapshot:
 python -m backtesting.run --dataset core34-v2 --periods protocol --out data/runs/legacy-core34-v2
 python -m validation.parity --run data/runs/legacy-core34-v2/run.json --out results/independent-audit/legacy/core34-v2.json
 python -m validation.legacy_diagnostics --dataset core34-v2 --comparison results/independent-audit/legacy/core34-v2.json --all-variants --out results/independent-audit/legacy/core34-v2-diagnostics.json
+```
+
+## S09 (QARP4) and its controls on the 150-name sample (Phase 6)
+
+Legacy rules only: no identity overrides, successor linking or cash flow fallback (protocol v3 changes only
+the corrected engine). Cohort: 150 labels of the 2013-01-02 members by hash order, current SEC ticker table,
+at least one `OperatingIncomeLoss` filed by 2013-01-01; prices are the `sp500-v1` rows with source `yahoo`.
+
+| Item | Value |
+|---|---|
+| Run | `legacy-s09` (commit `3fc357f6d539cc63b3daaa9032efe342b8ab488c`, reproducible: yes) |
+| `run.json` sha256 | `0cde9157d19b33c0ed6d96db02ccc473f1194568d6a44380be1b99aa3bf2b232` (local, `data/runs/legacy-s09/`) |
+| Aggregate | `results/independent-audit/legacy/s09.json`, sha256 `1b2e0e7bd82ef71277347cb31e60c76424014fad3d95fe2ac281ca7595b6a9f6` |
+| Datasets | `sp500-v1`, `sec-universe-v1` facts, `sec-index-v1` ticker table |
+
+**Legacy verdict for S09: not reproduced.** CAGR differs by -1.014 pp, which is outside the 1 pp bound of
+`partially_reproduced` by 0.014 pp; maximum drawdown matches to 0.004 pp and the excess against SPY and QQQ
+keeps the reported sign (+0.64 and -4.36 pp against +1.65 and -3.35 pp). The data rule does not apply: the
+mean number of eligible names is 45.84 against 45.4 (within 5%) and no cohort name lacks prices or
+fundamentals. The protocol writes that rule for the 34-name cohort; applying it to this cohort and its
+reported mean is an interpretation, fixed in the code before the run. The threshold was not moved and no
+variant was searched to cross it.
+
+### 2013-2025: reported against reproduced
+
+| Strategy | CAGR % | Max drawdown % | Sharpe | Final capital USD | Delta CAGR / MDD / Sharpe / NAV |
+|---|---|---|---|---|---|
+| S09 (QARP4) | 16.21 / 15.20 | -35.11 / -35.11 | 0.90 / 0.85 | 70,434 / 62,848 | -1.01 / -0.00 / -0.05 / -10.8% |
+| QARP1 | 13.15 / 12.72 | -44.11 / -42.55 | 0.74 / 0.71 | 49,768 / 47,364 | -0.43 / +1.56 / -0.03 / -4.8% |
+| QARP2 | 10.54 / 9.72 | -50.39 / -52.68 | 0.61 / 0.57 | 36,748 / 33,372 | -0.82 / -2.29 / -0.04 / -9.2% |
+| QARP3 | 13.63 / 13.12 | -44.11 / -45.46 | 0.75 / 0.72 | 52,632 / 49,634 | -0.51 / -1.35 / -0.03 / -5.7% |
+| ROIC | 12.26 / 11.64 | -39.17 / -39.87 | 0.73 / 0.70 | 44,957 / 41,813 | -0.62 / -0.70 / -0.03 / -7.0% |
+| EqualWeight (all eligible) | 13.93 / 13.54 | -39.36 / -39.58 | 0.87 / 0.84 | 54,451 / 52,053 | -0.39 / -0.22 / -0.03 / -4.4% |
+| SPY | 14.56 / 14.56 | -33.70 / -33.70 | 0.89 / 0.89 | 58,469 / 58,469 | -0.00 / +0.00 / -0.00 / +0.0% |
+| QQQ | 19.56 / 19.56 | -35.12 / -35.12 | 0.96 / 0.96 | 101,888 / 101,888 | -0.00 / -0.00 / +0.00 / +0.0% |
+
+### Subperiods (CAGR %; 2026 is the return of January to November)
+
+| Strategy | 2013-2016 | 2017-2020 | 2021-2025 | 2026 |
+|---|---|---|---|---|
+| S09 | 17.29 / 15.88 | 11.62 / 9.59 | 19.33 / 19.66 | 10.36 / 10.36 |
+| QARP1 | 19.28 / 16.83 | 6.03 / 6.06 | 14.68 / 15.41 | 20.89 / 20.89 |
+| QARP2 | 18.47 / 15.99 | 2.51 / 1.34 | 11.52 / 12.26 | 24.72 / 24.72 |
+| QARP3 | 20.71 / 18.60 | 6.14 / 5.39 | 14.84 / 15.68 | 23.76 / 20.91 |
+| ROIC | 18.03 / 16.40 | 4.95 / 4.51 | 14.10 / 14.12 | 12.58 / 12.58 |
+| EqualWeight | 17.36 / 17.10 | 13.29 / 12.85 | 12.06 / 11.60 | 11.20 / 12.41 |
+| SPY | 13.51 / 13.51 | 15.68 / 15.68 | 14.67 / 14.67 | 8.01 / 8.01 |
+| QQQ | 16.63 / 16.63 | 28.32 / 28.32 | 15.41 / 15.41 | 7.60 / 7.60 |
+
+### Sensitivity (2013-2025 CAGR %)
+
+| Model | N10 quarterly | N10 semiannual 1/7 | N20 quarterly | N20 semiannual 1/7 |
+|---|---|---|---|---|
+| ROIC | 12.26 / 11.64 | 11.98 / 11.60 | 13.49 / 13.82 | 13.53 / 13.58 |
+| QARP1 | 13.15 / 12.72 | 12.02 / 10.79 | 15.88 / 14.72 | 15.88 / 14.48 |
+| QARP2 | 10.54 / 9.72 | 10.78 / 9.16 | 14.11 / 13.62 | 14.70 / 13.92 |
+| QARP3 | 13.63 / 13.12 | 12.68 / 11.80 | 14.77 / 14.34 | 14.36 / 14.10 |
+| QARP4 | 16.21 / 15.20 | 14.50 / 13.27 | 14.69 / 14.86 | 14.19 / 14.13 |
+
+### Structural checkpoints
+
+| Item | Reported | Reproduced |
+|---|---|---|
+| `members_2013` | 500 | 500 |
+| `sample_selected` | 150 | 150 |
+| `sample_mapped` | 110 | 110 |
+| `sample_ebit_history` | 76 | 79 |
+| `roic_eligible_min` | 53 | 54 |
+| `roic_eligible_max` | 68 | 68 |
+| `qarp_eligible_min` | 39 | 40 |
+| `qarp_eligible_max` | 50 | 50 |
+| `qarp_eligible_mean` | 45.4 | 45.84 |
+| `qarp_monthly_signals` | 167 | 167 |
+
+### What the differences show
+
+- 30 QARP and structural rows are within tolerance, 64 diverge.
+- SPY and QQQ match in every window, so the benchmark data and the accounting agree. In 2026 the returns of
+  S09, QARP1, QARP2 and ROIC also match; QARP3 and EqualWeight do not.
+- Most of the S09 gap is in 2013-2020. The sample has 79 names with operating income by 2013 against 76
+  reported, so today's company facts or ticker table pass three more names (the dossier lists neither). Data
+  vintage and cohort composition are the likely causes; this was not established.
+- Diagnostic V5 (execution-day membership filter off, not adopted): CAGR 15.17%, drawdown -35.11%. It does not
+  change the verdict.
+- The reported advantage of QARP4 over EqualWeight (+2.28 pp) is +1.66 pp here, and over ROIC +3.56 pp
+  (reported +3.95). This is a survivor cohort with same-day filings; it is not evidence that the model works.
+
+Reproduce, from a clean tree (it refuses to overwrite the committed aggregate and the run directory):
+
+```sh
+python -m validation.qarp_replication --out data/runs/legacy-s09-rerun --report data/runs/s09-rerun.json
 ```

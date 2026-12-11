@@ -287,3 +287,10 @@ filed the other tag in the previous 200 days (counts in [DATA_COVERAGE.md](DATA_
 formulas. Protocol v3 (frozen before any universe result) adds the tag as a per-period fallback in
 the corrected engine only: v7 eligibility on R goes from 51.1% to 61.1% of member-dates
 ([DATA_COVERAGE.md](DATA_COVERAGE.md) section 5).
+
+## Update after Phase 6
+
+- **F09 closed for the legacy track:** S09 and its controls are implemented (`strategies/qarp.py`,
+  `validation/qarp_replication.py`) and run on the 150-name sample. S09 is **not reproduced** under the
+  frozen rule: CAGR 15.20% against 16.21% (-1.014 pp, bound 1 pp), drawdown -35.11% as reported. See
+  [LEGACY_REPLICATION.md](LEGACY_REPLICATION.md).
