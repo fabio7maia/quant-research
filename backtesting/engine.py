@@ -9,22 +9,34 @@ import statistics as st
 from strategies.ranking import SPECS, plan
 
 def simulate(data, signals, start, end, spec, fee=.001, initial=10000., phase=0, planner=None,
-             exec_filter=True, last_day_exit=False):
-    """exec_filter=False (V5) and last_day_exit=True (V6) are diagnostics, never the legacy rule."""
+             exec_filter=True, last_day_exit=False, exact_fee=False, known_exits=False, unfilled=False):
+    """exec_filter=False (V5) and last_day_exit=True (V6) are diagnostics, never the legacy rule.
+
+    The last three switch single corrected rules on for the attribution ladder: exact_fee solves
+    the cash balance, known_exits sells a removal disclosed by the previous session and applies
+    data.terminal settlements, unfilled leaves the slot of an untradable order in cash.
+    """
     mode,allocation,n,freq=spec
     dates=[d for d in data.days if start<=d<=end]
     if len(dates)<2: raise ValueError("At least two common sessions required")
     cash=initial; holdings={}; last={}; nav=[]; fills=[]; decisions=[]
     initialized=False; missing=forced=0
     following=dict(zip(data.days,data.days[1:])) if last_day_exit else {}
+    previous=dict(zip(data.days[1:],data.days)) if known_exits else {}
     def stays(t,d):
         return data.member(t,d) and (not last_day_exit or d not in following or data.member(t,following[d]))
     for d in dates:
         flow=0.; fees=0.
         for t in list(holdings):
+            terminal=data.terminal.get(t) if known_exits else None
+            if terminal and terminal[0]==d:
+                qty=holdings.pop(t); v=qty*terminal[1]; cash+=v; flow+=v; forced+=1
+                fills.append(dict(date=d,symbol=t,delta_shares=-qty,price=terminal[1],notional=v,reason="terminal_settlement"))
+                continue
             if d in data.P[t] and (t,d) not in data.halts:
                 last[t]=data.P[t][d]
-                if t not in ("SPY","QQQ") and not stays(t,d):
+                gone=not data.member(t,previous.get(d,d)) if known_exits else not stays(t,d)
+                if t not in ("SPY","QQQ") and gone:
                     qty=holdings.pop(t); v=qty*last[t]; c=v*fee
                     cash+=v-c; flow+=v; fees+=c; forced+=1
                     fills.append(dict(date=d,symbol=t,delta_shares=-qty,price=last[t],notional=v,reason="membership_exit"))
@@ -36,21 +48,32 @@ def simulate(data, signals, start, end, spec, fee=.001, initial=10000., phase=0,
                else plan(signals[d],mode,allocation,n,holdings,data.G5))
             if exec_filter:
                 w={t:v for t,v in w.items() if t in ("SPY","QQQ") or stays(t,d)}
+            if unfilled:
+                w={t:v for t,v in w.items() if d in data.P[t] and (t,d) not in data.halts}
+            if known_exits:
+                w={t:v for t,v in w.items() if t not in data.terminal or data.terminal[t][0]>d}
             locked={t:q for t,q in holdings.items() if d not in data.P[t] or (t,d) in data.halts}
             lv=sum(q*last[t] for t,q in locked.items())
             cur={t:q*last[t] for t,q in holdings.items() if t not in locked}
-            target={t:(val-lv)*v for t,v in w.items() if t not in locked}
-            traded=sum(abs(target.get(t,0)-cur.get(t,0)) for t in sorted(set(target)|set(cur)))
-            c=fee*traded; flow+=traded; fees+=c
-            scale=(val-lv-c)/max(1e-12,val-lv)
-            if scale<0: raise ValueError("Insufficient tradable capital for fees")
+            if exact_fee:
+                from backtesting.corrected import rebalance  # imported here: corrected imports this module
+                target,rest,traded,c=rebalance(cash,cur,{t:v for t,v in w.items() if t not in locked},fee)
+                scale=1.
+            else:
+                target={t:(val-lv)*v for t,v in w.items() if t not in locked}
+                traded=sum(abs(target.get(t,0)-cur.get(t,0)) for t in sorted(set(target)|set(cur)))
+                c=fee*traded
+                scale=(val-lv-c)/max(1e-12,val-lv)
+                if scale<0: raise ValueError("Insufficient tradable capital for fees")
+                rest=max(0,val-lv-c-sum(v*scale for v in target.values()))
+            flow+=traded; fees+=c
             new={**locked,**{t:v*scale/data.P[t][d] for t,v in target.items()}}
             for t in sorted(set(cur)|set(target)):
                 delta=new.get(t,0)-holdings.get(t,0)
                 if abs(delta)>1e-12:
                     fills.append(dict(date=d,symbol=t,delta_shares=delta,price=data.P[t][d],
                                       notional=abs(delta)*data.P[t][d],reason="rebalance"))
-            cash=max(0,val-lv-c-sum(v*scale for v in target.values()))
+            cash=rest
             holdings=new; last.update({t:data.P[t][d] for t in target})
             decisions.append(dict(date=d,signal_date=signals[d]["signal_date"],eligible=len(signals[d]["blocks"]),weights=w,fee_estimate=c,shares=dict(holdings)))
         book={t:q*last[t] for t,q in holdings.items()}
