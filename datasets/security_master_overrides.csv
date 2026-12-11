@@ -1,1 +1,43 @@
 label,cik,evidence_url,note
+AABA,0001011006,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001011006,SEC name list: this CIK is both YAHOO INC and ALTABA INC (rename 2017); FSDS filer name YAHOO INC through 2017; label ticker is Altaba's. Filings not yet downloaded
+ADT-201604,0001546640,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001546640,SEC submissions name ADT Corp with periodic reports 2012-2016 equal to the membership and XBRL prefix adt; Johnson Controls (former ADT Limited) and ADT Inc (reports from 2017) are other issuers
+AES,0000874761,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000874761,current ticker AES: AES CORP; XBRL prefix aes; reports 1996-2026
+AET-201811,0001122304,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001122304,"SEC submissions name AETNA INC /PA/ reports 2000-2018 and XBRL prefix aet; 0001013761 stops in 2000, 0001022658 has no periodic report"
+AGN,0001578845,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001578845,"Allergan plc (former name Actavis plc) reports to 2020-03, the label's price series ends 2020-05; Allergan Inc stops in 2014 and is the label AGN-201503. XBRL prefix agn"
+AGN-201503,0000850693,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000850693,"ALLERGAN INC reports 1993-2014, membership ends 2015-03; XBRL prefix agn"
+BBBY-202305,0000886158,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000886158,"former name BED BATH & BEYOND INC until 2023 (the member); 0001130713 is Overstock, which took the name in 2023; XBRL prefix bbby"
+BEAM-201404,0000789073,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789073,former names BEAM INC (2011-2014) and FORTUNE BRANDS INC; reports end 2013-12 before the 2014-05 exit; XBRL prefix beam
+BRCM-201601,0001054374,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001054374,BROADCOM CORP reports 1998-2015 and XBRL prefix brcm; the other candidates are the later Avago successors (label AVGO)
+CA-201811,0000356028,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000356028,"CA, INC. (former COMPUTER ASSOCIATES) reports 1993-2018; wiki name CA Technologies; XBRL prefix ca"
+CB-201601,0000020171,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000020171,"CHUBB CORP reports to 2015-09, membership ends 2016-01; Chubb Ltd was ACE until 2016-01 (label CB); XBRL prefix cb"
+CCE,0001491675,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001491675,"parent of the member listed after October 2010: former name COCA-COLA ENTERPRISES, INC. 2010-2016, XBRL prefix cce; 0000804055 became a Coca-Cola subsidiary in 2010 and stops reporting before 2013"
+CMCSK-201512,0001166691,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001166691,"Class A Special shares of COMCAST CORP, the issuer already mapped from CMCSA (second share class)"
+CVC-201606,0001053112,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001053112,"CABLEVISION SYSTEMS CORP /NY is the listed parent, XBRL prefix cvc; CSC Holdings (0000784681) is its subsidiary"
+DD-201708,0000030554,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000030554,former name DUPONT E I DE NEMOURS & CO until 2022 (now EIDP); XBRL prefix dd; reports cover the membership
+DF,0000931336,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000931336,"DEAN FOODS CO (former Suiza Foods), XBRL prefix df, reports to 2019; 0000027500 is the subsidiary Dean Holding, reports end 2006"
+DNB,0001115222,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001115222,"DUN & BRADSTREET CORP/NW (spun off 2000), XBRL prefix dnb, reports to 2018; other candidates are Dex One, Moody's and the 2020 relisting"
+DTV-201507,0001465112,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001465112,DIRECTV reports 2009-12 to 2015-06 and XBRL prefix dtv; the member in 2013-2015; DIRECTV GROUP INC stops reporting in 2009
+EA,0000712515,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000712515,ELECTRONIC ARTS INC. is the only candidate; XBRL prefix ea; reports 1994-2026
+ESRX-201812,0001532063,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001532063,"Express Scripts Holding Co. reports 2012-2018, XBRL prefix esrx, the member at exit"
+FOXA-201903,0001308161,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001308161,"former NEWS CORP renamed TWENTY-FIRST CENTURY FOX, the issuer already mapped from FOX-201903 (second share class)"
+HNZ-201306,0000046640,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000046640,former name HEINZ H J CO until 2015 (now Kraft Heinz Foods Co); XBRL prefix hnz; reports cover the membership
+HOT-201609,0000316206,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000316206,former name STARWOOD HOTEL & RESORTS WORLDWIDE (now LLC); XBRL prefix hot; reports to 2016-06
+IPG,0000051644,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000051644,"INTERPUBLIC GROUP OF COMPANIES, INC.; XBRL prefix ipg; the name rule failed only on the word Companies"
+JCI-201609,0000053669,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000053669,"JOHNSON CONTROLS INC, XBRL prefix jci, reports to 2016-09 when the membership ends (merger into Tyco)"
+JCP,0001166126,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001166126,former name J C PENNEY CO INC until 2020; XBRL prefix jcp
+KRFT-201507,0001545158,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001545158,"Kraft Foods Group, Inc. reports 2012-2015 equal to the membership, XBRL prefix krft; the other candidate is Mondelez (label MDLZ)"
+LO-201506,0001424847,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001424847,"LORILLARD, LLC (former LORILLARD, INC., the listed parent) reports 2008-2015, XBRL prefix lo; 0000862178 is the subsidiary without periodic reports"
+MON-201806,0001110783,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001110783,"MONSANTO CO /NEW/ reports 2000-2018, XBRL prefix mon; 0000067686 is Pharmacia, reports end 2002"
+MWV-201507,0001159297,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001159297,MEADWESTVACO Corp is the only candidate; XBRL prefix mwv; reports 2001-2015
+NE-202102,0001458891,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001458891,"Noble Corp (Switzerland, then plc) is the listed parent, XBRL prefix ne; Noble Finance Co (0001169055) is its subsidiary"
+PAYC,0001590955,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001590955,"current ticker PAYC: Paycom Software, Inc.; the name rule failed only on the word Software"
+RTN,0001047122,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001047122,"RAYTHEON CO/ reports 1997-2019, XBRL prefix rtn; 0000082267 stops in 1997"
+SEDG,0001419612,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001419612,current ticker SEDG: SOLAREDGE TECHNOLOGIES; 0001867752 has no periodic report
+TAP,0000024545,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000024545,current ticker TAP: MOLSON COORS (former MOLSON COORS BREWING CO); XBRL prefix tap
+TSS,0000721683,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000721683,"TOTAL SYSTEM SERVICES INC (wiki name TSYS), XBRL prefix tss, reports to 2019-06"
+TWX-201806,0001105705,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001105705,"former names TIME WARNER INC and AOL TIME WARNER (now Warner Media), XBRL prefix twx; other candidates stop in 1996 and 2000"
+VIAB,0001339947,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001339947,"Viacom Inc. (former New Viacom Corp., 2005 separation), XBRL prefix viab; 0000813828 is the former Viacom renamed CBS"
+VIAV,0000912093,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000912093,"current ticker VIAV: VIAVI SOLUTIONS (former JDS UNIPHASE), the member until 2013-12"
+WIN,0001282266,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001282266,"former name WINDSTREAM CORP until 2013, then the holding company under the same CIK; XBRL prefix win"
+WRK,0001732845,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001732845,"WestRock Co reports 2018-2024, the member at exit; XBRL prefix wrk; the earlier registrant 0001636023 is linked as predecessor"
+WYND,0001361658,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001361658,"SEC name list: this CIK is WYNDHAM WORLDWIDE CORP, WYNDHAM DESTINATIONS and TRAVEL & LEISURE CO; FSDS filer name Wyndham Worldwide. Filings not yet downloaded"

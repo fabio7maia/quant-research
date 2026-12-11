@@ -793,3 +793,15 @@ publishing any raw or derived market/fundamental data.
     dataset, panel and coverage; all documents needed are already downloaded for the candidates,
     predecessor CIKs may need checking.
   - Left: Phases 6-11.
+- 2026-12-11 — Protocol v3 frozen, before any strategy result on the broader universe and before the
+  rebuild (decided by the orchestrator, on data coverage only): reviewed identity overrides (42
+  labels); predecessor and successor registrants linked by date in the corrected engine (27 candidate
+  pairs, with a legal and an accounting test); operating cash flow falls back to the
+  continuing-operations tag in the corrected engine only. v2 unlinked stays as a sensitivity.
+  protocol-v3.json sha256
+  `d7f550bac6415ad9c2fb4122f973e12c2bdec0f19e22fafb634206b66acb01b1`; v1 and v2 untouched.
+  Coverage-only gap check before freezing (member-dates on R with no primary-tag fact in 400 days):
+  cfo 9,050 (7,622 have the continuing tag), op 17,769 (14,388 have a pre-tax income tag), cl
+  14,174, rev 8,931 (5,726 have another revenue tag), cash 3,579 (1,874), asset 1,421, ni 1,394.
+  Only the cfo tag was accepted as a fallback: pre-tax income, goods-only or tax-inclusive revenue
+  and cash without equivalents are different measures.

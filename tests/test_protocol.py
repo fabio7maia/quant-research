@@ -18,6 +18,9 @@ CHECKPOINTS = RESULTS / "frozen/checkpoints-v1.csv"
 MARKDOWN = ROOT / "research/independent-audit/PROTOCOL.md"
 PROTOCOL_V2 = RESULTS / "frozen/protocol-v2.json"
 MARKDOWN_V2 = ROOT / "research/independent-audit/PROTOCOL-v2.md"
+PROTOCOL_V3 = RESULTS / "frozen/protocol-v3.json"
+MARKDOWN_V3 = ROOT / "research/independent-audit/PROTOCOL-v3.md"
+V2_SHA = "09e0d23b2b73fdbd37b5e3ba3cc26873b6bd90154168e7ef5316d496275a34f4"
 V1_SHA = "f3641afa9e57d528168005672a6956f080909aafc3de73fdcfbe1913e00701fe"
 KEYS = {"end_rule", "windows", "strategies", "controls", "universes", "corrected_rules", "ladder",
         "interpretation_variants", "metrics", "statistics", "verdict_rules", "score_rubric",
@@ -149,6 +152,23 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(verdict["corrected_on_U_PIT_over_R"]["supported"],
                          v1["verdict_rules"]["corrected_on_U_PIT_over_R"]["supported"])
         self.assertIn("only not_reproduced", verdict["legacy"]["inconclusive_for_data"]["replaces"])
+
+    def test_v3_changes_only_the_corrected_engine(self):
+        self.assertEqual(sha(PROTOCOL_V2), V2_SHA)
+        v2 = json.loads(PROTOCOL_V2.read_text(encoding="utf-8"))
+        v3 = json.loads(PROTOCOL_V3.read_text(encoding="utf-8"))
+        self.assertIn(sha(PROTOCOL_V3), MARKDOWN_V3.read_text(encoding="utf-8"))
+        self.assertEqual(v3["supersedes"]["sha256"], V2_SHA)
+        changed = {k for k in v2 if v2[k] != v3[k]}
+        self.assertEqual(changed, {"protocol_version", "status", "corrected_rules", "ladder", "supersedes", "amendments"})
+        self.assertEqual(set(v3) - set(v2), {"corrected_sensitivities"})
+        rules = v3["corrected_rules"]
+        for key in v2["corrected_rules"]:
+            self.assertEqual(rules[key], v2["corrected_rules"][key], key)
+        self.assertEqual(v3["ladder"]["order"][:10], v2["ladder"]["order"])
+        for section, name in (("identity", "overrides"), ("successor_linking", "pairs")):
+            frozen = rules[section]
+            self.assertEqual(frozen[name + "_sha256"], sha(ROOT / frozen[name + "_file"]), section)
 
 
 if __name__ == "__main__":

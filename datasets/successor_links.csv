@@ -1,0 +1,28 @@
+successor_cik,predecessor_cik,relationship
+0001841666,0000006769,APA Corp holding company over Apache Corp
+0001858681,0001411494,new Apollo Global Management holding company over Apollo Asset Management (former AGM)
+0001730168,0001649338,Broadcom Inc. redomiciliation from Broadcom Pte. Ltd.
+0001649338,0001441634,Broadcom Ltd successor of Avago Technologies Ltd
+0001996862,0001144519,Bunge Global SA redomiciliation of Bunge Ltd
+0001701605,0000808362,Baker Hughes a GE company successor issuer to Baker Hughes Inc
+0002012383,0001364742,new BlackRock Inc holding company over the former BlackRock Inc
+0001739940,0000701221,Cigna holding company (Halfmoon) over Cigna Corp
+0001666700,0000029915,DowDuPont holding company over The Dow Chemical Co (accounting predecessor)
+0001744489,0001001039,new Walt Disney holding company over TWDC Enterprises 18
+0001551182,0000031277,Eaton Corp plc over Eaton Corp
+0001711269,0000054507,Evergy holding company over Westar Energy
+0002011641,0001832433,Ferguson Enterprises redomiciliation of Ferguson plc
+0001652044,0001288776,Alphabet holding company over Google Inc
+0001571949,0001174746,IntercontinentalExchange Group holding company over IntercontinentalExchange Inc
+0001707925,0000884905,Linde plc holding company over Praxair
+0001613103,0000064670,Medtronic plc over Medtronic Inc
+0001835632,0001058057,Marvell Technology Inc redomiciliation of Marvell Technology Group Ltd
+0002041610,0000813828,Paramount Skydance holding company over Paramount Global
+0001618921,0000104207,Walgreens Boots Alliance holding company over Walgreen Co
+0002115436,0000034088,ExxonMobil Holdings over Exxon Mobil Corp
+0001770450,0000108772,Xerox Holdings over Xerox Corp
+0001593034,0001100962,Endo International over Endo Health Solutions
+0001604778,0000911160,Qorvo holding company over RF Micro Devices (accounting predecessor)
+0001578845,0000884629,Actavis plc (later Allergan plc) over Actavis Inc (former Watson Pharmaceuticals)
+0001532063,0000885721,Express Scripts Holding over Express Scripts Inc
+0001732845,0001636023,WestRock holding company over WRKCo (former WestRock Co)

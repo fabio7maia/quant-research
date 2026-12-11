@@ -21,7 +21,7 @@ from strategies.ranking import ELIGIBILITY, SPECS, SUPPORTED
 from backtesting.engine import run, metrics, extended, annual_returns
 from validation.parity import BASE_FEE, CHECKPOINTS, ENSEMBLES, resolve
 
-PROTOCOL=Path("results/independent-audit/frozen/protocol-v2.json")
+PROTOCOL=Path("results/independent-audit/frozen/protocol-v3.json")
 SOURCES=("factors/engine.py","strategies/ranking.py","backtesting/engine.py","backtesting/run.py","validation/parity.py")
 WINDOWS={"R":("2013-01-01","2025-12-31"),"Y26N":("2026-01-01","2026-11-30"),"Y26R":("2026-01-01",None),
          "C":("2013-01-01",None),"2013-2016":("2013-01-01","2016-12-31"),"2017-2020":("2017-01-01","2020-12-31"),
