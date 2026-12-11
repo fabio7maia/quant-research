@@ -1,0 +1,96 @@
+{
+ "counts": {
+  "before_1995": {
+   "crsp": {
+    "adjusted": 2,
+    "indeterminate": 2,
+    "raw": 790
+   },
+   "crsp-splice": {
+    "adjusted": 609,
+    "indeterminate": 1,
+    "raw": 870
+   },
+   "tiingo": {
+    "raw": 1
+   },
+   "wiki": {
+    "raw": 24
+   }
+  },
+  "from_1995_to_2012": {
+   "crsp": {
+    "adjusted": 2,
+    "indeterminate": 5,
+    "raw": 369
+   },
+   "crsp-patch": {
+    "adjusted": 6,
+    "raw": 5
+   },
+   "crsp-splice": {
+    "adjusted": 6,
+    "raw": 27
+   },
+   "tiingo": {
+    "adjusted": 6,
+    "indeterminate": 2,
+    "raw": 203
+   },
+   "wiki": {
+    "raw": 83
+   },
+   "yahoo": {
+    "adjusted": 811,
+    "indeterminate": 63
+   }
+  },
+  "from_2013": {
+   "crsp": {
+    "raw": 4
+   },
+   "tiingo": {
+    "adjusted": 1,
+    "indeterminate": 1,
+    "raw": 16
+   },
+   "wiki": {
+    "adjusted": 1,
+    "raw": 2
+   },
+   "yahoo": {
+    "adjusted": 240,
+    "indeterminate": 62
+   }
+  }
+ },
+ "exceptions_before_2013_by_source": {
+  "crsp": 4,
+  "crsp-patch": 6,
+  "crsp-splice": 615,
+  "tiingo": 6
+ },
+ "exceptions_from_2013": [
+  {
+   "basis": "adjusted",
+   "close_ratio": 1.355045,
+   "date": "2015-04-27",
+   "expected": "raw",
+   "label": "WIN",
+   "previous_source": "wiki",
+   "ratio": 0.16666666666666666,
+   "source": "wiki"
+  },
+  {
+   "basis": "adjusted",
+   "close_ratio": 1.514631,
+   "date": "2016-10-03",
+   "expected": "raw",
+   "label": "RRD",
+   "previous_source": "tiingo",
+   "ratio": 0.333333,
+   "source": "tiingo"
+  }
+ ],
+ "rule": "raw close drops by the split ratio; adjusted close does not; ratios under 1.2 are indeterminate"
+}
