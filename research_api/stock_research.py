@@ -232,6 +232,30 @@ def load_snapshot(cache,entry):
     return snap
 
 
+def restore_rank_percentiles(rows):
+    """Recover tie-aware percentiles from the full cached universe, not requested names.
+
+    Legacy v1 cache rows contain the native score and rank for every available
+    method. Only repair a component when its declared universe is complete.
+    """
+    sources=collections.defaultdict(dict)
+    for t,r in rows.items():
+        for method in r.get("methods",{}).values():
+            for mode,c in method.get("components",{}).items():
+                if c is not None:
+                    sources[mode][t]=c
+    repaired={}
+    for mode,group in sources.items():
+        if all(c.get("universe_size")==len(group) and isinstance(c.get("score"),(int,float))
+               and math.isfinite(c["score"]) for c in group.values()):
+            repaired[mode]=order_ranks({t:c["score"] for t,c in group.items()})
+    for t,r in rows.items():
+        for method in r.get("methods",{}).values():
+            for mode,c in method.get("components",{}).items():
+                if c is not None and mode in repaired:
+                    c["rank_percentile"]=repaired[mode][t]["rank_percentile"]
+
+
 def resolve(rows,ticker):
     ticker=ticker.strip().upper()
     exact=[t for t,r in rows.items() if r["ticker"].upper()==ticker or t.upper()==ticker]
@@ -274,6 +298,7 @@ def report(cache,tickers,history_months=60,strategy_weights=None):
     if not entries or entries[-1]["date"]!=m["latest"]:
         raise ValueError("Invalid cache dates")
     snap=load_snapshot(cache,entries[-1]);ids={};unknown={}
+    restore_rank_percentiles(snap["rows"])
     for ticker in tickers:
         t,reason=resolve(snap["rows"],ticker)
         if t is None:
@@ -294,7 +319,7 @@ def report(cache,tickers,history_months=60,strategy_weights=None):
                 strategy_summary=dict(ids=ss.IDS,labels=ss.LABELS,presets=ss.PRESETS,
                                       weights=weights,notice=ss.NOTICE,
                                       scale="global_rank_percentile_0_1",
-                                      ties="Average tie rank for new caches; ordinal rank fallback for original v1 caches."),
+                                      ties="Average tie rank; reconstructed from full legacy cache when complete, otherwise ordinal rank fallback."),
                 companies=[dict(**r,history=histories[t],changes=changes(histories[t]),
                                 strategy_summary=ss.summarize(r.get("methods",{}),weights))
                            for t,r in ids.items()],

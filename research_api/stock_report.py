@@ -19,17 +19,17 @@ p{margin:8px 0}.muted,small{color:var(--muted)}.panel{background:var(--panel);bo
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}.grid .panel{margin:0}
 .scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 12px;white-space:nowrap}th:first-child,td:first-child{text-align:left}
 button,select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px 12px;border-radius:8px;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
-label.strategy-weight{display:grid;grid-template-columns:minmax(150px,1fr) 100px 65px;gap:8px;align-items:center;margin:8px 0}label.strategy-weight input{width:100%;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px}label.weight{display:grid;grid-template-columns:140px 1fr 54px;gap:8px;margin:10px 0}input[type=range]{width:100%;accent-color:var(--accent)}
+textarea#strategy-config{display:block;width:100%;margin:8px 0;font:12px/1.5 monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}label.strategy-weight{display:grid;grid-template-columns:minmax(150px,1fr) 100px 65px;gap:8px;align-items:center;margin:8px 0}label.strategy-weight input{width:100%;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px}label.weight{display:grid;grid-template-columns:140px 1fr 54px;gap:8px;margin:10px 0}input[type=range]{width:100%;accent-color:var(--accent)}
 svg{width:100%;height:auto;max-height:430px;overflow:visible}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.legend label{display:flex;gap:6px;align-items:center}
 .notice{border-left:3px solid #d97706;padding-left:12px}.score{font-size:22px;font-weight:650}footer{margin-top:24px;font-size:13px}
 @media(max-width:600px){main{padding:12px}.panel{padding:14px}label.weight{grid-template-columns:110px 1fr 45px}}
 </style></head><body><main>
 <header><p class="muted">QUANT RESEARCH / STOCK RESEARCH</p><h1>Company comparison</h1><p id="meta" class="muted"></p><p id="notice" class="notice"></p></header>
 <section class="panel"><h2>Selected companies</h2><div id="overview" class="scroll"></div><p id="missing" class="muted"></p></section>
-<section class="panel"><h2>Strategy summary · weighted comparison</h2><p id="strategy-notice" class="muted"></p><div id="strategy-presets"></div><div id="strategy-weights"></div><div id="strategy-total" class="scroll"></div><h3>Contribution by strategy (points /100)</h3><div id="strategy-contributions" class="scroll"></div><p class="muted">Set any weight to zero to exclude it. Missing positive-weight scores prevent a final score; no imputation or hidden redistribution. Compare only the companies you chose.</p></section>
+<section class="panel"><h2>Strategy summary · weighted comparison</h2><p id="strategy-notice" class="muted"></p><div id="strategy-presets"></div><label for="strategy-config" class="muted">Custom weight configuration (JSON; copy to reuse with CLI/API)</label><textarea id="strategy-config" rows="3" readonly></textarea><div id="strategy-weights"></div><div id="strategy-total" class="scroll"></div><h3>Contribution by strategy (points /100)</h3><div id="strategy-contributions" class="scroll"></div><p class="muted">Set any weight to zero to exclude it. Missing positive-weight scores prevent a final score; no imputation or hidden redistribution. Compare only the companies you chose.</p></section>
 <section class="panel"><h2>Strategy matrix · S01–S11</h2><h3>Comparable rank scores (0–100)</h3><div id="strategy-normalized" class="scroll"></div><h3>Original signals and ranks</h3><div id="methods" class="scroll"></div><p class="muted">Native scores and ranks in the original universe. Native S05 score is not a percentile; S04/S11 are component signals only. The comparable view uses rank percentiles and explicit component proxies. Historical verdicts are not forecasts.</p></section>
 <div class="grid"><section class="panel"><h2>Factor radar</h2><div id="legend" class="legend"></div><svg id="radar" viewBox="0 0 460 365" role="img" aria-label="Factor radar"></svg></section>
-<section class="panel"><h2>Weight explorer</h2><div id="presets"></div><div id="weights"></div><div id="weighted" class="scroll"></div><p class="muted">Weights normalize automatically. Missing axes stay unavailable, even at zero weight. No recommendation.</p></section></div>
+<section class="panel"><h2>Weight explorer</h2><div id="presets"></div><div id="weights"></div><div id="weighted" class="scroll"></div><h3>Frozen five-factor profiles</h3><div id="rwc-profiles" class="scroll"></div><p class="muted">RWC01/02 used the equal profile; RWC03/04 used balanced, with RWC04 adding a stability condition. These are descriptive values only, not current eligibility or selections.</p><p class="muted">Weights normalize automatically. Missing axes stay unavailable, even at zero weight. No recommendation.</p></section></div>
 <section class="panel"><h2>Historical evolution</h2><label>Metric <select id="metric"></select></label><div id="histlegend" class="legend"></div><svg id="history" viewBox="0 0 800 320" role="img" aria-label="Historical factor chart"></svg><p class="muted">Gaps are not interpolated. The final observation can be an intra-month snapshot.</p></section>
 <section class="panel"><h2>Underlying factors and changes</h2><div id="raw" class="scroll"></div><p class="muted">Ratios shown as percentages; changes in percentage points since the preceding available snapshot. These are legacy proxies, not financial statements.</p></section>
 <section class="panel"><h2>Price performance and risk</h2><div id="risk" class="scroll"></div></section>
@@ -54,9 +54,10 @@ let sw=Object.fromEntries(sk.map(k=>[k,sd.weights[k]*100]));
 $("strategy-notice").textContent=sd.notice+" "+sd.ties;
 function strategyValues(c){return c.strategy_summary.scores}
 function updateStrategy(){
-  const total=sk.reduce((a,k)=>a+sw[k],0), valid=total>0&&Number.isFinite(total)&&sk.every(k=>num(sw[k])&&sw[k]>=0);
+  const total=sk.reduce((a,k)=>a+sw[k],0), valid=total>0&&Number.isFinite(total)&&sk.every(k=>num(sw[k])&&sw[k]>=0&&sw[k]<=1000000);
   const w=Object.fromEntries(sk.map(k=>[k,valid?sw[k]/total:0]));
   sk.forEach(k=>{$("sw-"+k).textContent=valid?pct(w[k]):"—"});
+  $("strategy-config").value=valid?JSON.stringify(sw):"Invalid weights";
   const results=C.map(c=>{
     const v=strategyValues(c),missing=sk.filter(k=>w[k]>0&&!num(v[k]));
     const coverage=sk.reduce((a,k)=>a+(num(v[k])?w[k]:0),0);
@@ -81,6 +82,7 @@ function strategyControls(){
 $("strategy-presets").replaceChildren();
 Object.entries(sd.presets).forEach(([name,p])=>{const b=el("button",name.replaceAll("_"," "));b.onclick=()=>{sw=Object.fromEntries(sk.map(k=>[k,p[k]*100]));strategyControls()};$("strategy-presets").append(b," ")});
 strategyControls();
+table("rwc-profiles",["Profile",...names],[...Object.keys(d.presets).map(k=>[k,...C.map(c=>pts(c[k]))]),["Stability ≥85",...C.map(c=>pct(c.stability85))]]);
 let weights=[...d.presets.balanced].map(x=>x*100);
 const active=C.map(()=>true);
 function svg(tag,attrs,txt){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;return e}

@@ -1,6 +1,6 @@
 import unittest
 from research_api import strategy_summary as ss
-from research_api.stock_research import order_ranks
+from research_api.stock_research import order_ranks, restore_rank_percentiles
 
 
 def methods(rank=2,n=5):
@@ -50,6 +50,14 @@ class StrategySummaryTests(unittest.TestCase):
         self.assertAlmostEqual(ss.strategy_scores(m)["S04"],.5625)
         del m["S04"]["components"]["1"]
         self.assertIsNone(ss.strategy_scores(m)["S04"])
+
+    def test_legacy_cache_ties_reconstructed_globally(self):
+        rows={t:{"methods":{"S01":{"components":{"CFOGrowth":{
+            "score":v,"rank":i+1,"universe_size":3}}}}}
+            for i,(t,v) in enumerate((("A",1),("B",1),("C",0)))}
+        restore_rank_percentiles(rows)
+        for t in ("A","B"):
+            self.assertEqual(ss.strategy_scores(rows[t]["methods"])["S01"],.75)
 
     def test_ties_and_singleton(self):
         ranks=order_ranks({"A":1,"B":1,"C":0})

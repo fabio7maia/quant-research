@@ -98,8 +98,9 @@ the total unavailable. Zero-weight methods may be missing without blocking it.
 Each contribution is normalized weight times percentile; the sum is the
 final descriptive score. Only explicitly requested companies are compared.
 
-Existing v1 caches are supported using their stored ordinal ranks (ties may
-differ). Newly built caches include average tie rank. A report regenerated
+Existing v1 caches are supported. Tie-aware percentiles are reconstructed
+from the full cached universe where complete; otherwise ordinal fallback is
+explicit. Newly built caches include average tie rank. A report regenerated
 from the same cache includes all strategy values and the default summary.
 
 API accepts optional strategy_weights object with exactly S01–S11 numeric,
@@ -107,3 +108,11 @@ finite nonnegative weights, at least one positive, <= 1000000 each. CLI compare
 accepts --strategy-weights with the same JSON object. The HTML/dashboard
 controls update immediately in-browser; export a new JSON with the CLI/API
 if persistent custom weights are needed. No new backtests or orders.
+
+
+The original four five-factor weight profiles and stability are displayed
+separately from the eleven-strategy summary. RWC01/02 share the equal profile;
+RWC03/04 share balanced. RWC04's historical additional stability condition
+does not create another company score. The browser exposes the edited weight
+configuration as copyable JSON for CLI/API reuse. It does not silently persist
+or activate a trading rule.
