@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Phase 10: search-space inference, walk-forward and factor regressions on dataset v3.
+- **Next step:** Phase 11: final report, verdicts and scores.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -293,8 +293,8 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | 7 — Attribution ladder legacy → corrected | Done | `ab50520`, `9fddd5d`, this commit | company selection is the largest cause; S09 gap 0.42 pp cohort reading (not adopted), 0.59 pp unexplained |
 | 8 — Corrected evaluation (periods, universes, latest session) | Done | `613b11d`, `83566d1`, this commit | dataset v3; run `corrected-v3` (1176 runs, 0 failed); statuses provisional |
 | 9 — Robustness and random portfolios | Done | `eb79591`, this commit | run `robustness-v3`; 45 sets of 1,000 random portfolios, 0 failed runs |
-| 10 — Search-space inference, walk-forward, factor regressions | Next | — | |
-| 11 — Final report, verdicts, scores | Pending | — | |
+| 10 — Search-space inference, walk-forward, factor regressions | Done | `5eaaf2c`, `bfd70d2`, `cc64a77`, `529bfab` | run `inference-v3`; Reality Check and SPA p >= 0.31; no strategy passes Holm |
+| 11 — Final report, verdicts, scores | Next | — | |
 
 Statuses: `Pending`, `Next`, `In progress`, `Done`, `Blocked`. `Done` only when every exit
 criterion is validated.
@@ -573,9 +573,9 @@ criterion is validated.
   Sharpe for S01–S11; Holm/BH on primary hypotheses; FF5 + Mom regressions; frozen-rule yearly folds;
   selection walk-forward; ranking IC/ICIR/quintiles with annual non-overlapping cohorts.
 - Exit criteria:
-  - [ ] SPA/RC p-values for both grids; deflated Sharpe table; Holm/BH table; FF alphas with NW t-stats.
-  - [ ] Selection walk-forward chained OOS vs the in-sample winner.
-  - [ ] Unit tests reproduce known values (Holm example, OLS on synthetic data, SPA under a null fixture).
+  - [x] SPA/RC p-values for both grids; deflated Sharpe table; Holm/BH table; FF alphas with NW t-stats.
+  - [x] Selection walk-forward chained OOS vs the in-sample winner.
+  - [x] Unit tests reproduce known values (Holm example, OLS on synthetic data, SPA under a null fixture).
 - Validation: standard commands + runs.
 
 ### Phase 11 — Final report, verdicts, scores
@@ -846,3 +846,13 @@ publishing any raw or derived market/fundamental data.
   `validation.robustness`); S11 has no frequency or phase scenarios. For Phase 11: `summary.json` holds the
   bootstrap and random-portfolio inputs of the refutation condition (met on U_PIT by S01, S03, S05, S09, S10,
   S11 through the percentile branch) and the scenario share of the robustness score. Left: Phases 10-11.
+- 2026-12-11 — Phase 10 done (commits `5eaaf2c`, `bfd70d2`, `cc64a77`, `529bfab`). Runs `inference-v3` and
+  `legacy-core34-v2-p10`, report `INFERENCE.md`. Reality Check and SPA do not reject on either 144 grid
+  (p >= 0.31); smallest Holm p on U_PIT 0.88, so no strategy can be "supported"; legacy selection
+  walk-forward trails all 144 fixed configurations, U_PIT 16.22% against 21.34% for the in-sample winner;
+  97 PO2-PO4 checkpoint rows now computed (95 within tolerance, 2 reported only). Deviations: folds in
+  `validation/inference_run.py` (`validation/independent.py` not reworked); runner modules `ranking_ic.py`
+  and `inference_run.py`; PO2-PO4 parity from a rerun of the legacy protocol (committed Phase 3 file
+  unchanged); one dry run of the uncommitted runner, with identical aggregates. For Phase 11:
+  `multiplicity.json` has `supported_inputs`; verdicts, scores and the F02/F13/F15 status remain. Left:
+  Phase 11.
