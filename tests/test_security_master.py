@@ -130,7 +130,9 @@ class Rules(unittest.TestCase):
                 sm.read_overrides(p)
             p.write_text("label,cik,evidence_url,note\nABC,12,https://www.sec.gov/cgi-bin/browse-edgar?CIK=12,n\n")
             self.assertEqual(sm.read_overrides(p)["ABC"][0], "0000000012")
-        self.assertEqual(sm.read_overrides(Path(__file__).parents[1] / sm.OVERRIDES), {})
+        reviewed = sm.read_overrides(Path(__file__).parents[1] / sm.OVERRIDES)
+        self.assertTrue(reviewed)
+        self.assertTrue(all(note for _, _, note in reviewed.values()))
 
     def test_fsds_sub_parser_and_columns(self):
         self.assertEqual(fsds.quarters("2009-07-01"), ["2009q1", "2009q2", "2009q3"])

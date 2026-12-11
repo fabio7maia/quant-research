@@ -18,7 +18,7 @@ import sys
 import time
 import urllib.error
 
-from ingestion import fsds, sec, security_master as sm
+from ingestion import fsds, sec, security_master as sm, successors
 from ingestion.core import Staging, check_file
 from ingestion.disk import ensure_disk
 from ingestion.download import read_json
@@ -187,11 +187,13 @@ def collect_fsds(collector, end, opener, sleep):
 
 
 def run(data_root=Path("data"), agent=None, opener=sec._open, sleep=time.sleep,
-        overrides_path=sm.OVERRIDES):
+        overrides_path=sm.OVERRIDES, links_path=successors.PAIRS):
     data_root = Path(data_root)
     agent = agent or sec.user_agent()
     inputs = sm.local_inputs(data_root)
     overrides = sm.read_overrides(overrides_path)
+    # Predecessor registrants of the successor pairs (protocol v3) are downloaded too.
+    linked = {c for s, p, _ in successors.read_pairs(links_path) for c in (s, p)}
     ensure_disk(data_root, EXPECTED_BYTES)
     universe = inputs["universe"]
     say(f"Universe: {len(universe)} labels through {inputs['end']}")
@@ -239,7 +241,7 @@ def run(data_root=Path("data"), agent=None, opener=sec._open, sleep=time.sleep,
             errors.append(f"FSDS unreadable: {ex}")
             say(errors[-1])
             tickers, found = sm.candidate_inputs(inputs, tickers_file, lookup_file, [], overrides)
-        ciks = sorted({cik for v in found.values() for _, cik, _ in v})
+        ciks = sorted({cik for v in found.values() for _, cik, _ in v} | linked)
         say(f"{len(ciks)} candidate CIKs")
         submissions = collector("sec-submissions")
         companies = {}
@@ -258,7 +260,7 @@ def run(data_root=Path("data"), agent=None, opener=sec._open, sleep=time.sleep,
         submissions.close()
 
         say("4/4 Company facts")
-        wanted = sorted(sm.facts_ciks(universe, found, companies))
+        wanted = sorted(sm.facts_ciks(universe, found, companies) | linked)
         say(f"{len(wanted)} CIKs")
         facts = collector("sec-universe", seeds=[data_root / "raw/core34-v2"])
         for i, cik in enumerate(wanted, 1):

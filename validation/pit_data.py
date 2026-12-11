@@ -11,7 +11,7 @@ import math
 from pathlib import Path
 import duckdb
 from ingestion.normalize import digest
-from factors.engine import TAGS, PROFILES, feature, components
+from factors.engine import TAGS, PROFILES, CFO_FALLBACK, feature, components, primary_first
 
 TABLES = {
     "sessions": "session_date",
@@ -65,7 +65,9 @@ def number(x,allow_zero=False):
     return float(x)
 
 class PITData:
-    def __init__(self, root):
+    def __init__(self, root, cfo_fallback=False):
+        """cfo_fallback: the protocol v3 corrected rule; without it fallback facts are ignored."""
+        self.cfo_fallback=cfo_fallback
         root=Path(root)
         self.manifest,self.manifest_hash=verify_manifest(root)
         self.P=collections.defaultdict(dict)
@@ -116,12 +118,12 @@ class PITData:
             seen={}
             for t,tag,form,s,e,a,v in rows("fundamental_facts"):
                 idcheck(t)
-                if tag not in tagmap or form not in ("10-K","10-Q","10-K/A","10-Q/A"):
+                if (tag not in tagmap and tag!=CFO_FALLBACK) or form not in ("10-K","10-Q","10-K/A","10-Q/A"):
                     raise ValueError("Unrecognized curated fact tag/form")
                 e,a=date(e),date(a);s=date(s) if s is not None else None
                 if a<e or (s is not None and s>e) or not isinstance(v,(int,float)) or not math.isfinite(v):
                     raise ValueError("Invalid fundamental period/availability/value")
-                k,priority=tagmap[tag]
+                k,priority=tagmap.get(tag,("cfo",1))
                 if (k in ("asset","cl","cash"))!=(s is None):
                     raise ValueError("Wrong instant/duration fact")
                 key=(t,k,a,e,s,priority)
@@ -129,6 +131,7 @@ class PITData:
                     if seen[key]!=v: raise ValueError("Conflicting same-availability fact: "+t)
                     continue
                 seen[key]=v
+                if tag==CFO_FALLBACK and not cfo_fallback: continue
                 self.F[t][k].append((a,e,s,priority,float(v)))
             for r in self.F.values():
                 for records in r.values():
@@ -191,6 +194,7 @@ class PITData:
     def features(self,t,i):
         s=self.days[i]
         rr={k:[r for r in records if r[0]<s] for k,records in self.F[t].items()}
+        if self.cfo_fallback: rr["cfo"]=primary_first(rr["cfo"])
         return feature(rr,self.P[t],self.days,i)
 
     def signal(self,ids,i,profile="v7",min_coverage=None,min_names=5,panel=None):

@@ -22,6 +22,15 @@ TAGS = {
     "asset": ["Assets"], "cl": ["LiabilitiesCurrent"],
     "cash": ["CashAndCashEquivalentsAtCarryingValue","CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"],
 }
+# Protocol v3, corrected engine only: used for a period without a TAGS["cfo"] value. The legacy
+# rule (and TAGS) is unchanged.
+CFO_FALLBACK = "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+
+def primary_first(records):
+    """Drop fallback records (priority > 0) of the periods that also have a primary one."""
+    primary = {(start, end) for _, end, start, priority, _ in records if priority == 0}
+    return [r for r in records if r[3] == 0 or (r[2], r[1]) not in primary]
+
 KEYS = ["Profitability","ROIC","CashQuality","CFOGrowth","RevenueGrowth","M12"]
 # Eligibility profiles: v6 has no volatility rule (S08, protocol v2); v7 requires it.
 PROFILES = {"v6": KEYS, "v7": KEYS + ["vol"]}

@@ -19,7 +19,7 @@ import duckdb
 from ingestion.download import read_json
 from ingestion.academic import historical_rows, sic_rows, academic_rows
 
-VERSION = "1.2"
+VERSION = "1.3"
 # Frozen allowlist for SEC facts: the tags the engines read plus the QARP tags of dossier section 12.
 EXTRA_TAGS = [
     "Liabilities", "StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
@@ -27,6 +27,7 @@ EXTRA_TAGS = [
     "LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligationsNoncurrent", "DebtCurrent",
     "LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent", "ShortTermBorrowings",
     "ShortTermDebtCurrent", "LongTermDebt", "LongTermDebtAndCapitalLeaseObligations",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
 ]
 
 def allowed_tags():

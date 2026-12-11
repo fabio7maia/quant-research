@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo
 
 import duckdb
 
-from ingestion import fsds
+from ingestion import fsds, successors
 from ingestion.academic import sic_rows
 from ingestion.download import read_json
 from ingestion.normalize import digest, literal, sec_rows, verified
@@ -315,7 +315,8 @@ def map_labels(universe, names, tickers, found, companies, renames):
                 if not c["name_ok"]:
                     r["notes"].append("override_name_differs")
             else:
-                r.update(status="ambiguous", reason="override_failed_filing_check")
+                r.update(status="ambiguous", reason="override_failed_filing_check" if companies.get(cik)
+                         else "override_documents_not_downloaded")
         elif not cands:
             r.update(status="unmapped", reason="no_independent_name" if not expected else "no_candidate")
         else:
@@ -473,6 +474,8 @@ MASTER_FIELDS = ["label", "base_ticker", "cik", "issuer_name", "method", "status
                  "membership_first", "membership_last", "price_first", "price_last", "pre_membership_sessions",
                  "member_sessions", "member_sessions_priced", "sic_source", "acceptance_coverage",
                  "duplicate_issuer_class", "notes"]
+LINK_FIELDS = ["successor_cik", "predecessor_cik", "relationship", "status", "succession_date", "common_periods",
+               "matching_periods"]
 
 
 def write_csv(path, fields, rows):
@@ -554,7 +557,19 @@ def unavailable_quarters(root):
     return sorted(u["url"].rsplit("/", 1)[1].removesuffix(".zip") for u in manifest.get("unavailable", []))
 
 
-def build(data_root, out, results, overrides_path=OVERRIDES):
+def linked_records(pairs, companies, facts_root):
+    """Successor pairs resolved from local companyfacts and submissions."""
+    cache = {}
+
+    def facts(cik):
+        if cik not in cache:
+            path = Path(facts_root) / f"sec/facts/{cik}-facts.json.gz"
+            cache[cik] = successors.factor_facts(path) if path.is_file() else None
+        return cache[cik]
+    return successors.resolve(pairs, companies, facts, lambda stamp: acceptance_et(stamp).date())
+
+
+def build(data_root, out, results, overrides_path=OVERRIDES, links_path=successors.PAIRS, name="security_master_v1"):
     data_root, out, results = Path(data_root), Path(out), Path(results)
     if out.exists():
         raise FileExistsError("Refusing to overwrite " + str(out))
@@ -570,9 +585,15 @@ def build(data_root, out, results, overrides_path=OVERRIDES):
     overrides = read_overrides(overrides_path)
     tickers, found = candidate_inputs(inputs, roots["sec-index"] / "sec/tickers.json.gz",
                                       roots["sec-index"] / "sec/cik-lookup-data.txt.gz", sub_files, overrides)
-    companies = load_companies(roots["sec-submissions"], sorted({c for v in found.values() for _, c, _ in v}))
+    pairs = successors.read_pairs(links_path)
+    companies = load_companies(roots["sec-submissions"], sorted({c for v in found.values() for _, c, _ in v}
+                                                                | {c for s, p, _ in pairs for c in (s, p)}))
     records = map_labels(universe, inputs["names"], tickers, found, companies, inputs["renames"])
     mapped = sorted({r["cik"] for r in records.values() if r["cik"]})
+    resolved = linked_records(pairs, companies, roots["sec-universe"])
+    links = {r["successor_cik"]: (r["predecessor_cik"], r["succession_date"]) for r in resolved if r["status"] == "linked"}
+    # Acceptance times and SIC history also cover the predecessors of the mapped registrants.
+    history = sorted({c for cik in mapped for c, _, _ in successors.chain(cik, links)})
     group = groups(data_root / "raw/sp500-v1/french")
 
     sub = {}
@@ -586,7 +607,7 @@ def build(data_root, out, results, overrides_path=OVERRIDES):
                       {k: fsds_accepted(r["accepted"]) for k, r in sub.items()})
 
     acceptance, with_time = [], set()
-    for cik in mapped:
+    for cik in history:
         for accession, form, filed, _, stamp in companies[cik]["filings"]:
             if not stamp:
                 continue
@@ -594,21 +615,21 @@ def build(data_root, out, results, overrides_path=OVERRIDES):
             acceptance.append(dict(cik=cik, accession=accession, form=form, filed=filed or None,
                                    acceptance_datetime_et=acceptance_et(stamp).isoformat(sep=" "), source="submissions"))
     for (cik, accession), r in sorted(sub.items()):
-        if cik in set(mapped) and (cik, accession) not in with_time and r["accepted"]:
+        if cik in set(history) and (cik, accession) not in with_time and r["accepted"]:
             with_time.add((cik, accession))
             acceptance.append(dict(cik=cik, accession=accession, form=r["form"], filed=sec_date(r["filed"]),
                                    acceptance_datetime_et=fsds_accepted(r["accepted"]).isoformat(sep=" "), source="fsds"))
 
     sectors, has_history = [], set()
     for (cik, accession), r in sorted(sub.items()):
-        if cik not in set(mapped) or not r["sic"].strip().isdigit() or not r["accepted"]:
+        if cik not in set(history) or not r["sic"].strip().isdigit() or not r["accepted"]:
             continue
         sic = int(r["sic"])
         has_history.add(cik)
         sectors.append(dict(cik=cik, effective=fsds_accepted(r["accepted"]).isoformat(sep=" "), accession=accession,
                             sic=sic, ff5=group(sic, "FF5"), ff12=group(sic, "FF12"), source="fsds"))
     current = set()
-    for cik in mapped:
+    for cik in history:
         if companies[cik]["sic"].isdigit():
             sic = int(companies[cik]["sic"])
             current.add(cik)
@@ -641,6 +662,9 @@ def build(data_root, out, results, overrides_path=OVERRIDES):
         notes = list(r["notes"])
         if cik and cik not in share:
             notes.append("no_companyfacts")
+        earlier = [c for c, _, _ in successors.chain(cik, links)[1:]] if cik else []
+        if earlier:
+            notes.append("predecessor_ciks=" + "|".join(earlier))
         row["notes"] = ";".join(notes)
     for t in BENCHMARKS:
         rows.append(dict(label=t, base_ticker=t, status="benchmark", reason="ETF, no issuer fundamentals"))
@@ -662,9 +686,11 @@ def build(data_root, out, results, overrides_path=OVERRIDES):
                         share=totals[0] / totals[1] if totals[1] else None, required_share=0.95),
         acceptance_cross_check=cross,
         sectors=dict(fsds_quarters=len(sub_files), fsds_unavailable_quarters=unavailable_quarters(roots.get("fsds")),
-                     ciks_with_history=len(has_history),
-                     ciks_current_sic_fallback=len(current - has_history),
+                     ciks_with_history=len(has_history & set(mapped)),
+                     ciks_current_sic_fallback=len((current - has_history) & set(mapped)),
                      ciks_without_sic=len(set(mapped) - has_history - current)),
+        successor_pairs=dict(sorted(collections.Counter(r["status"] for r in resolved).items())),
+        successor_pairs_sha256=digest(Path(links_path)),
         mapped_ciks=len(mapped),
         inputs={k: dict(snapshot=v.name, manifest_sha256=digest(v / "manifest.json")) for k, v in sorted(roots.items())},
         overrides_sha256=digest(Path(overrides_path)))
@@ -677,8 +703,12 @@ def build(data_root, out, results, overrides_path=OVERRIDES):
     columns = sorted({k for r in sub.values() for k in r})
     if columns:
         parquet(out / "fsds_sub.parquet", [(k, "VARCHAR") for k in columns], list(sub.values()))
-    write_csv(results / "security_master_v1.csv", MASTER_FIELDS, rows)
-    (results / "security_master_v1_summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
+    parquet(out / "successor_links.parquet", [("successor_cik", "VARCHAR"), ("predecessor_cik", "VARCHAR"),
+                                              ("succession_date", "DATE")],
+            [r for r in resolved if r["status"] == "linked"])
+    write_csv(results / (name + ".csv"), MASTER_FIELDS, rows)
+    write_csv(results / "successor_links.csv", LINK_FIELDS, resolved)
+    (results / (name + "_summary.json")).write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
     return summary
 
 
@@ -687,6 +717,7 @@ def main():
     p.add_argument("--data-root", type=Path, default=Path("data"))
     p.add_argument("--out", type=Path, default=Path("data/derived/security-master-v1"))
     p.add_argument("--results", type=Path, default=Path("results/independent-audit/coverage"))
+    p.add_argument("--name", default="security_master_v1", help="base name of the result files")
     p.add_argument("--pre-sec", action="store_true", help="write only the label and price coverage, without SEC data")
     a = p.parse_args()
     if a.pre_sec:
@@ -695,7 +726,7 @@ def main():
         write_csv(a.results / "universe_labels_v1.csv", LABEL_FIELDS, rows)
         print(len(rows), "labels")
         return
-    summary = build(a.data_root, a.out, a.results)
+    summary = build(a.data_root, a.out, a.results, name=a.name)
     print(json.dumps({k: v for k, v in summary.items() if k not in ("unverified", "inputs")}, indent=2))
 
 

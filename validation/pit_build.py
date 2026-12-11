@@ -28,8 +28,8 @@ from pathlib import Path
 import duckdb
 
 from backtesting.run import PROTOCOL, git_state, require_clean
-from factors.engine import TAGS
-from ingestion import security_master as sm
+from factors.engine import CFO_FALLBACK, TAGS
+from ingestion import security_master as sm, successors
 from ingestion.download import read_json
 from ingestion.normalize import COHORT, digest, verified
 from validation.pit_data import AUDITS, BENCHMARKS, FALLBACK, OPTIONAL_TABLES, TABLES
@@ -43,6 +43,7 @@ ORIGINAL_61 = ("AAPL MSFT NVDA IBM ORCL CSCO INTC QCOM TXN AMD AMAT ADI MU AVGO 
 ANNUAL_FORMS = {"10-K", "10-K/A", "10-KT", "10-KT/A", "10-K405", "10-K405/A"}
 INSTANT = ("asset", "cl", "cash")
 FACTS_SNAPSHOT = "sec-universe-v1"
+DERIVED = "security-master-v1"
 
 SCHEMA = {
     "securities": [("security_id", "VARCHAR"), ("prior_research", "BOOLEAN")],
@@ -146,8 +147,13 @@ def trading_events(days, intervals, prices, halts, gap=None):
 
 
 def facts_rows(raw, acceptance, days, labels_of, counts):
-    """Contract fact rows. raw: (cik, tag, form, start, end, filed, accession, value)."""
+    """Contract fact rows. raw: (cik, tag, form, start, end, filed, accession, value).
+
+    labels_of {cik: [(label, from, until)]}: a successor or predecessor only counts for a label
+    when from <= available date < until.
+    """
     tagmap = {tag: k for k, tags in TAGS.items() for tag in tags}
+    tagmap[CFO_FALLBACK] = "cfo"
     kept = {}
     conflicts = set()
     for cik, tag, form, start, end, filed, accession, value in raw:
@@ -164,7 +170,10 @@ def facts_rows(raw, acceptance, days, labels_of, counts):
             continue
         # Latest accepted filing of the day wins; within one filing the smallest value, as legacy.
         order = (accepted or dt.datetime.combine(filed, dt.time()), accession)
-        for label in labels_of.get(cik, ()):
+        for label, lower, upper in labels_of.get(cik, ()):
+            if not successors.inside(available, lower, upper):
+                counts["outside_successor_window"] += 1
+                continue
             key = (label, tag, start, end, available)
             old = kept.get(key)
             if old and old[1] != value:
@@ -185,11 +194,11 @@ def facts_rows(raw, acceptance, days, labels_of, counts):
 # ---------------------------------------------------------------- inputs
 
 class Inputs:
-    def __init__(self, data_root, master_csv):
+    def __init__(self, data_root, master_csv, derived=DERIVED, facts=FACTS_SNAPSHOT):
         self.data_root = Path(data_root)
-        self.derived = self.data_root / "derived/security-master-v1"
+        self.derived = self.data_root / "derived" / derived
         self.sp500 = self.data_root / "normalized/sp500-v1"
-        self.facts = self.data_root / "normalized" / FACTS_SNAPSHOT
+        self.facts = self.data_root / "normalized" / facts
         self.master_csv = Path(master_csv)
         local = sm.local_inputs(data_root)
         self.universe, self.end = local["universe"], local["end"]
@@ -207,11 +216,16 @@ class Inputs:
         tickers = {x["ticker"]: str(x["cik_str"]).zfill(10) for x in read_json(core / "sec/tickers.json.gz").values()}
         self.cohort_ciks = {t: tickers[t] for t in COHORT}
         self.group = sm.groups(self.data_root / "raw/sp500-v1/french")
+        path = self.derived / "successor_links.parquet"  # absent in a protocol v2 security master
+        self.links = {s: (p, d) for s, p, d in self.query(
+            "SELECT successor_cik,predecessor_cik,succession_date FROM read_parquet(?)", [str(path)])} if path.is_file() else {}
 
     def hashes(self):
         files = [self.master_csv, self.sp500 / "manifest.json", self.facts / "manifest.json",
                  self.data_root / "raw/core34-v2/manifest.json",
                  *(self.derived / n for n in ("acceptance.parquet", "sector_events.parquet", "fsds_sub.parquet"))]
+        if self.links:
+            files.append(self.derived / "successor_links.parquet")
         return {p.as_posix(): digest(p) for p in files}
 
     def query(self, sql, params):
@@ -222,21 +236,21 @@ class Inputs:
             con.close()
 
     def sec_history(self, ciks):
-        """Acceptance times, annual report dates and sector events of the CIKs."""
+        """Acceptance times, annual report acceptance dates and sector events of the CIKs."""
         ciks = sorted(ciks)
-        acceptance, annual = {}, {}
+        acceptance, annual = {}, collections.defaultdict(set)
         for cik, accession, form, stamp in self.query(
                 "SELECT cik,accession,form,acceptance_datetime_et FROM read_parquet(?) WHERE list_contains(?,cik)",
                 [str(self.derived / "acceptance.parquet"), ciks]):
             acceptance[(cik, accession)] = stamp
             if form in ANNUAL_FORMS:
-                annual[cik] = min(annual.get(cik, dt.date.max), stamp.date())
+                annual[cik].add(stamp.date())
         sectors = collections.defaultdict(list)
         for cik, effective, sic, ff5, ff12, source in self.query(
                 "SELECT cik,effective,sic,ff5,ff12,source FROM read_parquet(?) WHERE list_contains(?,cik)",
                 [str(self.derived / "sector_events.parquet"), ciks]):
             sectors[cik].append((effective, ff5, ff12))
-        mapped = {r["cik"] for r in self.master.values() if r["cik"]}
+        mapped = {c for r in self.master.values() if r["cik"] for c, _, _ in successors.chain(r["cik"], self.links)}
         missing = [c for c in ciks if c not in mapped]
         if missing:  # cohort CIKs the mapping rules did not verify
             companies = sm.load_companies(sm.latest(self.data_root, "sec-submissions"), missing)
@@ -253,7 +267,7 @@ class Inputs:
                         accepted = sm.acceptance_et(stamp)
                         acceptance[(cik, accession)] = accepted
                         if form in ANNUAL_FORMS:
-                            annual[cik] = min(annual.get(cik, dt.date.max), accepted.date())
+                            annual[cik].add(accepted.date())
                 for accepted, sic in history[cik]:
                     sectors[cik].append((accepted, self.group(sic, "FF5"), self.group(sic, "FF12")))
                 if company["sic"].isdigit():
@@ -262,7 +276,7 @@ class Inputs:
         return acceptance, annual, sectors
 
     def raw_facts(self, ciks):
-        tags = [t for v in TAGS.values() for t in v]
+        tags = [t for v in TAGS.values() for t in v] + [CFO_FALLBACK]
         return self.query("SELECT cik,tag,form,period_start,period_end,filed_date,accession,value FROM read_parquet(?) "
                           "WHERE taxonomy='us-gaap' AND unit='USD' AND form IN ('10-K','10-Q','10-K/A','10-Q/A') "
                           "AND isfinite(value) AND list_contains(?,tag) AND list_contains(?,cik) "
@@ -276,6 +290,18 @@ def sector_rows(label, history):
     for effective, ff5, ff12 in sorted(history, key=lambda x: x[0] or dt.datetime.min):
         by_date[effective.date() if effective else FALLBACK] = (ff5, ff12)
     return [(label, d, d, ff5, ff12) for d, (ff5, ff12) in sorted(by_date.items())]
+
+
+def history_rows(label, chain, sectors, annual):
+    """Sector events and first annual report of a label across its registrant chain."""
+    history, reports = [], []
+    for cik, lower, upper in chain:
+        for effective, ff5, ff12 in sectors.get(cik, []):
+            # The undated current SIC is the fallback of the current registrant only.
+            if upper is None if effective is None else successors.inside(effective.date(), lower, upper):
+                history.append((effective, ff5, ff12))
+        reports += [d for d in annual.get(cik, ()) if successors.inside(d, lower, upper)]
+    return sector_rows(label, history), min(reports, default=None)
 
 
 def exclusion_rows(universe, master):
@@ -304,9 +330,11 @@ def write_dataset(out, snapshot, inputs, labels, ciks, statuses, ledger, state):
     if out.exists():
         raise FileExistsError("Refusing to overwrite " + str(out))
     universe = {k: inputs.universe[k] for k in labels}
+    chains = {label: successors.chain(cik, inputs.links) for label, cik in ciks.items()}
     labels_of = collections.defaultdict(list)
-    for label, cik in sorted(ciks.items()):
-        labels_of[cik].append(label)
+    for label in sorted(chains):
+        for cik, lower, upper in chains[label]:
+            labels_of[cik].append((label, lower, upper))
     sp = inputs.sp500
     prices_path = str(sp / "daily_prices_sp500.parquet")
     days = [r[0] for r in inputs.query(
@@ -358,10 +386,11 @@ def write_dataset(out, snapshot, inputs, labels, ciks, statuses, ledger, state):
     counts = collections.Counter()
     facts, fallback = facts_rows(inputs.raw_facts(labels_of), acceptance, days, labels_of, counts)
     tables["fundamental_facts"] = facts
-    for label, cik in sorted(ciks.items()):
-        tables["sector_events"] += sector_rows(label, sectors.get(cik, []))
-        if cik in annual:
-            tables["annual_reports"].append((label, annual[cik]))
+    for label in sorted(chains):
+        rows, first_report = history_rows(label, chains[label], sectors, annual)
+        tables["sector_events"] += rows
+        if first_report:
+            tables["annual_reports"].append((label, first_report))
     tables["exclusions"] = exclusion_rows(universe, {k: inputs.master[k] for k in labels})
 
     out.mkdir(parents=True)
@@ -376,11 +405,13 @@ def write_dataset(out, snapshot, inputs, labels, ciks, statuses, ledger, state):
         p = out / (name + ".parquet")
         artifacts.append(dict(path=p.name, bytes=p.stat().st_size, sha256=digest(p)))
     audit = dict(
-        identity="security master v1 (SEC submissions verification)" if snapshot.startswith("sp500")
+        identity="security master (SEC submissions verification)" + (
+            ", reviewed overrides and successor registrants of protocol v3" if inputs.links else "")
+        if snapshot.startswith("sp500")
                  else "frozen cohort, current SEC ticker table of core34-v2 (legacy identity)",
         membership="sp500-data membership_intervals, snapshot sp500-v1; labels, not permanent identifiers",
         sectors="SIC of SEC Financial Statement Data Sets sub.txt by acceptance date; current SIC fallback; French FF5/FF12",
-        fundamentals="SEC companyfacts, snapshot sec-universe-v1; availability by acceptance date",
+        fundamentals=f"SEC companyfacts, normalised as {inputs.facts.name}; availability by acceptance date",
         prices="sp500-data adj_close, snapshot sp500-v1",
         terminal_events="sp500-data exit_gaps and no_trade_days; series ends settled at the last close",
         prior_exposure="61 original names and the 150 hash-sample labels of the dossier")
@@ -400,17 +431,20 @@ def write_dataset(out, snapshot, inputs, labels, ciks, statuses, ledger, state):
     return report
 
 
-def build(data_root=Path("data"), master_csv=Path("results/independent-audit/coverage/security_master_v1.csv"), state=None):
-    inputs = Inputs(data_root, master_csv)
+def build(data_root=Path("data"), master_csv=Path("results/independent-audit/coverage/security_master_v1.csv"), state=None,
+          derived=DERIVED, facts=FACTS_SNAPSHOT, version="v1"):
+    inputs = Inputs(data_root, master_csv, derived, facts)
     ledger = prior_ledger(inputs.universe)
     state = state or {}
     master = inputs.master
     reports = {}
     verified_ciks = {k: r["cik"] for k, r in master.items() if r["status"].startswith("verified")}
-    reports["sp500pit-v1"] = write_dataset(Path(data_root) / "pit/sp500pit-v1", "sp500pit-v1", inputs,
+    name = "sp500pit-" + version
+    reports[name] = write_dataset(Path(data_root) / "pit" / name, name, inputs,
                                            sorted(inputs.universe), verified_ciks,
                                            {k: r["status"] for k, r in master.items()}, ledger, state)
-    reports["pit34-v1"] = write_dataset(Path(data_root) / "pit/pit34-v1", "pit34-v1", inputs, sorted(COHORT),
+    name = "pit34-" + version
+    reports[name] = write_dataset(Path(data_root) / "pit" / name, name, inputs, sorted(COHORT),
                                         inputs.cohort_ciks, {t: "cohort_current_ticker" for t in COHORT}, ledger, state)
     return reports
 
@@ -418,12 +452,16 @@ def build(data_root=Path("data"), master_csv=Path("results/independent-audit/cov
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--data-root", type=Path, default=Path("data"))
+    p.add_argument("--master", type=Path, default=Path("results/independent-audit/coverage/security_master_v1.csv"))
+    p.add_argument("--derived", default=DERIVED, help="security master directory under data/derived")
+    p.add_argument("--facts", default=FACTS_SNAPSHOT, help="normalised companyfacts under data/normalized")
+    p.add_argument("--version", default="v1", help="suffix of the dataset names")
     p.add_argument("--allow-dirty", action="store_true")
     a = p.parse_args()
     commit, dirty = git_state()
     state = dict(commit=commit, non_reproducible=require_clean(commit, dirty, a.allow_dirty),
                  protocol_sha256=digest(PROTOCOL), duckdb_version=duckdb.__version__)
-    reports = build(a.data_root, state=state)
+    reports = build(a.data_root, a.master, state, a.derived, a.facts, a.version)
     for name, r in reports.items():
         print(name, json.dumps({k: v for k, v in r.items()
                                 if k not in ("settlements", "facts_without_acceptance_time_by_label")}, indent=2))

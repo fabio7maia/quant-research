@@ -125,7 +125,7 @@ class AcquisitionRun(unittest.TestCase):
         try:
             with contextlib.redirect_stdout(messages):
                 result = sec_run.run(self.data, AGENT, opener=server, sleep=lambda s: None,
-                                     overrides_path=self.overrides())
+                                     overrides_path=self.overrides(), links_path=self.links())
         finally:
             sec.MIN_INTERVAL = original
             self.assertNotIn(AGENT, messages.getvalue())
@@ -133,6 +133,12 @@ class AcquisitionRun(unittest.TestCase):
                 if p.is_file():
                     self.assertNotIn(AGENT.encode(), p.read_bytes(), p.name)
         return result
+
+    def links(self):
+        p = self.root / "links.csv"
+        if not p.exists():
+            p.write_text("successor_cik,predecessor_cik,relationship\n")
+        return p
 
     def overrides(self):
         p = self.root / "overrides.csv"
@@ -153,7 +159,7 @@ class AcquisitionRun(unittest.TestCase):
         again = FakeSec(self.documents)
         self.assertTrue(self.acquire(again)["complete"])
         self.assertEqual(again.requests, [])
-        summary = sm.build(self.data, self.data / "derived/sm", self.root / "results", self.overrides())
+        summary = sm.build(self.data, self.data / "derived/sm", self.root / "results", self.overrides(), self.links())
         with (self.root / "results/security_master_v1.csv").open() as f:
             rows = {r["label"]: r for r in csv.DictReader(f)}
         self.assertEqual(sorted(rows), ["ACME", "GONE", "HELD", "LOST", "QQQ", "SPY"])

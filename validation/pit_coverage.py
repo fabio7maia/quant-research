@@ -131,16 +131,16 @@ def report(data, signals_v7, signals_v6, identity, build_report):
     return summary, dates, rows
 
 
-def build(pit_dir, panel_dir, out, direct_check=True, commit=None):
+def build(pit_dir, panel_dir, out, direct_check=True, commit=None, cfo_fallback=True):
     pit_dir, out = Path(pit_dir), Path(out)
-    data = PITData(pit_dir)
+    data = PITData(pit_dir, cfo_fallback)
     if data.verified_ids is None or data.annual is None:
         raise ValueError("Coverage needs the identity and annual report tables")
     con = duckdb.connect()
     identity = {t: (cik or "", status) for t, cik, status in con.execute(
         "SELECT security_id,cik,status FROM read_parquet(?)", [str(pit_dir / "identity.parquet")]).fetchall()}
     con.close()
-    cached = panel.read(panel_dir)
+    cached = panel.read(panel_dir, "accepted_lt_fallback" if cfo_fallback else "accepted_lt")
     ids = sorted(data.prior)
     last = data.days[-1]
     v7 = data.signals(ids, FIRST, last, panel=cached)
@@ -153,6 +153,7 @@ def build(pit_dir, panel_dir, out, direct_check=True, commit=None):
                              panel_sha256=digest(Path(panel_dir) / "panel.parquet"),
                              build=data.manifest["build"], report_commit=commit)
     summary["panel_equals_direct_computation"] = True if direct_check else None
+    summary["operating_cash_flow"] = "primary tag, else continuing operations" if cfo_fallback else "primary tag only"
     summary["dataset"] = {k: build_report[k] for k in
                           ("rows", "sessions", "price_rows", "halt_kinds", "facts", "facts_without_acceptance_time", "notes")}
     summary["dataset"]["settlements"] = dict(collections.Counter(x["source"] for x in build_report["settlements"]))
@@ -168,11 +169,12 @@ def main():
     p.add_argument("--pit", type=Path, default=Path("data/pit/sp500pit-v1"))
     p.add_argument("--panel", type=Path, default=Path("data/derived/panel-sp500pit-v1"))
     p.add_argument("--out", type=Path, default=Path("results/independent-audit/coverage"))
+    p.add_argument("--primary-tag-only", action="store_true", help="the legacy operating cash flow input rule")
     p.add_argument("--allow-dirty", action="store_true")
     a = p.parse_args()
     commit, dirty = git_state()
     require_clean(commit, dirty, a.allow_dirty)
-    s = build(a.pit, a.panel, a.out, commit=commit)
+    s = build(a.pit, a.panel, a.out, commit=commit, cfo_fallback=not a.primary_tag_only)
     print(json.dumps({k: v for k, v in s.items() if k not in ("inputs",)}, indent=2))
 
 

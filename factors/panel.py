@@ -6,7 +6,9 @@ are visible and spreads the work over processes by security.
 Modes (s is the signal date):
 - legacy_filed_le: facts with filed <= s;
 - filed_lt: facts with filed < s;
-- accepted_lt: facts whose availability date (acceptance date, America/New_York) is < s.
+- accepted_lt: facts whose availability date (acceptance date, America/New_York) is < s;
+- accepted_lt_fallback: the same with the operating cash flow fallback of protocol v3.
+The first three read the primary tags only (the legacy formula inputs).
 
 Build (no network): python -m factors.panel --pit data/pit/sp500pit-v1 --out data/derived/panel-sp500pit-v1
 """
@@ -21,11 +23,11 @@ import time
 
 import duckdb
 
-from factors.engine import KEYS, TAGS, feature
+from factors.engine import CFO_FALLBACK, KEYS, TAGS, feature, primary_first
 from ingestion.normalize import digest, literal
 from validation.pit_data import verify_manifest
 
-MODES = ("legacy_filed_le", "filed_lt", "accepted_lt")
+MODES = ("legacy_filed_le", "filed_lt", "accepted_lt", "accepted_lt_fallback")
 FEATURES = KEYS + ["vol"]
 FIRST_EXECUTION = dt.date(2011, 7, 1)  # includes the pre-2013 probe
 
@@ -34,7 +36,10 @@ def visible(records, date, mode):
     """records are (date, end, start, priority, value) sorted by date."""
     if mode == "legacy_filed_le":
         return records  # feature() itself stops at filed > s
-    return {k: [r for r in v if r[0] < date] for k, v in records.items()}
+    out = {k: [r for r in v if r[0] < date] for k, v in records.items()}
+    if mode == "accepted_lt_fallback":
+        out["cfo"] = primary_first(out["cfo"])
+    return out
 
 
 def compute(records, prices, days, indices, mode):
@@ -70,8 +75,11 @@ def load(pit_dir):
     facts = {}
     for t, tag, s, e, available, filed, value in rows("fundamental_facts",
             "SELECT security_id,tag,period_start,period_end,available_date,filed_date,value FROM {q}"):
+        mine = facts.setdefault(t, tuple({x: [] for x in TAGS} for _ in range(3)))
+        if tag == CFO_FALLBACK:
+            mine[2]["cfo"].append((available, e, s, 1, value))
+            continue
         k, priority = tagmap[tag]
-        mine = facts.setdefault(t, ({x: [] for x in TAGS}, {x: [] for x in TAGS}))
         mine[0][k].append((filed, e, s, priority, value))
         mine[1][k].append((available, e, s, priority, value))
     prices = collections.defaultdict(dict)
@@ -97,10 +105,13 @@ def _security(t):
     mine = [i for i in indices if any(a <= days[i] and (b is None or days[i] <= b) for a, b in intervals.get(t, []))]
     if not mine:
         return []
-    filed, available = facts.get(t) or ({x: [] for x in TAGS}, {x: [] for x in TAGS})
+    filed, available, fallback = facts.get(t) or tuple({x: [] for x in TAGS} for _ in range(3))
     out = []
     for mode in MODES:
-        records = sort_records(available if mode == "accepted_lt" else filed)
+        records = available if mode.startswith("accepted") else filed
+        if mode == "accepted_lt_fallback":
+            records = {k: available[k] + fallback[k] for k in TAGS}
+        records = sort_records(records)
         for date, z in compute(records, prices.get(t, {}), days, mine, mode).items():
             out.append(dict(security_id=t, signal_date=date.isoformat(), mode=mode, **{k: z.get(k) for k in FEATURES}))
     return out
@@ -138,7 +149,7 @@ def build(pit_dir, out, workers=None):
     return report
 
 
-def read(panel_dir, mode="accepted_lt"):
+def read(panel_dir, mode="accepted_lt_fallback"):
     """{(security_id, signal date): features} in the shape PITData.signals accepts."""
     if mode not in MODES:
         raise ValueError("Unknown availability mode")

@@ -70,7 +70,7 @@ class Facts(unittest.TestCase):
                ("1", "Assets", "10-K", D(2019, 1, 1), D(2019, 12, 31), D(2020, 2, 7), "a", 1.0),
                ("1", "Assets", "10-Q", None, D(2020, 3, 31), D(2020, 2, 3), "a", 1.0)]
         counts = collections.Counter()
-        rows, fallback = pb.facts_rows(raw, accepted, DAYS, {"1": ["A", "B"]}, counts)
+        rows, fallback = pb.facts_rows(raw, accepted, DAYS, {"1": [("A", None, None), ("B", None, None)]}, counts)
         mine = {r[1]: r for r in rows if r[0] == "A"}
         self.assertEqual(len(rows), 4)  # two facts for each of two labels of the issuer
         # latest accepted filing of the day; without an acceptance time, the session after filed
