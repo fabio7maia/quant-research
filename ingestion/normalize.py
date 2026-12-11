@@ -19,7 +19,7 @@ import duckdb
 from ingestion.download import read_json
 from ingestion.academic import historical_rows, sic_rows, academic_rows
 
-VERSION = "1.1"
+VERSION = "1.2"
 # Frozen allowlist for SEC facts: the tags the engines read plus the QARP tags of dossier section 12.
 EXTRA_TAGS = [
     "Liabilities", "StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
@@ -146,8 +146,16 @@ def sec_identity(path):
                sic_description=data.get("sicDescription"), tickers=json.dumps(data.get("tickers", [])),
                classification_basis="current_submission_not_historical", source_file=path.name)
 
+def impossible(row):
+    """A filing cannot report a period that ends after its own filing date (filer context typo)."""
+    return row["period_end"] > row["filed_date"]
+
 def sec_tables(con, out, paths):
-    """Stream one company at a time: allowlisted facts and every accession seen."""
+    """Stream one company at a time: allowlisted facts and every accession seen.
+
+    Impossible facts are not usable as known-at-date values. They are kept, unchanged, in
+    sec_quarantined_facts so that nothing disappears silently.
+    """
     stats = {"accessions": set(), "dropped_facts": 0, "dropped_tags": set()}
     allow = allowed_tags()
     schema = SCHEMAS["fundamental_facts_sec"]
@@ -155,10 +163,14 @@ def sec_tables(con, out, paths):
     con.execute("CREATE TABLE facts (" + ",".join(ident(k)+" "+v for k,v in schema.items()) + ")")
     stage = out / "facts.ndjson"
     count = 0
+    quarantined = []
     for p in sorted(paths):
         rows = 0
         with stage.open("w", encoding="utf-8") as f:
             for row in sec_rows(p, allow, stats):
+                if impossible(row):
+                    quarantined.append(row)
+                    continue
                 f.write(json.dumps(row, allow_nan=False, separators=(",", ":")) + "\n")
                 rows += 1
         if rows:
@@ -173,8 +185,15 @@ def sec_tables(con, out, paths):
         con.executemany("INSERT INTO accessions VALUES (?,?,?,?)", accessions)
     con.execute(f"COPY accessions TO {literal(out / 'sec_accessions.parquet')} (FORMAT PARQUET, COMPRESSION ZSTD)")
     con.execute("DROP TABLE accessions")
+    counts = {"fundamental_facts_sec": count, "sec_accessions": len(accessions)}
+    if quarantined:
+        con.execute("CREATE TABLE quarantine (" + ",".join(ident(k)+" "+v for k,v in schema.items()) + ")")
+        con.executemany("INSERT INTO quarantine VALUES (" + ",".join("?" * len(schema)) + ")", [[r[k] for k in schema] for r in quarantined])
+        con.execute(f"COPY quarantine TO {literal(out / 'sec_quarantined_facts.parquet')} (FORMAT PARQUET, COMPRESSION ZSTD)")
+        con.execute("DROP TABLE quarantine")
+        counts["sec_quarantined_facts"] = len(quarantined)
     dropped = {"kept_facts": count, "dropped_facts": stats["dropped_facts"], "dropped_distinct_tags": len(stats["dropped_tags"])}
-    return {"fundamental_facts_sec": count, "sec_accessions": len(accessions)}, dropped
+    return counts, dropped
 
 def ident(name):
     if not re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]*", name):

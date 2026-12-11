@@ -61,6 +61,11 @@ def validate(root, report_path):
             FROM {s} GROUP BY ALL HAVING count(DISTINCT value)>1)""",True)
         coverage["sec"]=con.execute(f"SELECT cik,count(*),min(filed_date)::VARCHAR,max(filed_date)::VARCHAR FROM {s} GROUP BY cik ORDER BY cik").fetchall()
         warnings.append("SEC facts are filing-date-aware, not filing-time-aware; same-day disclosures require a lag in corrected backtests.")
+    held=table("sec_quarantined_facts")
+    if held:
+        count("quarantined SEC fact that is not dated after its filing",f"SELECT count(*) FROM {held} WHERE filed_date IS NULL OR period_end IS NULL OR period_end<=filed_date")
+        count("SEC facts quarantined: period ends after the filing date; not usable, kept for review",f"SELECT count(*) FROM {held}",True)
+        coverage["sec_quarantined"]=con.execute(f"SELECT cik,tag,period_end::VARCHAR,filed_date::VARCHAR,accession,form FROM {held} ORDER BY ALL").fetchall()
     i=table("identity_sec_current")
     if i:
         count("duplicate current CIK records",f"SELECT count(*) FROM (SELECT cik FROM {i} GROUP BY cik HAVING count(*)>1)")

@@ -22,6 +22,10 @@ Requests are limited to 5 per second; 401/403 stops the run and is recorded in t
 SEC documents are stored gzip-compressed, with the stored and the decompressed checksums in the
 manifest. Every download aborts if it would leave less than 5 GiB of disk free.
 
+SEC facts whose period ends after their own filing date (filer context typos) cannot be known-at-date
+values. Normalisation keeps them unchanged in `sec_quarantined_facts.parquet`, outside the facts
+table; validation lists them as a warning and fails if the quarantine holds anything else.
+
 ## Research snapshots
 
 ```sh

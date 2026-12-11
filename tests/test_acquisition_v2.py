@@ -16,7 +16,8 @@ from unittest.mock import patch
 import duckdb
 from factors.engine import TAGS
 from ingestion import core, disk, sec
-from ingestion.normalize import allowed_tags, sec_tables
+from ingestion.normalize import allowed_tags, digest, sec_tables
+from ingestion.validate import validate
 
 AGENT = "Test agent test@example.invalid"
 URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json"
@@ -132,6 +133,38 @@ class AcquisitionTests(unittest.TestCase):
         self.assertEqual([t for t, in tags], ["Assets", "EntityCommonStockSharesOutstanding"])
         self.assertEqual(sorted(p.name for p in out.iterdir()), ["fundamental_facts_sec.parquet", "sec_accessions.parquet"])
         con.close()
+
+    def test_facts_dated_after_their_filing_are_quarantined_not_dropped(self):
+        fact = {"end": "2020-12-31", "val": 1, "filed": "2021-02-01", "accn": "a-1", "form": "10-K"}
+        typo = dict(fact, end="2021-08-31", val=2)
+        path = self.root / "0000000001-facts.json.gz"
+        with gzip.open(path, "wt") as f:
+            json.dump({"cik": 1, "facts": {"us-gaap": {"Assets": {"units": {"USD": [fact, typo]}}}}}, f)
+        out = self.root / "out"
+        out.mkdir()
+        con = duckdb.connect()
+        counts, _ = sec_tables(con, out, [path])
+        con.close()
+        self.assertEqual((counts["fundamental_facts_sec"], counts["sec_quarantined_facts"]), (1, 1))
+
+        def report(name):
+            artifacts = [{"path": p.name, "sha256": digest(p), "bytes": p.stat().st_size, "rows": counts[p.stem]}
+                         for p in sorted(out.glob("*.parquet"))]
+            (out / "manifest.json").write_text(json.dumps({"snapshot_id": "x", "profile": "partial", "artifacts": artifacts}))
+            return validate(out, self.root / name)
+
+        result = report("report.json")
+        self.assertEqual(result["errors"], [])
+        self.assertEqual([r[2] for r in result["coverage"]["sec_quarantined"]], ["2021-08-31"])
+        self.assertTrue(any("quarantined" in w["check"] for w in result["warnings"] if isinstance(w, dict)))
+
+        # The quarantine cannot hide a usable fact.
+        con = duckdb.connect()
+        con.execute(f"COPY (SELECT * FROM read_parquet('{out / 'fundamental_facts_sec.parquet'}')) TO '{out / 'sec_quarantined_facts.parquet'}' (FORMAT PARQUET)")
+        con.close()
+        counts["sec_quarantined_facts"] = 1
+        self.assertEqual([e["check"] for e in report("report2.json")["errors"]],
+                         ["quarantined SEC fact that is not dated after its filing"])
 
     def test_end_is_required(self):
         for argv, module in ((["core", "--snapshot", "x", "--accept-source-terms"], core),

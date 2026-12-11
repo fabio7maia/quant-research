@@ -1,7 +1,7 @@
 # Plan — Independent quantitative audit
 
 - **Date:** 2026-12-11
-- **Status:** Paused
+- **Status:** In progress
 - **Resume prompt:** ask
 - **Next step:** The user runs the SEC acquisition of `core34-v2` in their own shell (command in the Log of 2026-12-11, Phases 2-3); then normalise, validate, write its source manifest, and run Phase 3.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
