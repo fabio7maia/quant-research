@@ -116,3 +116,21 @@ RWC03/04 share balanced. RWC04's historical additional stability condition
 does not create another company score. The browser exposes the edited weight
 configuration as copyable JSON for CLI/API reuse. It does not silently persist
 or activate a trading rule.
+
+
+## 7. Strategy descriptions and evidence-aware review
+
+Every strategy has an objective, calculation, limitations and analytical role
+in the JSON contract and expandable descriptions next to its weight input.
+Historical evidence is loaded from the original audit summary, checked against
+the cache audit hash when present; absent or mismatched evidence is explicitly
+unavailable. The evidence table sorts by the original research-potential rubric,
+not return or prediction confidence. Excess is versus the equal-weight
+comparator in U_PIT, not SPY.
+
+An optional fundamental_review preset assigns S07 25%, S08 25%, S09 20%,
+S02 20%, S01 10% and all remaining strategies zero. This is a subjective
+analytical preference, not optimized or validated. The default family-balanced
+profile remains unchanged. Portfolio-only features and exact duplicate signals
+remain visible but do not receive additional weight in this optional profile.
+Existing v1 caches work without regeneration.

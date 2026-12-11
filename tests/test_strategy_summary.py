@@ -1,6 +1,9 @@
 import unittest
+import json
+import tempfile
+from pathlib import Path
 from research_api import strategy_summary as ss
-from research_api.stock_research import order_ranks, restore_rank_percentiles
+from research_api.stock_research import order_ranks, restore_rank_percentiles, audit_evidence, sha
 
 
 def methods(rank=2,n=5):
@@ -10,6 +13,31 @@ def methods(rank=2,n=5):
 
 
 class StrategySummaryTests(unittest.TestCase):
+    def test_catalog_and_fundamental_preset(self):
+        self.assertEqual(set(ss.DESCRIPTIONS),set(ss.IDS))
+        self.assertEqual(sorted(v["priority"] for v in ss.DESCRIPTIONS.values()),list(range(1,12)))
+        for v in ss.DESCRIPTIONS.values():
+            self.assertTrue(all(v[k] for k in ("objective","calculation","limitation","role")))
+        p=ss.normalize_weights(ss.PRESETS["fundamental_review"])
+        self.assertAlmostEqual(sum(p.values()),1.)
+        self.assertEqual(p["S06"],0)
+        self.assertEqual(p["S07"],.25)
+        self.assertNotEqual(p,ss.normalize_weights())
+
+    def test_audit_evidence_pin_and_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"summary.json"
+            values={k:dict(corrected_status="refuted",scores=dict(research_potential=i,robustness=0),
+                        excess_ew_pp={"U_PIT":-1},score_inputs={"max_drawdown_pct":-30})
+                    for i,k in enumerate(ss.IDS)}
+            p.write_text(json.dumps(dict(status="audit_final_summary",end="2026-12-09",
+                        score_universe="U_PIT",strategies=values)))
+            e=audit_evidence({"audit_sha256":sha(p)},p)
+            self.assertEqual(e["ranking"][0],"S11")
+            self.assertEqual(e["strategies"]["S01"]["excess_ew_pp"],-1)
+            self.assertEqual(audit_evidence({"audit_sha256":"bad"},p)["status"],"unavailable")
+            self.assertEqual(audit_evidence({},p.parent/"missing")["status"],"unavailable")
+
     def test_all_eleven(self):
         r=ss.summarize(methods())
         self.assertEqual(len(r["scores"]),11)

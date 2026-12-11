@@ -288,6 +288,29 @@ def validate_request(body):
     return [t.strip().upper() for t in tickers],history
 
 
+def audit_evidence(manifest, path=None):
+    """Use only the original audit artifact, pinned to the cache when available."""
+    path=Path(path) if path is not None else Path(__file__).resolve().parents[1]/"results/independent-audit/summary.json"
+    if not path.is_file():
+        return dict(status="unavailable",reason="Audit source unavailable",strategies={},ranking=[])
+    digest=sha(path)
+    if manifest.get("audit_sha256") and manifest["audit_sha256"]!=digest:
+        return dict(status="unavailable",reason="Audit source differs from cache pin",strategies={},ranking=[])
+    obj=json.loads(path.read_text())
+    if obj.get("status")!="audit_final_summary":
+        raise ValueError("Unexpected audit evidence format")
+    evidence={}
+    for k in ss.IDS:
+        v=obj["strategies"][k];scores=v["scores"]
+        evidence[k]=dict(verdict=v["corrected_status"],research_potential=scores["research_potential"],
+                         robustness=scores["robustness"],excess_ew_pp=v["excess_ew_pp"]["U_PIT"],
+                         max_drawdown_pct=v["score_inputs"]["max_drawdown_pct"])
+    ranking=sorted(evidence,key=lambda k:(-evidence[k]["research_potential"],k))
+    return dict(status="available",as_of=obj["end"],universe=obj["score_universe"],
+                source="results/independent-audit/summary.json",sha256=digest,strategies=evidence,
+                ranking=ranking,notice="Historical audit rubric and annualized excess versus equal-weight comparator, not SPY or predictive confidence. No strategy validated.")
+
+
 def report(cache,tickers,history_months=60,strategy_weights=None):
     tickers,history_months=validate_request({"tickers":tickers,"history_months":history_months})
     weights=ss.normalize_weights(strategy_weights)
@@ -317,6 +340,8 @@ def report(cache,tickers,history_months=60,strategy_weights=None):
                 source_commit=m["commit"],coverage=snap["coverage"],requested=tickers,unavailable=unknown,
                 axes=AXES,presets=PRESETS,raw_labels=RAW_LABELS,evidence=m["evidence"],
                 strategy_summary=dict(ids=ss.IDS,labels=ss.LABELS,presets=ss.PRESETS,
+                                      descriptions=ss.DESCRIPTIONS,preset_notes=ss.PRESET_NOTES,
+                                      historical_evidence=audit_evidence(m),
                                       weights=weights,notice=ss.NOTICE,
                                       scale="global_rank_percentile_0_1",
                                       ties="Average tie rank; reconstructed from full legacy cache when complete, otherwise ordinal rank fallback."),
