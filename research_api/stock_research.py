@@ -10,6 +10,7 @@ import gzip
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 import shutil
 import statistics as st
@@ -97,7 +98,7 @@ def risk_metrics(data,t,i):
     p=data.P.get(t,{})
     days=data.days
     def ret(n):
-        if i<n or days[i] not in p or days[i-n] not in p:
+        if i<n or days[i] not in p or days[i-n] not in p or (t,days[i]) in data.halts or (t,days[i-n]) in data.halts:
             return None
         return p[days[i]]/p[days[i-n]]-1
     out={f"return_{n}d":ret(n) for n in (21,63,126,252)}
@@ -239,7 +240,19 @@ def changes(history):
     return result
 
 
+def validate_request(body):
+    if not isinstance(body,dict) or set(body)-{"tickers","history_months"}:
+        raise ValueError("Invalid request")
+    tickers=body.get("tickers"); history=body.get("history_months",60)
+    if (not isinstance(tickers,list) or not 1<=len(tickers)<=10
+            or any(not isinstance(t,str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,40}",t.strip()) for t in tickers)
+            or type(history) is not int or not 1<=history<=168):
+        raise ValueError("Invalid tickers or history")
+    return [t.strip().upper() for t in tickers],history
+
+
 def report(cache,tickers,history_months=60):
+    tickers,history_months=validate_request({"tickers":tickers,"history_months":history_months})
     cache=Path(cache);m=json.loads((cache/"manifest.json").read_text())
     if m["version"]!=VERSION or not 1<=history_months<=168 or not 1<=len(tickers)<=10:
         raise ValueError("Require 1–10 tickers, 1–168 history months and matching cache version")

@@ -39,13 +39,32 @@ or reports. The latest data date is always visible; this is not a live feed.
 - Monthly score and underlying factor history (not full financial statements),
   changes since preceding snapshot, risk and price performance to latest close.
 - Historical independent-audit verdicts alongside each methodology.
-- Standalone local HTML, no network/third-party JS. No integration into the
-  existing HTTP service, dashboard navigation or Fin Lab MCP yet.
+- Standalone local HTML, no network/third-party JS; private opt-in JSON endpoint.
 
-The next slice is the authenticated research API and Fin Lab BO/MCP integration,
+The next slice is the Fin Lab BO/MCP integration,
 subject to dataset entitlement and user authorization; then richer statement
 history, valuation context, source freshness and coverage expansion. The
 existing local Python report(cache,tickers,history_months) is the initial
-integration contract, not an exposed HTTP endpoint. Never accept arbitrary
+integration contract. The private endpoint below uses the same function. Never accept arbitrary
 client paths or distribute the cache. Data rights and independent validation
 are not certified by the cache. No active trading features.
+
+
+## 4. Private API (opt-in)
+
+The existing bearer-authenticated loopback server can expose the derived
+reports only after the operator reviews data-sharing rights and adds
+`--enable-stock-research` to its normal command. Disabled by default.
+The endpoint uses only data/stock-research/v1, not any client-selected path.
+
+    POST /v1/stock-research/compare
+    Authorization: Bearer <operator token>
+    Content-Type: application/json
+
+    {"tickers":["NVDA","AAPL","AMD"],"history_months":60}
+
+Returns the same schema as report.json. Max 10 tickers, 168 snapshots,
+one concurrent comparison; 503 when busy or cache absent. No job creation,
+downloads, trading or selection endpoints. No new public service.
+Suggested Fin Lab tool: research_compare_companies(tickers, history_months).
+Fin Lab must apply its own user authorization and data entitlement checks.

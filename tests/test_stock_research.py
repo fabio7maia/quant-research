@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from research_api.stock_research import (AXES, METHODS, weighted_score, order_ranks,
-    method_matrix, resolve, report, sha, changes)
+    method_matrix, resolve, report, sha, changes, validate_request)
 from research_api.stock_report import render
 
 
@@ -53,6 +53,13 @@ class StockResearchTests(unittest.TestCase):
             (p/entries[-1]["file"]).write_bytes(b"bad")
             with self.assertRaisesRegex(ValueError,"integrity"):
                 report(p,["A"])
+
+    def test_request_validation(self):
+        self.assertEqual(validate_request({"tickers":[" nvda ","BRK-B"]}),(["NVDA","BRK-B"],60))
+        for body in ({"tickers":["../secret"]},{"tickers":["A"],"history_months":True},
+                     {"tickers":["A"],"cache":"/tmp"},{"tickers":[]},{"tickers":["A"]*11}):
+            with self.assertRaises(ValueError):
+                validate_request(body)
 
     def test_no_interpolation(self):
         self.assertEqual(changes([{"row":None},{"row":{"raw_factors":{"ROIC":.2}}}]),{})
