@@ -46,8 +46,9 @@ def succession_date(company, accepted_date):
 def factor_facts(path):
     """(tag, start, end, filed, value) of the factor tags of one companyfacts document."""
     allow = {("us-gaap", t) for tags in TAGS.values() for t in tags}
+    stats = {"accessions": set(), "dropped_facts": 0, "dropped_tags": set()}
     return [(r["tag"], r["period_start"], r["period_end"], dt.date.fromisoformat(r["filed_date"]), r["value"])
-            for r in sec_rows(path, allow) if r["unit"] == "USD" and r["form"] in FACT_FORMS and r["value"] is not None]
+            for r in sec_rows(path, allow, stats) if r["unit"] == "USD" and r["form"] in FACT_FORMS and r["value"] is not None]
 
 
 def comparatives(predecessor, successor, cut):

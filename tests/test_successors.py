@@ -1,6 +1,7 @@
 """Protocol v3: successor registrants and the cash flow fallback. Synthetic data only."""
 import collections
 import datetime as dt
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -84,6 +85,17 @@ class Linking(unittest.TestCase):
                                         {OLD: {D(2019, 2, 1)}, NEW: {D(2020, 1, 1), D(2021, 2, 1)}})
         self.assertEqual([(e[1], e[3]) for e in events], [(FALLBACK, "n"), (D(2019, 1, 2), "a"), (D(2021, 1, 2), "b")])
         self.assertEqual(first, D(2019, 2, 1))
+
+
+class Documents(unittest.TestCase):
+    def test_factor_facts_of_a_companyfacts_document(self):
+        row = dict(end="2019-12-31", filed="2020-02-03", accn="a", form="10-K", val=5)
+        document = dict(cik=1, facts={"us-gaap": {"Assets": {"units": {"USD": [row]}},
+                                                  "Other": {"units": {"USD": [row]}}}})
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / f"{OLD}-facts.json"
+            p.write_text(json.dumps(document))
+            self.assertEqual(successors.factor_facts(p), [("Assets", None, "2019-12-31", D(2020, 2, 3), 5.0)])
 
 
 class CashFlowFallback(unittest.TestCase):
