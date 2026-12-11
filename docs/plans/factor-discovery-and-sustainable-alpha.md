@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** fd-10 (congelar o protocolo), depois fd-11 e a decisão GO/HOLD/STOP
+- **Next step:** fd-11 (avaliação) e decisão GO/HOLD/STOP
 - **Spec:** missão "Phase 2: Factor Discovery & Sustainable Alpha" (resumo abaixo); decisões confirmadas com o utilizador (abaixo).
 
 ## Missão (condensada)
@@ -501,8 +501,8 @@ A priori, com a potência estatística disponível, STOP ou HOLD são mais prov�
 | fd-07 Datasets v4/HIST | Done | — | PR #18 |
 | fd-08 Painel e cobertura | Done | — | U_EVAL com 13 fatores, 275 nomes em média; C1 em U_OWN |
 | fd-09 Motor de avaliação | Done | — | PR #19; só a parte anterior à decisão |
-| fd-10 Congelamento | Next | — |  |
-| fd-11 Fatores | Pending | — | |
+| fd-10 Congelamento | Done | — | protocolo ccbf5900, congelado antes de qualquer resultado |
+| fd-11 Fatores | Next | — |  |
 | fd-12 Isolamento | Pending | — | |
 | fd-13 Carteiras | Pending | — | |
 | fd-14 Estatística | Pending | — | |

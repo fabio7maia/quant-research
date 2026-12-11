@@ -1,0 +1,22 @@
+{
+ "schema": "fd-registry-v1",
+ "entries": [
+  {
+   "kind": "protocol_freeze",
+   "family": null,
+   "config": {
+    "protocol_sha": "ccbf590006dc5758d1f5cf66f3a08a10f9db49581626ec0c78ff05888033e1e7"
+   },
+   "protocol_sha": "ccbf590006dc5758d1f5cf66f3a08a10f9db49581626ec0c78ff05888033e1e7",
+   "run_id": null,
+   "state": "done",
+   "result_file": "results/factor-discovery/frozen/protocol-fd-v1.json",
+   "result_sha": "ccbf590006dc5758d1f5cf66f3a08a10f9db49581626ec0c78ff05888033e1e7",
+   "commit": "56f5743fac11c1dea354a3741cc908856f266236",
+   "forced_reason": null,
+   "config_sha": "71d4a1d7f996e027468ebe1b7ce4ca0e364a577b76c5820a56ddf27747508432",
+   "id": "E00001",
+   "recorded_at": "2026-12-11T16:42:01+00:00"
+  }
+ ]
+}
