@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Phase 1 — on `develop`, freeze the protocol, checkpoints and audit findings (no data, no results), one commit per task.
+- **Next step:** Phase 2 — on `develop`, make the END date a required argument and add the SEC client, then acquire the common34 and sp500 snapshots.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -284,8 +284,8 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
 | 0 — Plan | Done | (orchestrator commit on `develop`) | this file |
-| 1 — Protocol freeze and audit findings | Next | — | no data, no results |
-| 2 — Acquisition v2 and common34/sp500 snapshots | Pending | — | first real SEC data |
+| 1 — Protocol freeze and audit findings | Done | `af414be`, `a55c0fc`, `44531cc`, `e395b82` | no data, no results; protocol v1 frozen |
+| 2 — Acquisition v2 and common34/sp500 snapshots | Next | — | first real SEC data |
 | 3 — Legacy replication on common34 | Pending | — | first stock results |
 | 4 — Security master, acceptance times, historical SIC | Pending | — | |
 | 5 — Universe SEC facts, PIT dataset, feature panel | Pending | — | |
@@ -317,9 +317,9 @@ criterion is validated.
   spec equals `strategies.ranking.SPECS` (S09 flagged `implemented_in: phase-6`); every checkpoint row
   has a dossier line number and finite value; no `@` in any file under `results/independent-audit/`.
 - Exit criteria:
-  - [ ] Protocol JSON + Markdown + checkpoints committed before any stock result exists; sha256 in Log.
-  - [ ] AUDIT_FINDINGS.md lists F01–F26 with file:line evidence and status.
-  - [ ] `tests/test_protocol.py` passes; existing 39 tests still pass.
+  - [x] Protocol JSON + Markdown + checkpoints committed before any stock result exists; sha256 in Log.
+  - [x] AUDIT_FINDINGS.md lists F01–F26 with file:line evidence and status.
+  - [x] `tests/test_protocol.py` passes; existing 39 tests still pass.
 - Validation: `pnpm check && pnpm typecheck && pnpm test && pnpm build`; `.venv/bin/python -m unittest discover -s tests -v`.
 
 ### Phase 2 — Acquisition v2 and common34/sp500 snapshots (largest unknown first)
@@ -669,3 +669,23 @@ publishing any raw or derived market/fundamental data.
     the protocol commit.
 - 2026-12-11 — Delivery model changed by the user mid-planning: no per-phase branches or stacked PRs;
   commits directly on `develop`; optional branch/PR only where review helps (recommended for Phase 7).
+- 2026-12-11 — Phase 1 done (implementation stage). No backtest run, no stock result inspected, no
+  data fetched. Commits: `af414be` (findings), `a55c0fc` (protocol and checkpoints), `44531cc`
+  (test), `e395b82` (F24 fix). Frozen sha256:
+  protocol-v1.json `f3641afa9e57d528168005672a6956f080909aafc3de73fdcfbe1913e00701fe`,
+  checkpoints-v1.csv `6419969912df4b8ece54ce3ae93b384cae2cc7e8903ce61c9f09aad4fd2a01e0` (1168 rows).
+  Validation: `pnpm check` passed (Biome, 6 files); `pnpm typecheck`, `pnpm test`, `pnpm build` exit 0
+  but ran zero tasks; Python 3.11.15, duckdb 1.4.3, 48 tests passed (39 existing + 9 new).
+  - Corrections to the findings table above (kept as written; `AUDIT_FINDINGS.md` has the verified
+    version): wrong line references in F02 (`validation/independent.py:65-72`, `:137-139`), F06
+    (`ingestion/core.py:35-43`, `:155-158`), F08 (`ingestion/core.py:28`, `backtesting/run.py:22`),
+    F09 (`strategies/ranking.py:6-19`), F13 (`strategies/ranking.py:34-51`), F15
+    (`validation/independent.py:21-23`, `:43`), F19 (`backtesting/corrected.py:10-27`); F01: some
+    financials (GL, AON, BEN, WY) are in the cohort; F12: the v6 and v7 figures of S07 are identical,
+    so the effect on S08 is probably negligible; F16: `pnpm test` runs no test at all; F26: the NAV
+    differences are about USD 0.01 and 0.03, not zero. F09, F10, F11, F18 and F25 are only partly
+    confirmed. F01 hash positions were reproduced on the planner's local membership file.
+  - Open points in protocol v1 (PROTOCOL.md section 12), not decided: deciding block length for the
+    "refuted" bound (Phase 8); S08 eligibility in the corrected engine (Phase 8); formula and
+    priority of the legacy "inconclusive for data" rule (Phase 3, before any result is looked at).
+  - Left: Phases 2-11. `.venv` exists locally (gitignored).

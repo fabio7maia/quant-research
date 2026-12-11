@@ -65,7 +65,7 @@ Line numbers are those of the tree at commit `0e60f54`. "Dossier" is
 - Correction to the plan: it is not true that financial companies are absent from the cohort. GL,
   AON, BEN and WY are in it. Only the banks, brokers and insurers listed above were checked.
 - Every cohort name still had a Yahoo price series to 2026-11-30
-  (`results/market-reconstruction-2026-12-10.json`), although several have left the index.
+  (`results/market-reconstruction-2026-12-10.json:17`), although several have left the index.
 - The check shows the pattern, not the reason for each absence. Phase 5 records the reason per name.
 - Impact hypothesis: raises reported returns for the strategies and for the equal-weight control.
   The effect on the excess over equal weight is unknown.
@@ -112,8 +112,8 @@ Line numbers are those of the tree at commit `0e60f54`. "Dossier" is
 
 ### F07 (P1, confirmed): no stock strategy has been run on real data here
 
-- Evidence: `results/parity-benchmark-2026-12-10.json` ("No stock candidates were run", SEC HTTP
-  403); `results/market-reconstruction-2026-12-10.json` ("No strategy backtest was run").
+- Evidence: `results/parity-benchmark-2026-12-10.json:37` ("No stock candidates were run", SEC HTTP
+  403); `results/market-reconstruction-2026-12-10.json:30` ("No strategy backtest was run").
 - The dossier reports runs from earlier sessions whose data and scripts were not kept (dossier
   line 35). Every S01-S11 number is an unverified checkpoint.
 
@@ -180,7 +180,7 @@ Line numbers are those of the tree at commit `0e60f54`. "Dossier" is
 
 ### F16 (P2, confirmed): tests are not guarded
 
-- Evidence: there is no `.github/workflows/`. The root `test` script is `turbo run test`, and the
+- Evidence: there is no `.github/workflows/`. The root `test` script is `turbo run test` (`package.json:15`), and the
   only workspace package (`packages/config`) has no `test` script, so `pnpm test` runs zero tasks.
   The 39 Python tests run only by hand.
 - Correction to the plan: it said `pnpm test` runs the TypeScript packages; it runs nothing.
@@ -245,7 +245,7 @@ Line numbers are those of the tree at commit `0e60f54`. "Dossier" is
 
 ### F26 (info, confirmed): benchmarks reproduce
 
-- Evidence: `results/parity-benchmark-2026-12-10.json`, 2013-2025: SPY 58,420.55 against a reported
+- Evidence: `results/parity-benchmark-2026-12-10.json:20-32`, 2013-2025: SPY 58,420.55 against a reported
   58,420.54; QQQ 101,880.23 against 101,880.20. CAGR, drawdown and Sharpe conventions and the Yahoo
   calendar work for benchmarks.
 - Correction to the plan: "to the cent" is slightly strong; the differences are about USD 0.01 and
