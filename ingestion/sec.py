@@ -7,6 +7,7 @@ exception messages. HTTP 401/403 stops immediately.
 import datetime as dt
 import gzip
 import hashlib
+import http.client
 import os
 import time
 import urllib.error
@@ -30,8 +31,8 @@ class SecBlocked(RuntimeError):
 
 def user_agent(environ=None):
     value = (os.environ if environ is None else environ).get("SEC_USER_AGENT") or ""
-    if " " not in value or "@" not in value or "\n" in value or "\r" in value:
-        raise ValueError("Set SEC_USER_AGENT to a research name and contact (the value is not shown)")
+    if " " not in value or "@" not in value or "\n" in value or "\r" in value or not value.isascii():
+        raise ValueError("Set SEC_USER_AGENT to a research name and contact, ASCII only (the value is not shown)")
     return value
 
 def is_sec(url):
@@ -54,25 +55,72 @@ def _wait():
         time.sleep(delay)
     _last[0] = time.monotonic()
 
-def _stream(url, agent, tmp, opener):
+def _stream(url, agent, tmp, opener, compress):
     raw = hashlib.sha256()
     size = 0
     request = urllib.request.Request(url, headers={"User-Agent": agent})
-    with opener(request) as response, tmp.open("xb") as f, gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0) as gz:
+    with opener(request) as response, tmp.open("xb") as f:
+        out = gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0) if compress else f
         while True:
             block = response.read(1024 * 1024)
             if not block:
                 break
             ensure_disk(tmp, len(block))
-            gz.write(block)
+            out.write(block)
             raw.update(block)
             size += len(block)
+        if compress:
+            out.close()
         expected = response.headers.get("Content-Length")
         if expected and size != int(expected):
             raise IOError("Truncated response")
     if not size:
         raise IOError("Empty response")
     return raw.hexdigest(), size
+
+def request(url, agent, tmp, opener=_open, sleep=time.sleep, compress=True):
+    """Write one sec.gov response to tmp. Returns (sha256, bytes) of the response content.
+
+    Rate limited. 401/403 stops with SecBlocked; 429, 5xx and network errors are retried;
+    anything else (404 included) is raised. tmp is removed on every failure.
+    """
+    if not is_sec(url):
+        raise ValueError("The SEC client only talks to sec.gov over HTTPS")
+    tmp = Path(tmp)
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        if tmp.exists():
+            tmp.unlink()
+        _wait()
+        try:
+            return _stream(url, agent, tmp, opener, compress)
+        except urllib.error.HTTPError as ex:
+            if tmp.exists():
+                tmp.unlink()
+            if ex.code in (401, 403):
+                raise SecBlocked(ex.code, url) from None
+            if ex.code not in (429, 500, 502, 503, 504) or attempt == MAX_ATTEMPTS:
+                raise
+            retry = ex.headers.get("Retry-After", "") if ex.headers else ""
+            if retry and (not retry.isdigit() or int(retry) > MAX_RETRY_AFTER):
+                raise
+            sleep(max(2**attempt, int(retry) if retry else 0))
+        except (OSError, http.client.HTTPException):
+            if tmp.exists():
+                tmp.unlink()
+            if attempt == MAX_ATTEMPTS:
+                raise
+            sleep(2**attempt)
+        except BaseException:
+            if tmp.exists():
+                tmp.unlink()
+            raise
+
+def entry(source, url, name, path, content_sha, content_bytes):
+    stored = Path(path).read_bytes()
+    return dict(source_id=source, url=url, path=name, sha256=hashlib.sha256(stored).hexdigest(), bytes=len(stored),
+                content_sha256=content_sha, content_bytes=content_bytes,
+                retrieved_at=dt.datetime.now(dt.timezone.utc).isoformat(), redistribution="pending_review")
 
 def fetch(root, job, agent, opener=_open, sleep=time.sleep):
     """Stream one SEC document into <root>/<name> (gzip). Returns its manifest entry."""
@@ -87,36 +135,6 @@ def fetch(root, job, agent, opener=_open, sleep=time.sleep):
     if path.exists():
         raise ValueError("Unmanifested staged file: " + name)
     ensure_disk(path)
-    for attempt in range(1, MAX_ATTEMPTS + 1):
-        if tmp.exists():
-            tmp.unlink()
-        _wait()
-        try:
-            content_sha, content_bytes = _stream(url, agent, tmp, opener)
-            break
-        except urllib.error.HTTPError as ex:
-            if tmp.exists():
-                tmp.unlink()
-            if ex.code in (401, 403):
-                raise SecBlocked(ex.code, url) from None
-            if ex.code not in (429, 500, 502, 503, 504) or attempt == MAX_ATTEMPTS:
-                raise
-            retry = ex.headers.get("Retry-After", "") if ex.headers else ""
-            if retry and (not retry.isdigit() or int(retry) > MAX_RETRY_AFTER):
-                raise
-            sleep(max(2**attempt, int(retry) if retry else 0))
-        except (urllib.error.URLError, TimeoutError):
-            if tmp.exists():
-                tmp.unlink()
-            if attempt == MAX_ATTEMPTS:
-                raise
-            sleep(2**attempt)
-        except BaseException:
-            if tmp.exists():
-                tmp.unlink()
-            raise
+    content_sha, content_bytes = request(url, agent, tmp, opener, sleep)
     tmp.rename(path)
-    stored = path.read_bytes()
-    return dict(source_id=source, url=url, path=name, sha256=hashlib.sha256(stored).hexdigest(), bytes=len(stored),
-                content_sha256=content_sha, content_bytes=content_bytes,
-                retrieved_at=dt.datetime.now(dt.timezone.utc).isoformat(), redistribution="pending_review")
+    return entry(source, url, name, path, content_sha, content_bytes)
