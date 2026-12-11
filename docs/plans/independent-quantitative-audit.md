@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Phase 5: universe SEC facts, PIT dataset, feature panel.
+- **Next step:** Phase 6: S09 QARP4 legacy replication. Before any Phase 7 result, decide whether to add security-master overrides (see the last Log entry).
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -287,9 +287,9 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | 1 — Protocol freeze and audit findings | Done | `af414be`, `a55c0fc`, `44531cc`, `e395b82` | no data, no results; protocol v1 frozen |
 | 2 — Acquisition v2 and common34/sp500 snapshots | Done | `c6e3e26`, `0d94e58`, `10f9338`, `b7e1af5` | `sp500-v1`, `market34-v2`, `core34-v2`, END 2026-12-09 |
 | 3 — Legacy replication on common34 | Done | `7a9502b`, `a498802`, `6299a98`, `89e1401` | S01-S08, S10, S11 and controls reproduced; S09 is Phase 6 |
-| 4 — Security master, acceptance times, historical SIC | Done | `dcf5cfc`, `7542e6e`, `bda09e6`, `bbfa0ba`, `ef59b6d`, `10b4c5f`, `0e09500`, `590fe3e` | 725/781 labels verified, 97.0% of member-sessions |
-| 5 — Universe SEC facts, PIT dataset, feature panel | In progress | — | |
-| 6 — S09 QARP4 legacy replication | Pending | — | |
+| 4 — Security master, acceptance times, historical SIC | Done | `dcf5cfc`, `7542e6e`, `bda09e6`, `bbfa0ba`, `ef59b6d`, `10b4c5f`, `0e09500`, `590fe3e`, `538caf5` | 725/781 labels verified, 97.0% of member-sessions |
+| 5 — Universe SEC facts, PIT dataset, feature panel | Done | `6d298f8`, `9e073f2`, `384a1aa`, `5ad6ca7`, `5d3431c`, `4e14764` | coverage on R 94.7% (threshold 75%), eligible 49.0% |
+| 6 — S09 QARP4 legacy replication | Next | — | |
 | 7 — Attribution ladder legacy → corrected | Pending | — | |
 | 8 — Corrected evaluation (periods, universes, latest session) | Pending | — | |
 | 9 — Robustness and random portfolios | Pending | — | |
@@ -480,10 +480,10 @@ criterion is validated.
      change; Pool workers by security; write Parquet. Regression test: panel equals
      `factors.engine.feature` exactly for all U34 dates (legacy mode) and on synthetic fixtures.
 - Exit criteria:
-  - [ ] PIT dataset passes `verify_manifest` and loads in `PITData`; coverage by date and by name committed.
-  - [ ] Data coverage of U_PIT member-dates reported (threshold 75% from protocol) with reasons.
-  - [ ] Restatement and survivorship-delta tables committed.
-  - [ ] Panel equality test passes; measured build time recorded in the Log.
+  - [x] PIT dataset passes `verify_manifest` and loads in `PITData`; coverage by date and by name committed.
+  - [x] Data coverage of U_PIT member-dates reported (threshold 75% from protocol) with reasons.
+  - [x] Restatement and survivorship-delta tables committed.
+  - [x] Panel equality test passes; measured build time recorded in the Log.
 - Validation: standard commands + build commands actually run.
 
 ### Phase 6 — S09 QARP4 legacy replication
@@ -770,3 +770,26 @@ publishing any raw or derived market/fundamental data.
     `DATA_COVERAGE.md` section 3 and the Phase 4 exit criteria. Overrides, if added, need one more run
     only for CIKs not already downloaded. Then Phase 5 (normalise `sec-universe`, PIT dataset).
   - Tests: 86 Python tests pass; `pnpm check` passes (6 files).
+- 2026-12-11 — Phases 4 and 5 done (implementation stage). The user ran `ingestion.sec_run`
+  (`sec-universe-v1`; 0 failed, 11 unavailable). No request to sec.gov by the agent and no strategy
+  backtest on the universe.
+  - Mapping: 725 of 781 labels `verified_auto`, 51 ambiguous, 5 unmapped; 97.0% of member-sessions;
+    acceptance times 42,129 of 42,130; FSDS agrees with the UTC reading (42,345 of 42,348). No
+    override added.
+  - PIT: `sp500pit-v1` and `pit34-v1` built on a clean tree; factor panel 16.5 s on 16 workers
+    (pit34 1.8 s), equal to the direct computation. Coverage on R 94.7%; v7 eligible 49.0% of
+    member-dates. Disk free 10.4 GiB. 101 Python tests pass; `pnpm check` passes (`typecheck`, `test` and `build` exit 0 and run no task).
+  - Deviations: `PITData.signals` no longer aborts (statuses per member; `min_coverage` only flags,
+    which also changes `validation/independent.py`, to be reworked in Phase 10); the panel has no
+    change-detection cache (not needed); removals are known the day before they take effect;
+    `pit34-v1` keeps the legacy current-ticker CIKs; new finding F27 (one CFO tag). The data-build
+    choices are listed in `DATA_COVERAGE.md` section 4.1.
+  - **Open decision, to take before any Phase 7 or 8 result:** (a) manual overrides for the
+    ambiguous labels (mostly parent against subsidiary, for example AGN, AET, ESRX, RTN, TWX,
+    VIAB) and the unnamed ones (AES, EA, TAP, WRK); the planned mechanism, not used so far; (b)
+    successor registrants (XOM has no history at all; 24,048 member-sessions in 16 labels) need
+    predecessor CIKs by date, which the frozen mapping rule excludes: changing it is a new, logged
+    rule version. Either change means rebuilding the security master (into a new `--out`), the PIT
+    dataset, panel and coverage; all documents needed are already downloaded for the candidates,
+    predecessor CIKs may need checking.
+  - Left: Phases 6-11.

@@ -47,6 +47,7 @@ Line numbers are those of the tree at commit `0e60f54`. "Dossier" is
 | F24 | P3 | confirmed | `candidates.json` has `leverage: 0` and misses S08 and S09 | 1 |
 | F25 | P3 | partly confirmed | Source data changes over time; snapshots cannot be recreated | 2, 3 |
 | F26 | info | confirmed | SPY and QQQ benchmark runs match the reported NAV | 3 |
+| F27 | P2 | confirmed | The CFO tag list misses the continuing-operations tag | 5, 8, 11 |
 
 ## Findings
 
@@ -271,3 +272,16 @@ The text above is kept as written in Phase 1. Evidence from the legacy replicati
 - **F26:** confirmed again on the new snapshot.
 - **New, data quality (P3):** two SEC facts are dated after their own filing date. They are
   quarantined and reported; no legacy result depends on them.
+
+## Added in Phase 5
+
+### F27 (P2, confirmed): operating cash flow is read from one tag only
+
+`factors/engine.py` (`TAGS["cfo"]`) reads `NetCashProvidedByUsedInOperatingActivities`, as the
+dossier lists it. Many filers reported
+`NetCashProvidedByUsedInOperatingActivitiesContinuingOperations` for several years (about 2010 to
+2018). On the S&P 500 universe this removes names from CashQuality and CFOGrowth, so from
+eligibility: on the July 2016 signal 268 of 501 members lack one of the two factors and 180 of them
+filed the other tag in the previous 200 days (counts in [DATA_COVERAGE.md](DATA_COVERAGE.md) section
+4.3). It does not change the legacy results on the 34 names. The corrected engine keeps the frozen
+formulas; adding the tag would be a new, logged sensitivity.

@@ -1,4 +1,6 @@
-# Data coverage, part 1
+# Data coverage
+
+Part 1 (sections 1-3, Phase 4) and part 2 (section 4, Phase 5).
 
 Written in Phase 4. Sections 1 and 2 need no SEC data and were written before the SEC downloads;
 section 3 was added after them. No strategy was run. The data is reconstructed from the sources in
@@ -159,3 +161,162 @@ HTTP 404 on 2026-12-11:
   NABORS INDUSTRIES INC, 0001013761 AETNA INC, 0001021387 HISTORIC TW INC, 0001304559 SLM Holdings.
   None is the mapped CIK of a label: they are other candidates of T, DF, MON-201806, RTN, CVC-201606,
   UNM, NBR, AET-201811, TWX-201806 and SLM.
+
+## 4. Point-in-time dataset (Phase 5)
+
+No strategy was run. Commands, in order (no network): `ingestion.normalize --profile partial` on
+`sec-universe-v1`, `validation.pit_build`, `factors.panel`, `validation.pit_coverage`,
+`validation.pit_audit`.
+
+### 4.1 Datasets (local, `data/pit/`)
+
+`sp500pit-v1` (all 781 labels, identity from the security master) and `pit34-v1` (the frozen cohort
+with its legacy current-ticker CIKs, VIAV included, for the Phase 7 ladder), both under the
+`independent-v1` contract of `validation/pit_data.py`.
+
+| Table (`sp500pit-v1`) | Rows |
+|---|---|
+| sessions (2009-01-02 to 2026-12-09) | 4,512 |
+| prices (labels, SPY, QQQ) | 2,977,455 |
+| fundamental facts | 1,052,445 |
+| sector events | 43,029 |
+| halts and settlements | 8,631 |
+
+Choices made in code before any coverage number was computed, where the protocol leaves the detail
+open:
+
+- A membership is known on its effective date; a removal the day before it. Neither makes a name
+  eligible earlier than a same-day reading would.
+- A series that ends while the name can still be held is settled at its last close on the next
+  session (124 labels). Two exit-gap cases (SIVB, SBNY) settle at the next real trade.
+- A session without a price inside a series is a halt (8,481 label-sessions, almost all while not
+  a member); no price is imputed.
+- Several facts for the same period on the same day: the latest accepted filing wins
+  (34 periods had different values).
+- 29 fact rows had no acceptance time and use the session after the filing date.
+  3 facts with the wrong period type were dropped.
+- Price window: prices at s, s-21, s-252 and every session s-63 to s.
+- Acceptance and sector dates are dates: a filing counts from the day after it was accepted.
+
+Checks: the factor panel (three availability modes, 187 signal dates) equals the direct computation
+of `PITData` on all 168 monthly signals; on `pit34-v1` the `filed <= s` mode gives a mean of 21.75
+eligible names (15 to 27), the dossier checkpoint, and the acceptance-time mode 21.68. The panel
+builds in under 20 seconds on 16 workers; it has no change-detection cache, which was not needed.
+
+### 4.2 Coverage against the frozen 75% threshold
+
+Covered: verified CIK, price window and a 10-K available before the signal date. Eligible: the v7
+rule (v6 gives the same counts). Monthly signals, 2013-01 to 2026-12; one share class per issuer.
+
+| Year or window | Member-dates | Covered | Share | Eligible v7 | Share |
+|---|---|---|---|---|---|
+| 2013 | 5,999 | 5,335 | 88.9% | 2,386 | 39.8% |
+| 2014 | 6,000 | 5,387 | 89.8% | 2,144 | 35.7% |
+| 2015 | 6,005 | 5,438 | 90.6% | 2,036 | 33.9% |
+| 2016 | 6,011 | 5,547 | 92.3% | 1,992 | 33.1% |
+| 2017 | 6,011 | 5,636 | 93.8% | 2,059 | 34.2% |
+| 2018 | 6,011 | 5,704 | 94.9% | 2,289 | 38.1% |
+| 2019 | 6,003 | 5,769 | 96.1% | 2,893 | 48.2% |
+| 2020 | 6,000 | 5,819 | 97.0% | 3,485 | 58.1% |
+| 2021 | 6,000 | 5,853 | 97.5% | 3,777 | 62.9% |
+| 2022 | 6,000 | 5,836 | 97.3% | 3,781 | 63.0% |
+| 2023 | 6,000 | 5,845 | 97.4% | 3,781 | 63.0% |
+| 2024 | 6,000 | 5,857 | 97.6% | 3,779 | 63.0% |
+| 2025 | 5,999 | 5,900 | 98.4% | 3,824 | 63.7% |
+| 2026 | 6,000 | 5,925 | 98.8% | 3,864 | 64.4% |
+| R (2013-2025) | 78,039 | 73,926 | 94.7% | 38,226 | 49.0% |
+| R, U_UNSEEN | 50,793 | 48,340 | 95.2% | 25,597 | 50.4% |
+| R, U_SEEN | 27,246 | 25,586 | 93.9% | 12,629 | 46.4% |
+
+**Coverage on R is 94.7%, above the threshold, so the corrected status will not be "inconclusive for
+data".** The lowest year is 88.9%. Uncovered member-dates (all signals) by first reason: no verified
+CIK 2,534, no prior 10-K 1,493, no price window 161. 546 member-dates of a second
+share class are outside the counts; 1,227 use the current SIC.
+
+Coverage is not eligibility. Only half of the member-dates are eligible: between 165 and
+330 names per date (mean 250.54); no date has fewer than five. So a test on this universe
+can conclude about the rules as frozen, applied to the part of the S&P 500 they can score, not about
+the whole index. 272 of 769 labels are never eligible.
+
+### 4.3 Why so many names are not eligible
+
+Two causes are rules, not missing downloads. Banks, insurers and others report no
+`OperatingIncomeLoss` or no current liabilities. And the frozen tag list has only
+`NetCashProvidedByUsedInOperatingActivities` for operating cash flow, while many filers used
+`NetCashProvidedByUsedInOperatingActivitiesContinuingOperations` for several years (finding F27).
+Spot check on single signals: members lacking CashQuality or CFOGrowth, and among them those whose
+companyfacts show the continuing-operations tag filed in the previous 200 days:
+
+| Signal month | Members | Lacking a CFO factor | Of which filed the other tag |
+|---|---|---|---|
+| 2013-07 | 500 | 205 | 92 |
+| 2016-07 | 501 | 268 | 180 |
+| 2018-07 | 501 | 245 | 109 |
+| 2021-07 | 500 | 131 | 23 |
+| 2025-07 | 500 | 129 | 24 |
+
+AAPL, ABBV and AME are examples in 2016. The tag list is not changed.
+
+### 4.4 Never covered (54 of 769 labels with member-dates; member-dates in brackets)
+
+- no verified CIK, 49 labels: AABA (54), ADT-201604 (41), AES (168), AET-201811 (72), AGN (89), AGN-201503 (27), AMTM (2), BBBY-202305 (55), BEAM-201404 (17), BRCM-201601 (38), CA-201811 (71), CB-201601 (37), CCE (41), CMCSK-201512 (3), CVC-201606 (42), DD-201708 (57), DF (5), DNB (52), DTV-201507 (31), EA (164), ESRX-201812 (72), FOXA-201903 (75), FRC (52), HNZ-201306 (6), HOT-201609 (45), IPG (155), JCI-201609 (45), JCP (12), KRFT-201507 (31), LO-201506 (30), MON-201806 (66), MWV-201507 (31), NE-202102 (31), OKTA (1), PAYC (74), RTN (88), SBNY (15), SEDG (24), SOLS (2), TAP (165), TSS (81), TWLO (2), TWX-201806 (66), VIAB (84), VIAV (12), VYLR (2), WIN (28), WRK (108), WYND (65).
+- too little price history or no 10-K yet (recent listing or short membership), 4 labels: BXLT-201606 (11), FDXF (6), HONA (6), VNT (5).
+- no 10-K of the mapped CIK, 1 label: XOM (168).
+
+12 labels have no monthly member-date of their own (second share classes, memberships of a few
+days): they stay in the dataset and in `coverage/pit_coverage_by_name.csv`, which gives every label
+with its counts and reasons. `coverage/pit_coverage_by_date.csv` gives every signal date.
+The largest partial gaps are the successor registrants of section 3.3.
+
+### 4.5 Restatements
+
+(CIK, tag, period) with more than one value across filings, verified CIKs, the tags the factors read.
+Change is the last filed value against the first. 3.7% of the revised periods involve a
+different value in an amendment form; the rest are restated in later regular filings.
+
+| Factor input | Periods | Revised | Revised among repeated | Median change | Changes above 5% |
+|---|---|---|---|---|---|
+| all | 454,106 | 7.9% | 11.1% | 1.2% | 30.1% |
+| asset | 42,541 | 5.6% | 16.7% | 0.2% | 4.6% |
+| cash | 63,544 | 4.5% | 6.3% | 0.5% | 33.1% |
+| cfo | 42,146 | 8.9% | 11.1% | 1.2% | 25.7% |
+| cl | 35,482 | 3.3% | 10.8% | 0.5% | 13.4% |
+| ni | 136,322 | 6.8% | 8.4% | 0.9% | 26.8% |
+| op | 56,261 | 14.2% | 16.7% | 2.6% | 37.3% |
+| rev | 77,810 | 10.7% | 13.8% | 1.9% | 37.7% |
+
+The largest relative changes among material values are all in one tag, cash including restricted
+cash (CME, KDP, ICE), which points to a change in what the line includes rather than to corrections
+of errors (not checked in the filings). The list is in `coverage/restatements.json` (no raw values).
+
+### 4.6 Original cohort rules and survivorship (F01, F09)
+
+Applied to today's SEC ticker table: 150 sampled, 110 mapped (dossier 110), 79 with operating income
+by 2013 (dossier 76). "First 50 mapped, then operating income" gives exactly the 34 dossier names,
+all at hash positions 0 to 69. Dropped names: 40 not in the current ticker table,
+31 without operating income by 2013 (`coverage/cohort_rules.csv`).
+
+Equal weight of fixed groups, 2013-2025, quarterly, no fees, corrected exit rules. A diagnostic, not
+a strategy; `coverage/survivorship.json`.
+
+| Group | Names | CAGR | Maximum drawdown | Mean names held |
+|---|---|---|---|---|
+| 150 sample, kept by the original filters | 79 | 12.73% | -39.3% | 73.3 |
+| 150 sample, dropped | 71 | 12.54% | -44.0% | 40.5 |
+| dropped: not in the current ticker table | 40 | 16.81% | -41.5% | 13.4 |
+| dropped: no operating income by 2013 | 31 | 11.60% | -44.9% | 27.1 |
+| 150 sample, all | 150 | 12.67% | -40.6% | 113.8 |
+| first 50 mapped: the dossier cohort of 34 | 34 | 13.41% | -38.1% | 30.7 |
+| first 50 mapped: the other names of the same hash span | 36 | 11.37% | -47.0% | 20.6 |
+
+In the 150 sample the kept names beat the dropped ones by only 0.19 pp a year: the dead names
+(mostly acquired, settled at the last close) did well and the survivors without operating income did
+worse. Against the other names of its own hash span, the dossier cohort of 34 is ahead by
+2.04 pp a year. This measures the groups, not what any strategy would have picked from them.
+
+### 4.7 Limits
+
+- Prices are not checked against an independent source; there are no CRSP delisting returns.
+- Membership announcement dates are unknown.
+- sp500-data labels are not permanent identifiers; one CIK per label (successor gaps, section 3.3).
+- 56 labels have no verified identity and no override was added.
