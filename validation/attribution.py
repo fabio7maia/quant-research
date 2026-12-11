@@ -508,6 +508,50 @@ def _qarp(label):
     return label, out
 
 
+def s09_records(con, path, chains, accepted, days, counts):
+    """QARP facts {label: {group: rows}} of each label across its registrant chain."""
+    by_cik = collections.defaultdict(list)
+    for t, chain in chains.items():
+        for cik, lower, upper in chain:
+            by_cik[cik].append((t, lower, upper))
+    out = {t: {k: [] for k in qarp.TAGS} for t in chains}
+    for cik, tag, start, end, filed, accession, value in con.execute(
+            "SELECT cik,tag,period_start,period_end,filed_date,accession,value FROM read_parquet(?) "
+            "WHERE list_contains(?,tag) AND list_contains(?,cik) AND form IN ('10-K','10-Q','10-K/A','10-Q/A') "
+            "AND unit IN ('USD','shares') AND isfinite(value) ORDER BY ALL",
+            [str(path), [*QARP_TAGS, CFO_FALLBACK], sorted(by_cik)]).fetchall():
+        fallback = tag == CFO_FALLBACK
+        k, priority = ("cfo", FALLBACK_PRIORITY) if fallback else QARP_TAGS[tag]
+        if (k in qarp.FLOWS) != (start is not None):
+            continue
+        avail = accepted.get((cik, accession))
+        counts["accepted" if avail else "next_session"] += 1
+        avail = avail or next_session(days, filed)
+        for t, lower, upper in by_cik[cik]:
+            if successors.inside(avail, lower, upper):
+                # primary_first() treats priority 0 as primary and the rest as fallback.
+                out[t][k].append((filed, avail, end, start, priority, value, fallback))
+    return out
+
+
+def close_series(path, labels, sessions):
+    """All-source close and split ratios ({label: {session: value}}) of the sp500-data prices."""
+    sessions = set(sessions)
+    closes, splits = {t: {} for t in labels}, {t: {} for t in labels}
+    con = duckdb.connect()
+    for t, d, close, ratio in con.execute(
+            "SELECT ticker,CAST(date AS DATE),close,stock_splits FROM read_parquet(?) "
+            "WHERE list_contains(?,ticker) ORDER BY ticker,date", [str(path), sorted(labels)]).fetchall():
+        if d not in sessions:
+            continue
+        if close is not None and close > 0 and math.isfinite(close):
+            closes[t][d] = close
+        if ratio is not None and ratio > 0 and ratio != 1:
+            splits[t][d] = ratio
+    con.close()
+    return closes, splits
+
+
 class S09Ladder:
     def __init__(self, data_root, results_root, universes, indices, cohort_run, workers):
         data_root, results_root = Path(data_root), Path(results_root)
@@ -542,56 +586,21 @@ class S09Ladder:
             # "cohort": current ticker identity (until A8); "wide": the security master.
             for kind, ciks in (("cohort", self.cohort["cohort"]), ("wide", master)):
                 chains = {t: successors.chain(ciks[t], links) for t in self.sample if t in ciks}
-                self.facts[(kind, version)] = self._records(con, facts_path, chains, accepted)
+                self.facts[(kind, version)] = s09_records(con, facts_path, chains, accepted, self.days, self.counts)
         con.close()
         self._prices(data_root)
         self.cache = {}
         self.signal_cache = {}
 
-    def _records(self, con, path, chains, accepted):
-        by_cik = collections.defaultdict(list)
-        for t, chain in chains.items():
-            for cik, lower, upper in chain:
-                by_cik[cik].append((t, lower, upper))
-        out = {t: {k: [] for k in qarp.TAGS} for t in chains}
-        for cik, tag, start, end, filed, accession, value in con.execute(
-                "SELECT cik,tag,period_start,period_end,filed_date,accession,value FROM read_parquet(?) "
-                "WHERE list_contains(?,tag) AND list_contains(?,cik) AND form IN ('10-K','10-Q','10-K/A','10-Q/A') "
-                "AND unit IN ('USD','shares') AND isfinite(value) ORDER BY ALL",
-                [str(path), [*QARP_TAGS, CFO_FALLBACK], sorted(by_cik)]).fetchall():
-            fallback = tag == CFO_FALLBACK
-            k, priority = ("cfo", FALLBACK_PRIORITY) if fallback else QARP_TAGS[tag]
-            if (k in qarp.FLOWS) != (start is not None):
-                continue
-            avail = accepted.get((cik, accession))
-            self.counts["accepted" if avail else "next_session"] += 1
-            avail = avail or next_session(self.days, filed)
-            for t, lower, upper in by_cik[cik]:
-                if successors.inside(avail, lower, upper):
-                    # primary_first() treats priority 0 as primary and the rest as fallback.
-                    out[t][k].append((filed, avail, end, start, priority, value, fallback))
-        return out
-
     def _prices(self, data_root):
         """All-source adjusted close, close and splits of the 150 labels outside the S09 cohort."""
-        con = duckdb.connect()
         self.closes = dict(self.market0.C)
         self.splits = dict(self.market0.splits)
         others = sorted(set(self.sample) - set(self.cohort["cohort"]))
-        for t in others:
-            self.closes[t], self.splits[t] = {}, {}
-        sessions = set(self.days)
-        for t, d, close, ratio in con.execute(
-                "SELECT ticker,CAST(date AS DATE),close,stock_splits FROM read_parquet(?) "
-                "WHERE list_contains(?,ticker) ORDER BY ticker,date",
-                [str(Path(data_root) / "normalized/sp500-v1/daily_prices_sp500.parquet"), others]).fetchall():
-            if d not in sessions:
-                continue
-            if close is not None and close > 0 and math.isfinite(close):
-                self.closes[t][d] = close
-            if ratio is not None and ratio > 0 and ratio != 1:
-                self.splits[t][d] = ratio
-        con.close()
+        closes, splits = close_series(Path(data_root) / "normalized/sp500-v1/daily_prices_sp500.parquet",
+                                      others, self.days)
+        self.closes.update(closes)
+        self.splits.update(splits)
 
     def labels(self, cfg):
         return sorted(self.sample) if "A8" in cfg else sorted(self.cohort["cohort"])
