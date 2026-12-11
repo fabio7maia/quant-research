@@ -1,0 +1,254 @@
+{
+  "snapshot_id": "sp500-v1",
+  "profile": "sp500",
+  "end": "2026-12-09",
+  "end_exclusive": "2026-12-10",
+  "created_at": "2026-12-11T00:22:53.212694+00:00",
+  "completed_at": "2026-12-11T00:23:13.111615+00:00",
+  "raw_manifest_sha256": "ba8d06576a8d0719e294a0d01a8a474444a751db9b045ae5bf1f35fb3988dce5",
+  "normalized_manifest_sha256": "517494f0516301ed39257a83a2d8cd5f3d97f49f3b01104539ee8f532568130d",
+  "validation": {
+    "status": "passed_with_warnings",
+    "sha256": "910687def7e4696ad3d03eef1babb7348b227ae535122a71d2c5e4b6bfe3eddc",
+    "error_count": 0,
+    "warning_count": 1,
+    "errors": [],
+    "warnings": [
+      "Data-quality checks do not certify redistribution rights, survivorship-free coverage or strategy replication."
+    ]
+  },
+  "files": [
+    {
+      "source_id": "french-library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+      "path": "french/F-F_Momentum_Factor_CSV.zip",
+      "sha256": "ea83a1f0152077a624330ebe273e38b7e2c817c51950acf5365fd299b25ac60b",
+      "bytes": 5612,
+      "retrieved_at": "2026-12-11T00:23:13.110796+00:00"
+    },
+    {
+      "source_id": "french-library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "path": "french/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "sha256": "d261c5ca313a95388bd06ccbd619ab2ea89e903460542ae7b3afe1ee8e4a9422",
+      "bytes": 11961,
+      "retrieved_at": "2026-12-11T00:23:12.791551+00:00"
+    },
+    {
+      "source_id": "french-library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Siccodes12.zip",
+      "path": "french/Siccodes12.zip",
+      "sha256": "d801141acf039f2e06e6d4d9ba2b3992e9747a1d82fabd53ef21da4a3af79fff",
+      "bytes": 881,
+      "retrieved_at": "2026-12-11T00:23:12.453938+00:00"
+    },
+    {
+      "source_id": "french-library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Siccodes5.zip",
+      "path": "french/Siccodes5.zip",
+      "sha256": "f121dfded033b2b41f436c79c23a5045818a1e884a163c91777c9290f6bc0c0e",
+      "bytes": 891,
+      "retrieved_at": "2026-12-11T00:23:12.127970+00:00"
+    },
+    {
+      "source_id": "sp500-meta",
+      "url": "https://api.github.com/repos/Johnbrick123/sp500-data/commits/HEAD",
+      "path": "sp500-meta/head.json",
+      "sha256": "7e633bc224873b9617a22248420aa6a1f916d0c57adc202759643614e57a533d",
+      "bytes": 9529,
+      "retrieved_at": "2026-12-11T00:22:54.353199+00:00"
+    },
+    {
+      "source_id": "sp500-meta",
+      "url": "https://api.github.com/repos/Johnbrick123/sp500-data/releases/tags/data",
+      "path": "sp500-meta/release.json",
+      "sha256": "64fc459550a16209507e1b1e969f033a4fe34694d5b9a5f78cc8a2cf35df64ca",
+      "bytes": 453687,
+      "retrieved_at": "2026-12-11T00:22:53.984016+00:00"
+    },
+    {
+      "source_id": "sp500-repo",
+      "url": "https://raw.githubusercontent.com/Johnbrick123/sp500-data/8670f1ecad186854b2edb3db58a5ccd3bf1ed971/corporate_action_overrides.csv",
+      "path": "sp500-repo/corporate_action_overrides.csv",
+      "sha256": "1aaed2c7edac9a15ab2a50a1f18c7bdaa2f33e34e1f86c70f049cb5d0bbb04e7",
+      "bytes": 301425,
+      "retrieved_at": "2026-12-11T00:23:10.671990+00:00"
+    },
+    {
+      "source_id": "sp500-repo",
+      "url": "https://raw.githubusercontent.com/Johnbrick123/sp500-data/8670f1ecad186854b2edb3db58a5ccd3bf1ed971/crsp_permnos.csv",
+      "path": "sp500-repo/crsp_permnos.csv",
+      "sha256": "e05aed933a8e671eff7d3c14b9a54e452e24d244c0164a80238fd01bd4ada220",
+      "bytes": 24065,
+      "retrieved_at": "2026-12-11T00:23:10.922837+00:00"
+    },
+    {
+      "source_id": "sp500-repo",
+      "url": "https://raw.githubusercontent.com/Johnbrick123/sp500-data/8670f1ecad186854b2edb3db58a5ccd3bf1ed971/perma_ids.csv",
+      "path": "sp500-repo/perma_ids.csv",
+      "sha256": "350bec8dba22ce22f3a6ca7332f1f860fa774bb2e408275e1f5cd50898c15ce3",
+      "bytes": 167,
+      "retrieved_at": "2026-12-11T00:23:11.183495+00:00"
+    },
+    {
+      "source_id": "sp500-repo",
+      "url": "https://raw.githubusercontent.com/Johnbrick123/sp500-data/8670f1ecad186854b2edb3db58a5ccd3bf1ed971/series_end.csv",
+      "path": "sp500-repo/series_end.csv",
+      "sha256": "3f62c3ecb434243883ffdf4749308258fa08c2a2a106f4615835a03d3c1a967b",
+      "bytes": 2160,
+      "retrieved_at": "2026-12-11T00:23:11.691626+00:00"
+    },
+    {
+      "source_id": "sp500-repo",
+      "url": "https://raw.githubusercontent.com/Johnbrick123/sp500-data/8670f1ecad186854b2edb3db58a5ccd3bf1ed971/spinoffs.csv",
+      "path": "sp500-repo/spinoffs.csv",
+      "sha256": "99f94e630890fb8684c0df616a1385a5d49bd0862e6dc2d44250e0144a4ccdb1",
+      "bytes": 90966,
+      "retrieved_at": "2026-12-11T00:23:10.365754+00:00"
+    },
+    {
+      "source_id": "sp500-repo",
+      "url": "https://raw.githubusercontent.com/Johnbrick123/sp500-data/8670f1ecad186854b2edb3db58a5ccd3bf1ed971/tiingo_aliases.csv",
+      "path": "sp500-repo/tiingo_aliases.csv",
+      "sha256": "f965bb46a06bc2e2cade07c28f14d59289e4018d865e2e02e0935246b092ab32",
+      "bytes": 1971,
+      "retrieved_at": "2026-12-11T00:23:11.441613+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/delisted_suffix_tickers.txt",
+      "path": "sp500/delisted_suffix_tickers.txt",
+      "sha256": "7468a6375ab36183b7cf48fdfaec994a55dc30859505a24ad9a96cd28a9b47f9",
+      "bytes": 11016,
+      "retrieved_at": "2026-12-11T00:23:08.783612+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/dropped_placeholders.csv",
+      "path": "sp500/dropped_placeholders.csv",
+      "sha256": "044bc9a8c41f340db80bfc7170962f2ffac7eddddae4b772ede2e29699db60a1",
+      "bytes": 229398,
+      "retrieved_at": "2026-12-11T00:23:09.289228+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/exit_gaps.csv",
+      "path": "sp500/exit_gaps.csv",
+      "sha256": "7fd978df63316793d0b9c7497ba13aa48789f71c02b2db919e884fb0f215364a",
+      "bytes": 691,
+      "retrieved_at": "2026-12-11T00:23:07.114719+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/members.parquet",
+      "path": "sp500/members.parquet",
+      "sha256": "783280d4c34516e6b1f41f4e04541272339f1e58c2ec9b31f8941467b110dca8",
+      "bytes": 514119,
+      "retrieved_at": "2026-12-11T00:23:06.212134+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/membership_intervals.parquet",
+      "path": "sp500/membership_intervals.parquet",
+      "sha256": "bcf51260bc24cba1be9fe436ee86f10867587bdb69ce251f3060d63db64354aa",
+      "bytes": 36177,
+      "retrieved_at": "2026-12-11T00:23:05.791465+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/nightly_guard.txt",
+      "path": "sp500/nightly_guard.txt",
+      "sha256": "2a20bc226b83aac1f38dac457b75ace52c00e3aa7b548368932aaea7bf236ca2",
+      "bytes": 1850,
+      "retrieved_at": "2026-12-11T00:23:10.094546+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/no_data_tickers.txt",
+      "path": "sp500/no_data_tickers.txt",
+      "sha256": "33b3cda10e2841b77ab18ab5e2ba881d0e3b2155829bc4e07a1be221f8554bd6",
+      "bytes": 154,
+      "retrieved_at": "2026-12-11T00:23:08.298555+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/no_trade_days.csv",
+      "path": "sp500/no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145,
+      "retrieved_at": "2026-12-11T00:23:06.719496+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/prices.parquet",
+      "path": "sp500/prices.parquet",
+      "sha256": "39adb66939c13c3885738fcf5ddd4d046a8038317104605a1fcc7bc3f723b4bd",
+      "bytes": 237052372,
+      "retrieved_at": "2026-12-11T00:23:05.292782+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/recycled_tickers.csv",
+      "path": "sp500/recycled_tickers.csv",
+      "sha256": "58cf35bc54c5c7d93c5ea60039965bc4293cf8fdfb29bedef0b8aac369c16375",
+      "bytes": 21,
+      "retrieved_at": "2026-12-11T00:23:07.901316+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/renames.csv",
+      "path": "sp500/renames.csv",
+      "sha256": "e571766f6f362e38d61d7c24d16e5d99db3776b7faea1b94d0c7b0e202d327a0",
+      "bytes": 393,
+      "retrieved_at": "2026-12-11T00:23:07.512681+00:00"
+    },
+    {
+      "source_id": "sp500-history",
+      "url": "https://github.com/Johnbrick123/sp500-data/releases/download/data/verification_report.txt",
+      "path": "sp500/verification_report.txt",
+      "sha256": "b63efc26fef04776c4a1ce8c8ea0e72aad5f776ff74e7595b26c66951fa90a6b",
+      "bytes": 5934,
+      "retrieved_at": "2026-12-11T00:23:09.672221+00:00"
+    }
+  ],
+  "normalized": [
+    {
+      "path": "academic_monthly_returns.parquet",
+      "sha256": "e83f05fa3ec62edac278dc13e4ecf1a69b46c334c89525ba174ecaf6dec164fd",
+      "bytes": 20850,
+      "rows": 5758
+    },
+    {
+      "path": "daily_prices_sp500.parquet",
+      "sha256": "39adb66939c13c3885738fcf5ddd4d046a8038317104605a1fcc7bc3f723b4bd",
+      "bytes": 237052372,
+      "rows": 12320784
+    },
+    {
+      "path": "exit_gaps_sp500.parquet",
+      "sha256": "e9743e6e394fc4f18ea05a95b66d2f516c256d0f23d5938ec5ba915cbc86b71b",
+      "bytes": 1625,
+      "rows": 8
+    },
+    {
+      "path": "no_trade_days_sp500.parquet",
+      "sha256": "059a81b934df2ec8c01461e33ccb1c43ee483298578290be18134fc184ba994d",
+      "bytes": 10574,
+      "rows": 3019
+    },
+    {
+      "path": "sic_industry_ranges.parquet",
+      "sha256": "f731822d010d9802cf46d45a61c3e765126b9daa9a85b52b66e9f42fb4ede7ed",
+      "bytes": 1548,
+      "rows": 107
+    },
+    {
+      "path": "universe_membership_sp500.parquet",
+      "sha256": "1147d76ebe8210ddb4d90f56a5352cbac6a274fc322b5ad01e13d96c539ced40",
+      "bytes": 22380,
+      "rows": 1804
+    }
+  ],
+  "sec_tag_allowlist": null,
+  "redistribution": "pending_review: local research use only, data is not in Git"
+}
