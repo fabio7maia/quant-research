@@ -61,3 +61,12 @@ See [API and Fin Lab integration contract](research_api/INTEGRATION.md). The loo
 ## Research dashboard
 
 See [local research workspace](dashboard/README.md) for a responsive, authenticated dashboard using the private research API. The dashboard does not expose the API token or provide broker operations. Fin Lab integration and empirical stock validation remain pending.
+
+
+## Stock Research (decision support)
+
+The autonomous RWC selection/execution research is closed. The separate
+[local Stock Research MVP](research_api/STOCK_RESEARCH.md) reuses the existing
+PIT factor engine for user-selected company comparisons, strategy matrices,
+radar, weight exploration and historical factor changes. Research only; no
+orders or predicted returns. Fin Lab integration remains a separate slice.

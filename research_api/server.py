@@ -4,6 +4,7 @@ import hmac
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import json
 import os
+import threading
 from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
 from research_api.service import (Jobs,Registry,Problem,normalize_request,summary,compare,
@@ -12,7 +13,8 @@ from research_api.service import (Jobs,Registry,Problem,normalize_request,summar
 from research_api.details import curve, robustness, dataset_details
 
 MAX_BODY=16384
-def handler(root,jobs,registry,token):
+def handler(root,jobs,registry,token,stock_research=False):
+    stock_lock=threading.BoundedSemaphore(1)
     class Handler(BaseHTTPRequestHandler):
         server_version="QuantResearch/1"
         def setup(self):
@@ -38,6 +40,23 @@ def handler(root,jobs,registry,token):
             query=parse_qs(parsed.query,keep_blank_values=True)
             if any(len(v)!=1 for v in query.values()):raise Problem(400,"invalid_query")
             if method=="GET" and parts==["v1","health"]:return 200,{"status":"ok","version":"1","scope":"research_only"}
+            if method=="POST" and parts==["v1","stock-research","compare"]:
+                if not stock_research:raise Problem(404,"stock_research_disabled")
+                if query:raise Problem(400,"invalid_query")
+                from research_api.stock_research import report, validate_request
+                from research_api.strategy_summary import normalize_weights
+                try:
+                    body=self.body()
+                    if not isinstance(body,dict):raise ValueError("Invalid request")
+                    weights=normalize_weights(body.pop("strategy_weights",None))
+                    tickers,history=validate_request(body)
+                except ValueError:raise Problem(400,"invalid_stock_comparison")
+                if not stock_lock.acquire(blocking=False):raise Problem(503,"stock_research_busy")
+                try:
+                    cache=root/"data"/"stock-research"/"v1"
+                    if not (cache/"manifest.json").is_file():raise Problem(503,"stock_cache_unavailable")
+                    return 200,report(cache,tickers,history,weights)
+                finally:stock_lock.release()
             if method=="GET" and parts==["v1","strategies"]:
                 catalog=read_json(root/"strategies"/"candidates.json")
                 return 200,{"supported":list(STOCK+CONTROLS),"experiments":list(KINDS),
@@ -84,19 +103,20 @@ def handler(root,jobs,registry,token):
         def do_POST(self):self.dispatch("POST")
     return Handler
 
-def create_server(root,registry_path,token,port=8765,host="127.0.0.1"):
+def create_server(root,registry_path,token,port=8765,host="127.0.0.1",stock_research=False):
     if host not in ("127.0.0.1","localhost"):raise ValueError("Loopback only; use a trusted authenticated TLS gateway")
     if len(token)<32:raise ValueError("Use a strong QUANT_API_TOKEN of at least 32 characters")
     root=Path(root).resolve()
     jobs=Jobs(root/"data"/"api"/"jobs.sqlite3")
-    return ThreadingHTTPServer((host,port),handler(root,jobs,Registry(root,registry_path),token))
+    return ThreadingHTTPServer((host,port),handler(root,jobs,Registry(root,registry_path),token,stock_research))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,default=Path.cwd())
     p.add_argument("--registry",type=Path,required=True)
     p.add_argument("--port",type=int,default=8765)
+    p.add_argument("--enable-stock-research",action="store_true",help="Authorize private sharing of derived company reports from fixed local cache")
     a=p.parse_args()
-    with create_server(a.root,a.registry,os.environ.get("QUANT_API_TOKEN",""),a.port) as server:
+    with create_server(a.root,a.registry,os.environ.get("QUANT_API_TOKEN",""),a.port,stock_research=a.enable_stock_research) as server:
         server.serve_forever()
 if __name__=="__main__":main()

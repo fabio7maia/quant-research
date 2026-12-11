@@ -9,11 +9,12 @@ import os
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
+from research_api.stock_report import dashboard_assets
 
 ASSETS={"/":("index.html","text/html; charset=utf-8"),"/app.js":("app.js","text/javascript; charset=utf-8"),"/style.css":("style.css","text/css; charset=utf-8")}
 ID=r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
 GET=re.compile(r"^/v1/(?:health|strategies|datasets(?:/"+ID+r")?|jobs(?:/"+ID+r"(?:/(?:result|signals|curve|robustness))?)?)$")
-POST=re.compile(r"^/v1/(?:jobs(?:/"+ID+r"/cancel)?|compare)$")
+POST=re.compile(r"^/v1/(?:jobs(?:/"+ID+r"/cancel)?|compare|stock-research/compare)$")
 MAX_RESPONSE=16*1024*1024
 MAX_BODY=16384
 def create_server(token,password,api_port=8765,port=8766):
@@ -21,6 +22,7 @@ def create_server(token,password,api_port=8765,port=8766):
         raise ValueError("Use separate random API and dashboard credentials (>=32 chars)")
     if not 1<=api_port<=65535:raise ValueError("Invalid API port")
     assets=Path(__file__).parent/"static"
+    stock_assets=dashboard_assets()
     expected=("Basic "+base64.b64encode(("research:"+password).encode()).decode()).encode()
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
@@ -43,6 +45,8 @@ def create_server(token,password,api_port=8765,port=8766):
                 return self.error(401,"dashboard_auth_required",True)
             u=urlsplit(self.path)
             if u.scheme or u.netloc or u.fragment:return self.error(400,"invalid_target")
+            if method=="GET" and u.path in stock_assets and not u.query:
+                body,mime=stock_assets[u.path];return self.respond(200,body.encode("utf-8"),mime)
             if method=="GET" and u.path in ASSETS and not u.query:
                 file,mime=ASSETS[u.path];return self.respond(200,(assets/file).read_bytes(),mime)
             route=GET if method=="GET" else POST

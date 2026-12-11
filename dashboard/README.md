@@ -49,3 +49,13 @@ symbol contributions. Historical data rights must permit internal use and
 sharing derived results. No synthetic results are presented as real; no
 demo performance is fabricated. The API remains separate from Fin Lab/MCP;
 this dashboard is a standalone local research client, not the Fin Lab UI.
+
+
+## Stock Research
+
+After building the authorized local cache, start the API with
+`--enable-stock-research` and use the new Stock Research navigation link.
+Compare selected companies, inspect S01–S11 native signals, factor radar,
+weight presets, historical changes and risk. See
+[Stock Research setup](../research_api/STOCK_RESEARCH.md). No trading or
+autonomous selection. The original workspace remains available.
