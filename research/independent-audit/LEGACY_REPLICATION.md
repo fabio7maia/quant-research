@@ -392,6 +392,9 @@ variant was searched to cross it.
   vintage and cohort composition are the likely causes; this was not established.
 - Diagnostic V5 (execution-day membership filter off, not adopted): CAGR 15.17%, drawdown -35.11%. It does not
   change the verdict.
+- Phase 7 diagnostic (not adopted, [ATTRIBUTION.md](ATTRIBUTION.md)): reading the cohort filter as annual
+  10-K operating income gives the 76 names and all the reported 2026 returns, and 0.42 of the 1.01 points of
+  the S09 gap; 0.59 points stay unexplained. The verdict is unchanged.
 - The reported advantage of QARP4 over EqualWeight (+2.28 pp) is +1.66 pp here, and over ROIC +3.56 pp
   (reported +3.95). This is a survivor cohort with same-day filings; it is not evidence that the model works.
 

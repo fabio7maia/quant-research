@@ -3,7 +3,7 @@
 - **Date:** 2026-12-11
 - **Status:** In progress
 - **Resume prompt:** ask
-- **Next step:** Phase 7: attribution ladder legacy → corrected under protocol v3 (identity overrides and successor linking are decided and built; see the Log).
+- **Next step:** Phase 8: corrected evaluation. First check whether the user ran the optional predecessor download (see the 2026-12-11 protocol v3 Log line); if so, build version `v3` of the datasets before the runs.
 - **Spec:** the user mission (independent audit, data reconstruction, legacy replication, corrected evaluation, robustness, fixes, final report), summarised in "Mission" below. The mission is scientific validity, not features.
 
 ## Mission (condensed)
@@ -290,8 +290,8 @@ on daily series of 144 configs x 3,500 sessions x 5,000 reps: vectorise per bloc
 | 4 — Security master, acceptance times, historical SIC | Done | `dcf5cfc`, `7542e6e`, `bda09e6`, `bbfa0ba`, `ef59b6d`, `10b4c5f`, `0e09500`, `590fe3e`, `538caf5` | 725/781 labels verified, 97.0% of member-sessions |
 | 5 — Universe SEC facts, PIT dataset, feature panel | Done | `6d298f8`, `9e073f2`, `384a1aa`, `5ad6ca7`, `5d3431c`, `4e14764` | coverage on R 94.7% (threshold 75%), eligible 49.0% |
 | 6 — S09 QARP4 legacy replication | Done | `3fc357f`, `7447add` | S09 not reproduced: CAGR 15.20% against 16.21% (-1.014 pp, bound 1 pp), drawdown as reported |
-| 7 — Attribution ladder legacy → corrected | Next | — | |
-| 8 — Corrected evaluation (periods, universes, latest session) | Pending | — | |
+| 7 — Attribution ladder legacy → corrected | Done | `ab50520`, `9fddd5d`, this commit | company selection is the largest cause; S09 gap 0.42 pp cohort reading (not adopted), 0.59 pp unexplained |
+| 8 — Corrected evaluation (periods, universes, latest session) | Next | — | |
 | 9 — Robustness and random portfolios | Pending | — | |
 | 10 — Search-space inference, walk-forward, factor regressions | Pending | — | |
 | 11 — Final report, verdicts, scores | Pending | — | |
@@ -518,8 +518,8 @@ criterion is validated.
   change; aggregate into the seven categories. Also report A0 vs reported checkpoint as the
   "unexplained data-vintage residual".
 - Exit criteria:
-  - [ ] Ladder tables for every strategy; shares and interaction terms add up (test).
-  - [ ] Each divergence > tolerance has a stated, quantified cause or is labelled unexplained.
+  - [x] Ladder tables for every strategy; shares and interaction terms add up (test).
+  - [x] Each divergence > tolerance has a stated, quantified cause or is labelled unexplained.
 - Validation: standard commands + ladder run.
 
 ### Phase 8 — Corrected evaluation (periods, universes, latest session)
@@ -824,3 +824,10 @@ publishing any raw or derived market/fundamental data.
   command (`python -m validation.qarp_replication`) instead of `backtesting.run --strategy S09`, which
   is tied to the 34-name datasets; prices from `daily_prices_sp500.parquet` (`source='yahoo'`);
   `core34-v2.json` is unchanged and still lists S09 as `not_run`.
+- 2026-12-11 — Phase 7 done (commits `ab50520`, `9fddd5d` and the docs commit), directly on `develop`
+  instead of the optional PR branch. Run `attribution-v3`, report `ATTRIBUTION.md`. A0 reproduces the
+  legacy runs and the last step equals the corrected engine. Company selection (A8, A9) is the largest
+  cause; effects are strongly order dependent. S09 gap: 0.42 pp matches the annual-10-K reading of the
+  cohort filter (76 names; a diagnostic, not adopted, verdict unchanged), 0.59 pp unexplained. The A11
+  limitation (900 of 4,202 fallback periods) is recorded and the frozen rule kept. Corrected U_PIT figures
+  on R and 2026 are now known: Phases 8-10 must not tune anything to them. Left: Phases 8-11.
