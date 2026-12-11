@@ -77,3 +77,33 @@ dashboard/README.md. Open its Stock Research link, select tickers and history,
 then Analyse. The dashboard uses the existing authenticated same-origin proxy;
 no bearer token is passed to the browser. The report renderer is shared with
 the offline HTML export. Content security policy remains unchanged.
+
+
+## 6. Configurable strategy-level comparison
+
+All eleven original strategies are shown in the native matrix. The new
+normalized matrix and summary use global rank percentiles (0–100), not the
+native score magnitudes or returns. S04's descriptive value is the equal mean
+of its four component percentiles; S11 uses its underlying CFO growth rank.
+These are explicitly not actual strategy portfolio scores. S05's native votes
+remain in the native matrix; use its full-universe rank for the normalized view.
+
+Default family-balanced profile gives seven native signal families equal weight,
+splits CFO growth across S01/S03/S11, splits CFO blend across S02/S06 and sets
+S04 to zero because its components are already represented. Consensus and
+EqualFactors still overlap other signals. Equal-strategies and editable
+individual weights are available; these are preference weights, not fitted
+or validated predictive weights. A missing positive-weight strategy makes
+the total unavailable. Zero-weight methods may be missing without blocking it.
+Each contribution is normalized weight times percentile; the sum is the
+final descriptive score. Only explicitly requested companies are compared.
+
+Existing v1 caches are supported using their stored ordinal ranks (ties may
+differ). Newly built caches include average tie rank. A report regenerated
+from the same cache includes all strategy values and the default summary.
+
+API accepts optional strategy_weights object with exactly S01–S11 numeric,
+finite nonnegative weights, at least one positive, <= 1000000 each. CLI compare
+accepts --strategy-weights with the same JSON object. The HTML/dashboard
+controls update immediately in-browser; export a new JSON with the CLI/API
+if persistent custom weights are needed. No new backtests or orders.

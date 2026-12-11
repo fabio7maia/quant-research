@@ -44,13 +44,18 @@ def handler(root,jobs,registry,token,stock_research=False):
                 if not stock_research:raise Problem(404,"stock_research_disabled")
                 if query:raise Problem(400,"invalid_query")
                 from research_api.stock_research import report, validate_request
-                try:tickers,history=validate_request(self.body())
+                from research_api.strategy_summary import normalize_weights
+                try:
+                    body=self.body()
+                    if not isinstance(body,dict):raise ValueError("Invalid request")
+                    weights=normalize_weights(body.pop("strategy_weights",None))
+                    tickers,history=validate_request(body)
                 except ValueError:raise Problem(400,"invalid_stock_comparison")
                 if not stock_lock.acquire(blocking=False):raise Problem(503,"stock_research_busy")
                 try:
                     cache=root/"data"/"stock-research"/"v1"
                     if not (cache/"manifest.json").is_file():raise Problem(503,"stock_cache_unavailable")
-                    return 200,report(cache,tickers,history)
+                    return 200,report(cache,tickers,history,weights)
                 finally:stock_lock.release()
             if method=="GET" and parts==["v1","strategies"]:
                 catalog=read_json(root/"strategies"/"candidates.json")

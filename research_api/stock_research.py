@@ -16,6 +16,7 @@ import shutil
 import statistics as st
 import subprocess
 import tempfile
+from research_api import strategy_summary as ss
 
 VERSION = 1
 NOTICE = ("Descriptive research only. Historical strategy validation was unsuccessful. "
@@ -76,8 +77,20 @@ def weighted_score(signals, weights):
 
 def order_ranks(scores):
     ordered=sorted(scores,key=lambda t:(-scores[t],t))
-    return {t:{"score":scores[t],"rank":i+1,"universe_size":len(ordered)}
-            for i,t in enumerate(ordered)}
+    # Use average tie rank for a descriptive percentile; keep native ordinal
+    # rank unchanged for display of original deterministic order.
+    result={}
+    i=0;n=len(ordered)
+    while i<n:
+        j=i+1
+        while j<n and scores[ordered[j]]==scores[ordered[i]]:
+            j+=1
+        p=1-(i+j-1)/(2*(n-1)) if n>1 else None
+        for k in range(i,j):
+            t=ordered[k]
+            result[t]={"score":scores[t],"rank":k+1,"universe_size":n,"rank_percentile":p}
+        i=j
+    return result
 
 
 def method_matrix(t, rankings):
@@ -251,8 +264,9 @@ def validate_request(body):
     return [t.strip().upper() for t in tickers],history
 
 
-def report(cache,tickers,history_months=60):
+def report(cache,tickers,history_months=60,strategy_weights=None):
     tickers,history_months=validate_request({"tickers":tickers,"history_months":history_months})
+    weights=ss.normalize_weights(strategy_weights)
     cache=Path(cache);m=json.loads((cache/"manifest.json").read_text())
     if m["version"]!=VERSION or not 1<=history_months<=168 or not 1<=len(tickers)<=10:
         raise ValueError("Require 1–10 tickers, 1–168 history months and matching cache version")
@@ -277,7 +291,13 @@ def report(cache,tickers,history_months=60):
     return dict(schema_version=VERSION,notice=NOTICE,as_of=m["latest"],dataset=m["dataset"],
                 source_commit=m["commit"],coverage=snap["coverage"],requested=tickers,unavailable=unknown,
                 axes=AXES,presets=PRESETS,raw_labels=RAW_LABELS,evidence=m["evidence"],
-                companies=[dict(**r,history=histories[t],changes=changes(histories[t])) for t,r in ids.items()],
+                strategy_summary=dict(ids=ss.IDS,labels=ss.LABELS,presets=ss.PRESETS,
+                                      weights=weights,notice=ss.NOTICE,
+                                      scale="global_rank_percentile_0_1",
+                                      ties="Average tie rank for new caches; ordinal rank fallback for original v1 caches."),
+                companies=[dict(**r,history=histories[t],changes=changes(histories[t]),
+                                strategy_summary=ss.summarize(r.get("methods",{}),weights))
+                           for t,r in ids.items()],
                 limitations=["Snapshot only; not live quotes. Current active PIT universe only.",
                              "Percentiles use original v6/v7/QARP eligibility universes, not selected tickers.",
                              "S04 and S11 are sleeves, not individual-company scores.",
@@ -293,6 +313,7 @@ def main():
     b.add_argument("--workers",type=int,default=2);b.add_argument("--authorized-local-use",action="store_true")
     c=sub.add_parser("compare");c.add_argument("tickers",nargs="+");c.add_argument("--cache",default="data/stock-research/v1")
     c.add_argument("--history",type=int,default=60);c.add_argument("--out",required=True)
+    c.add_argument("--strategy-weights",help="JSON object of all eleven S01–S11 weights")
     a=parser.parse_args()
     if a.command=="build":
         if not a.authorized_local_use or a.workers<1:
@@ -303,7 +324,7 @@ def main():
         path=Path(a.out)
         if path.exists():
             raise FileExistsError("Refusing to overwrite "+str(path))
-        result=report(a.cache,a.tickers,a.history)
+        result=report(a.cache,a.tickers,a.history,json.loads(a.strategy_weights) if a.strategy_weights else None)
         path.mkdir(parents=True)
         dump(path/"report.json",result)
         (path/"report.html").write_text(render(result),encoding="utf-8")

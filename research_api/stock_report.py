@@ -19,14 +19,15 @@ p{margin:8px 0}.muted,small{color:var(--muted)}.panel{background:var(--panel);bo
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}.grid .panel{margin:0}
 .scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 12px;white-space:nowrap}th:first-child,td:first-child{text-align:left}
 button,select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px 12px;border-radius:8px;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
-label.weight{display:grid;grid-template-columns:140px 1fr 54px;gap:8px;margin:10px 0}input[type=range]{width:100%;accent-color:var(--accent)}
+label.strategy-weight{display:grid;grid-template-columns:minmax(150px,1fr) 100px 65px;gap:8px;align-items:center;margin:8px 0}label.strategy-weight input{width:100%;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px}label.weight{display:grid;grid-template-columns:140px 1fr 54px;gap:8px;margin:10px 0}input[type=range]{width:100%;accent-color:var(--accent)}
 svg{width:100%;height:auto;max-height:430px;overflow:visible}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.legend label{display:flex;gap:6px;align-items:center}
 .notice{border-left:3px solid #d97706;padding-left:12px}.score{font-size:22px;font-weight:650}footer{margin-top:24px;font-size:13px}
 @media(max-width:600px){main{padding:12px}.panel{padding:14px}label.weight{grid-template-columns:110px 1fr 45px}}
 </style></head><body><main>
 <header><p class="muted">QUANT RESEARCH / STOCK RESEARCH</p><h1>Company comparison</h1><p id="meta" class="muted"></p><p id="notice" class="notice"></p></header>
 <section class="panel"><h2>Selected companies</h2><div id="overview" class="scroll"></div><p id="missing" class="muted"></p></section>
-<section class="panel"><h2>Strategy matrix · S01–S11</h2><div id="methods" class="scroll"></div><p class="muted">Native scores and ranks in the original universe. S05 is not a percentile; S04/S11 are component signals only. Historical verdicts are not forecasts.</p></section>
+<section class="panel"><h2>Strategy summary · weighted comparison</h2><p id="strategy-notice" class="muted"></p><div id="strategy-presets"></div><div id="strategy-weights"></div><div id="strategy-total" class="scroll"></div><h3>Contribution by strategy (points /100)</h3><div id="strategy-contributions" class="scroll"></div><p class="muted">Set any weight to zero to exclude it. Missing positive-weight scores prevent a final score; no imputation or hidden redistribution. Compare only the companies you chose.</p></section>
+<section class="panel"><h2>Strategy matrix · S01–S11</h2><h3>Comparable rank scores (0–100)</h3><div id="strategy-normalized" class="scroll"></div><h3>Original signals and ranks</h3><div id="methods" class="scroll"></div><p class="muted">Native scores and ranks in the original universe. Native S05 score is not a percentile; S04/S11 are component signals only. The comparable view uses rank percentiles and explicit component proxies. Historical verdicts are not forecasts.</p></section>
 <div class="grid"><section class="panel"><h2>Factor radar</h2><div id="legend" class="legend"></div><svg id="radar" viewBox="0 0 460 365" role="img" aria-label="Factor radar"></svg></section>
 <section class="panel"><h2>Weight explorer</h2><div id="presets"></div><div id="weights"></div><div id="weighted" class="scroll"></div><p class="muted">Weights normalize automatically. Missing axes stay unavailable, even at zero weight. No recommendation.</p></section></div>
 <section class="panel"><h2>Historical evolution</h2><label>Metric <select id="metric"></select></label><div id="histlegend" class="legend"></div><svg id="history" viewBox="0 0 800 320" role="img" aria-label="Historical factor chart"></svg><p class="muted">Gaps are not interpolated. The final observation can be an intra-month snapshot.</p></section>
@@ -46,8 +47,40 @@ $("meta").textContent=d.as_of+" · "+d.dataset+" · "+d.coverage.complete+"/"+d.
 $("notice").textContent=d.notice;
 $("missing").textContent=Object.entries(d.unavailable).map(([k,v])=>k+": "+v).join(" · ");
 table("overview",["Metric",...names],[["Company",...C.map(c=>c.company)],["Sector",...C.map(c=>c.sector)],["Close (USD)",...C.map(c=>fmt(c.price_close_usd))],["Coverage",...C.map(c=>c.status)],["Balanced score /100",...C.map(c=>pts(c.balanced))],["Score change (points)",...C.map(c=>{const h=c.history;return h.length>1&&num(h[h.length-2].row?.balanced)&&num(c.balanced)?pts(c.balanced-h[h.length-2].row.balanced):"—"})],["Weight stability ≥85",...C.map(c=>pct(c.stability85))]]);
-const methods=Object.keys(d.evidence);
-table("methods",["Method",...names,"Historical verdict"],methods.map(k=>[k+" · "+d.evidence[k].name,...C.map(c=>Object.entries(c.methods[k].components).map(([m,z])=>m+": "+(z?fmt(z.score*(m==="Consensus"?1:100))+" (#"+z.rank+"/"+z.universe_size+")":"—")).join(" / ")),d.evidence[k].final_verdict]));
+const methods=d.strategy_summary.ids;
+table("methods",["Method",...names,"Historical verdict"],methods.map(k=>[k+" · "+(d.evidence[k]?.name||d.strategy_summary.labels[k]),...C.map(c=>Object.entries(c.methods?.[k]?.components||{}).map(([m,z])=>m+": "+(z?fmt(z.score*(m==="Consensus"?1:100))+" (#"+z.rank+"/"+z.universe_size+")":"—")).join(" / ")),(d.evidence[k]?.final_verdict||"Unavailable")]));
+const sd=d.strategy_summary, sk=sd.ids;
+let sw=Object.fromEntries(sk.map(k=>[k,sd.weights[k]*100]));
+$("strategy-notice").textContent=sd.notice+" "+sd.ties;
+function strategyValues(c){return c.strategy_summary.scores}
+function updateStrategy(){
+  const total=sk.reduce((a,k)=>a+sw[k],0), valid=total>0&&Number.isFinite(total)&&sk.every(k=>num(sw[k])&&sw[k]>=0);
+  const w=Object.fromEntries(sk.map(k=>[k,valid?sw[k]/total:0]));
+  sk.forEach(k=>{$("sw-"+k).textContent=valid?pct(w[k]):"—"});
+  const results=C.map(c=>{
+    const v=strategyValues(c),missing=sk.filter(k=>w[k]>0&&!num(v[k]));
+    const coverage=sk.reduce((a,k)=>a+(num(v[k])?w[k]:0),0);
+    return [c.ticker,valid&&!missing.length?pts(sk.reduce((a,k)=>a+(w[k]>0?w[k]*v[k]:0),0)):"—",valid?pct(coverage):"—",missing.join(", ")||"—"];
+  });
+  table("strategy-total",["Company","Weighted score /100","Weighted coverage","Missing strategies"],results);
+  table("strategy-contributions",["Strategy","Normalized weight",...names],
+    [...sk.map(k=>[k,valid?pct(w[k]):"—",...C.map(c=>!valid?"—":w[k]===0?"0.00":num(strategyValues(c)[k])?pts(w[k]*strategyValues(c)[k]):"—")]),
+      ["Total","",...results.map(r=>r[1])]]);
+  table("strategy-normalized",["Strategy",...names],sk.map(k=>[k,...C.map(c=>pts(strategyValues(c)[k]))]));
+}
+function strategyControls(){
+  $("strategy-weights").replaceChildren();
+  sk.forEach(k=>{
+    const label=el("label",k+" · "+sd.labels[k]);label.className="strategy-weight";
+    const input=el("input");input.type="number";input.min=0;input.max=1000000;input.step="any";input.value=String(Number(sw[k].toFixed(8)));
+    input.oninput=()=>{sw[k]=input.value===""?NaN:Number(input.value);updateStrategy()};
+    const out=el("span");out.id="sw-"+k;label.append(input,out);$("strategy-weights").append(label)
+  });
+  updateStrategy()
+}
+$("strategy-presets").replaceChildren();
+Object.entries(sd.presets).forEach(([name,p])=>{const b=el("button",name.replaceAll("_"," "));b.onclick=()=>{sw=Object.fromEntries(sk.map(k=>[k,p[k]*100]));strategyControls()};$("strategy-presets").append(b," ")});
+strategyControls();
 let weights=[...d.presets.balanced].map(x=>x*100);
 const active=C.map(()=>true);
 function svg(tag,attrs,txt){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;return e}
