@@ -11,7 +11,7 @@ import math
 from pathlib import Path
 import duckdb
 from ingestion.normalize import digest
-from factors.engine import TAGS, feature, components
+from factors.engine import TAGS, PROFILES, feature, components
 
 TABLES = {
     "sessions": "session_date",
@@ -22,8 +22,16 @@ TABLES = {
     "prices": "security_id, session_date, total_return_close",
     "trading_events": "security_id, session_date, kind, settlement_value",
 }
+# Side tables of the audit universe build; used for coverage records when present.
+OPTIONAL_TABLES = {
+    "identity": "security_id, cik, status",
+    "annual_reports": "security_id, available_date",
+    "exclusions": "security_id, start_date, end_date, reason",
+}
 AUDITS=("identity","membership","sectors","fundamentals","prices","terminal_events","prior_exposure")
 BENCHMARKS=("SPY","QQQ")
+# Effective date of a sector label that is not point-in-time (current SIC used as fallback).
+FALLBACK=dt.date(1900,1,1)
 
 def verify_manifest(root):
     root=Path(root).resolve()
@@ -38,7 +46,8 @@ def verify_manifest(root):
         raise ValueError("Missing source or prior exposure audit")
     expected={k+".parquet" for k in TABLES}
     names=[a["path"] for a in m["artifacts"]]
-    if set(names)!=expected or len(names)!=len(expected):
+    optional={k+".parquet" for k in OPTIONAL_TABLES}
+    if not expected<=set(names) or not set(names)<=expected|optional or len(names)!=len(set(names)):
         raise ValueError("Incorrect independent artifact set")
     for a in m["artifacts"]:
         p=root/a["path"]
@@ -65,7 +74,8 @@ class PITData:
         self.halts=set();self.terminal={};self.prior={}
         con=duckdb.connect()
         def rows(table):
-            return con.execute("SELECT "+TABLES[table]+" FROM read_parquet(?)",[str(root/(table+".parquet"))]).fetchall()
+            columns={**TABLES,**OPTIONAL_TABLES}[table]
+            return con.execute("SELECT "+columns+" FROM read_parquet(?)",[str(root/(table+".parquet"))]).fetchall()
         def idcheck(t):
             if t not in self.prior: raise ValueError("Unknown historical security ID: "+str(t))
         try:
@@ -136,6 +146,22 @@ class PITData:
             for t,(d,_) in self.terminal.items():
                 if any(x>d for x in self.P[t]) or any(x[0]>d for x in self.M[t] if x[2]):
                     raise ValueError("Price or new membership after terminal event: "+t)
+            declared={a["path"][:-len(".parquet")] for a in self.manifest["artifacts"]}
+            self.verified_ids=None;self.annual=None;self.excluded=collections.defaultdict(list)
+            if "identity" in declared:
+                self.verified_ids=set()
+                for t,cik,status in rows("identity"):
+                    idcheck(t)
+                    if cik: self.verified_ids.add(t)
+            if "annual_reports" in declared:
+                self.annual={}
+                for t,a in rows("annual_reports"):
+                    idcheck(t);a=date(a)
+                    if t not in self.annual or a<self.annual[t]: self.annual[t]=a
+            if "exclusions" in declared:
+                for t,a,b,reason in rows("exclusions"):
+                    idcheck(t)
+                    self.excluded[t].append((date(a),None if b is None else date(b),reason))
         finally: con.close()
 
     @staticmethod
@@ -149,32 +175,68 @@ class PITData:
         r=self.state(self.M[t],d)
         return bool(r and r[2])
 
-    def signals(self,ids,start,end,min_coverage=.8):
+    def exclusion(self,t,d):
+        return next((r for a,b,r in self.excluded.get(t,()) if a<=d and (b is None or d<b)),None)
+
+    def price_window(self,t,i):
+        """Prices at s, s-21, s-252 and every session s-63..s (the M12 and volatility inputs)."""
+        p=self.P.get(t,{})
+        return i>=252 and all(self.days[j] in p for j in (i-21,i-252)) and all(d in p for d in self.days[i-63:i+1])
+
+    def data_covered(self,t,i):
+        """Protocol coverage of one member-date: verified CIK, price window and a 10-K before s."""
+        if self.verified_ids is None or self.annual is None: return None
+        return t in self.verified_ids and self.price_window(t,i) and t in self.annual and self.annual[t]<self.days[i]
+
+    def features(self,t,i):
+        s=self.days[i]
+        rr={k:[r for r in records if r[0]<s] for k,records in self.F[t].items()}
+        return feature(rr,self.P[t],self.days,i)
+
+    def signal(self,ids,i,profile="v7",min_coverage=None,min_names=5,panel=None):
+        """Signal at the close of session i. Every active member gets a status; nothing is dropped.
+
+        Only information at s is read. A date with fewer than min_names eligible is flagged,
+        not rejected: the strategy keeps cash for the unfilled slots.
+        """
+        s=self.days[i]
+        f={};g5={};g12={};status={};active=[];duplicates=[];covered=[];fallback=0
+        for t in ids:
+            if not self.member(t,s): continue
+            if self.exclusion(t,s):
+                duplicates.append(t);continue
+            active.append(t)
+            if self.data_covered(t,i): covered.append(t)
+            if t in self.terminal and self.terminal[t][0]<=s: status[t]="terminal";continue
+            if self.verified_ids is not None and t not in self.verified_ids: status[t]="unverified_identity";continue
+            if s not in self.P.get(t,{}) or (t,s) in self.halts: status[t]="signal_price_or_halt";continue
+            sec=self.state(self.S.get(t,[]),s)
+            if sec is None: status[t]="historical_sector_missing";continue
+            fallback+=sec[0]==FALLBACK
+            # Preserve research factor formulas, but no filing on signal day is
+            # visible. No execution-day quote or membership is read.
+            f[t]=self.features(t,i) if panel is None else panel[(t,s)]
+            g5[t]=sec[2];g12[t]=sec[3]
+        el,ranks,blocks=components(f,g5,g12,profile)
+        for t in f:
+            status[t]="eligible" if t in el else "missing:"+"+".join(k for k in PROFILES[profile] if k not in f[t])
+        reasons=collections.Counter("incomplete_factors" if v.startswith("missing:") else v
+                                    for v in status.values() if v!="eligible")
+        ratio=len(el)/len(active) if active else 0.
+        coverage={"active":len(active),"eligible":len(el),"ratio":ratio,"excluded":dict(reasons),
+                  "data_covered":len(covered) if self.annual is not None and self.verified_ids is not None else None,
+                  "duplicate_issuer_class":len(duplicates),"sector_fallback":fallback,
+                  "below_min_names":len(el)<min_names,
+                  "below_min_coverage":None if min_coverage is None else ratio<min_coverage}
+        return {"signal_date":s,"features":el,"ranks":ranks,"blocks":blocks,"g5":{t:g5[t] for t in el},
+                "coverage":coverage,"status":status,"covered":covered,"duplicates":duplicates}
+
+    def signals(self,ids,start,end,min_coverage=None,profile="v7",min_names=5,panel=None):
         out={}
         ids=sorted(set(ids))
         if not ids or not set(ids)<=set(self.prior): raise ValueError("Invalid cohort")
         for i,d in enumerate(self.days):
             if i==0 or d<start or d>end or self.days[i-1].month==d.month: continue
-            s=self.days[i-1]
-            active=[t for t in ids if self.member(t,s)]
-            f={};g5={};g12={};reasons=collections.Counter()
-            for t in active:
-                if t in self.terminal and self.terminal[t][0]<=s:
-                    reasons["terminal"]=reasons["terminal"]+1;continue
-                if s not in self.P[t] or (t,s) in self.halts:
-                    reasons["signal_price_or_halt"]+=1;continue
-                sec=self.state(self.S[t],s)
-                if sec is None: reasons["historical_sector_missing"]+=1;continue
-                # Preserve research factor formulas, but no filing on signal
-                # day is visible. No execution-day quote/membership is read.
-                rr={k:[r for r in records if r[0]<s] for k,records in self.F[t].items()}
-                f[t]=feature(rr,self.P[t],self.days,i-1);g5[t]=sec[2];g12[t]=sec[3]
-            el,ranks,blocks=components(f,g5,g12)
-            reasons["incomplete_factors"]+=len(f)-len(el)
-            coverage=len(el)/len(active) if active else 0.
-            if coverage<min_coverage or len(el)<5:
-                raise ValueError(f"Insufficient eligible coverage on {d}: {len(el)}/{len(active)}; {dict(reasons)}")
-            out[d]={"signal_date":s,"features":el,"ranks":ranks,"blocks":blocks,
-                    "g5":{t:g5[t] for t in el},"coverage":{"active":len(active),"eligible":len(el),"ratio":coverage,"excluded":dict(reasons)}}
+            out[d]=self.signal(ids,i-1,profile,min_coverage,min_names,panel)
         if not out: raise ValueError("No monthly signals for fold")
         return out
