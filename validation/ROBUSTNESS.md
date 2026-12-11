@@ -1,5 +1,9 @@
 # Robustness experiment engine
 
+The audit's Phase 9 (all strategies, legacy and corrected engines, dataset v3) is a separate command,
+`python -m validation.robustness_audit`; see `research/independent-audit/ROBUSTNESS.md`. This document
+describes the smaller legacy command used by the research API.
+
 This is a fixed exploratory experiment suite on the same legacy common34 parity model. It is not a corrected execution engine or an independent holdout. The CLI requires a complete, validated core snapshot. It never uses reported checkpoints as simulated results.
 
 ```sh

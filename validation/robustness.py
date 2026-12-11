@@ -49,7 +49,7 @@ def daily_log(result):
         out.append(math.log(v/prev)); prev=v
     return out
 
-def paired_bootstrap(candidate,benchmark,trials,block,seed):
+def paired_bootstrap(candidate,benchmark,trials,block,seed,difference=False):
     """Circular moving-block resampling of paired daily log excess returns.
 
     Preserves contemporaneous pairing and within-block dependence. Conditional
@@ -65,13 +65,28 @@ def paired_bootstrap(candidate,benchmark,trials,block,seed):
     for v in extended: prefix.append(prefix[-1]+v)
     sums=[prefix[i+block]-prefix[i] for i in range(n)]
     whole,tail=divmod(n,block)
-    rng=random.Random(seed); out=[]
+    rng=random.Random(seed); out=[]; picks=[]
     for _ in range(trials):
-        total=sum(sums[rng.randrange(n)] for _ in range(whole))
+        starts=[rng.randrange(n) for _ in range(whole)]
+        total=sum(sums[i] for i in starts)
         if tail:
             i=rng.randrange(n); total+=prefix[i+tail]-prefix[i]
+            starts.append(i)
         out.append(100*math.expm1(total*252/n))
-    return dict(block_sessions=block,seed=seed,
+        if difference: picks.append(starts)
+    extra={}
+    if difference:
+        # Same resamples, as a difference of the two compound annual growth rates (percentage points).
+        years=(candidate["nav"][-1]["date"]-candidate["nav"][0]["date"]).days/365.25
+        mine=[0.]; other=[0.]
+        for u,v in zip(a+a,b+b):
+            mine.append(mine[-1]+u); other.append(other[-1]+v)
+        lengths=[block]*whole+([tail] if tail else [])
+        gaps=[100*(math.exp(sum(mine[i+k]-mine[i] for i,k in zip(row,lengths))/years)
+                   -math.exp(sum(other[i+k]-other[i] for i,k in zip(row,lengths))/years)) for row in picks]
+        extra=dict(observed_cagr_difference_pp=100*(math.exp(sum(a)/years)-math.exp(sum(b)/years)),
+                   cagr_difference_pp=distribution(gaps))
+    return dict(block_sessions=block,seed=seed,**extra,
                 observed_annualized_geometric_relative_pct=100*math.expm1(sum(x)*252/n),
                 interval=distribution(out),fraction_positive=sum(v>0 for v in out)/trials,
                 interpretation="Descriptive paired path bootstrap, not a p-value or multiple-testing-adjusted inference.")

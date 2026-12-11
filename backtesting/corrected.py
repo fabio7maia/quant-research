@@ -26,7 +26,8 @@ def rebalance(cash,current,weights,fee):
     if remaining<-1e-7*max(1,E): raise ArithmeticError("Negative cash")
     return target,max(0.,remaining),trade,cost
 
-def simulate(data,signals,start,end,spec,fee=.001,initial=10000.,phase=0):
+def simulate(data,signals,start,end,spec,fee=.001,initial=10000.,phase=0,planner=None):
+    """planner replaces strategies.ranking.plan (same arguments as backtesting.engine.simulate)."""
     mode,allocation,n,freq=spec
     dates=[d for d in data.days if start<=d<=end]
     if len(dates)<2: raise ValueError("Insufficient fold sessions")
@@ -60,7 +61,8 @@ def simulate(data,signals,start,end,spec,fee=.001,initial=10000.,phase=0):
                 flow+=v;fees+=c;forced+=1
         if d in signals and (((d.month-1)%freq==phase) or not initialized) and (mode not in ("SPY","QQQ") or not initialized):
             initialized=True;s=signals[d]
-            planned=plan(s,mode,allocation,n,holdings,s["g5"])
+            planned=(plan(s,mode,allocation,n,holdings,s["g5"]) if planner is None
+                     else planner(d,s,mode,allocation,n,holdings,s["g5"]))
             locked={t:q for t,q in holdings.items() if (t,d) in data.halts}
             w={}
             for t,v in planned.items():
