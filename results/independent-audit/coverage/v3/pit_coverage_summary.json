@@ -1,0 +1,246 @@
+{
+  "definition": "covered = verified CIK, price window and a 10-K available before the signal date",
+  "threshold": 0.75,
+  "replication_window_R": {
+    "member_dates": 77994,
+    "covered": 77112,
+    "covered_share": 0.9887,
+    "eligible_v7": 47683,
+    "eligible_v7_share": 0.6114,
+    "eligible_v6": 47683,
+    "eligible_v6_share": 0.6114
+  },
+  "meets_threshold_on_R": true,
+  "all_signals": {
+    "member_dates": 83994,
+    "covered": 83083,
+    "covered_share": 0.9892,
+    "eligible_v7": 51676,
+    "eligible_v7_share": 0.6152,
+    "eligible_v6": 51676,
+    "eligible_v6_share": 0.6152
+  },
+  "by_year": {
+    "2013": {
+      "member_dates": 5999,
+      "covered": 5846,
+      "covered_share": 0.9745,
+      "eligible_v7": 3164,
+      "eligible_v7_share": 0.5274,
+      "eligible_v6": 3164,
+      "eligible_v6_share": 0.5274
+    },
+    "2014": {
+      "member_dates": 6000,
+      "covered": 5879,
+      "covered_share": 0.9798,
+      "eligible_v7": 3248,
+      "eligible_v7_share": 0.5413,
+      "eligible_v6": 3248,
+      "eligible_v6_share": 0.5413
+    },
+    "2015": {
+      "member_dates": 5999,
+      "covered": 5878,
+      "covered_share": 0.9798,
+      "eligible_v7": 3342,
+      "eligible_v7_share": 0.5571,
+      "eligible_v6": 3342,
+      "eligible_v6_share": 0.5571
+    },
+    "2016": {
+      "member_dates": 5999,
+      "covered": 5880,
+      "covered_share": 0.9802,
+      "eligible_v7": 3367,
+      "eligible_v7_share": 0.5613,
+      "eligible_v6": 3367,
+      "eligible_v6_share": 0.5613
+    },
+    "2017": {
+      "member_dates": 5999,
+      "covered": 5923,
+      "covered_share": 0.9873,
+      "eligible_v7": 3354,
+      "eligible_v7_share": 0.5591,
+      "eligible_v6": 3354,
+      "eligible_v6_share": 0.5591
+    },
+    "2018": {
+      "member_dates": 5999,
+      "covered": 5956,
+      "covered_share": 0.9928,
+      "eligible_v7": 3466,
+      "eligible_v7_share": 0.5778,
+      "eligible_v6": 3466,
+      "eligible_v6_share": 0.5778
+    },
+    "2019": {
+      "member_dates": 6000,
+      "covered": 5948,
+      "covered_share": 0.9913,
+      "eligible_v7": 3742,
+      "eligible_v7_share": 0.6237,
+      "eligible_v6": 3742,
+      "eligible_v6_share": 0.6237
+    },
+    "2020": {
+      "member_dates": 6000,
+      "covered": 5950,
+      "covered_share": 0.9917,
+      "eligible_v7": 3875,
+      "eligible_v7_share": 0.6458,
+      "eligible_v6": 3875,
+      "eligible_v6_share": 0.6458
+    },
+    "2021": {
+      "member_dates": 6000,
+      "covered": 5973,
+      "covered_share": 0.9955,
+      "eligible_v7": 4001,
+      "eligible_v7_share": 0.6668,
+      "eligible_v6": 4001,
+      "eligible_v6_share": 0.6668
+    },
+    "2022": {
+      "member_dates": 6000,
+      "covered": 5958,
+      "covered_share": 0.993,
+      "eligible_v7": 4008,
+      "eligible_v7_share": 0.668,
+      "eligible_v6": 4008,
+      "eligible_v6_share": 0.668
+    },
+    "2023": {
+      "member_dates": 6000,
+      "covered": 5974,
+      "covered_share": 0.9957,
+      "eligible_v7": 4024,
+      "eligible_v7_share": 0.6707,
+      "eligible_v6": 4024,
+      "eligible_v6_share": 0.6707
+    },
+    "2024": {
+      "member_dates": 6000,
+      "covered": 5962,
+      "covered_share": 0.9937,
+      "eligible_v7": 4031,
+      "eligible_v7_share": 0.6718,
+      "eligible_v6": 4031,
+      "eligible_v6_share": 0.6718
+    },
+    "2025": {
+      "member_dates": 5999,
+      "covered": 5985,
+      "covered_share": 0.9977,
+      "eligible_v7": 4061,
+      "eligible_v7_share": 0.6769,
+      "eligible_v6": 4061,
+      "eligible_v6_share": 0.6769
+    },
+    "2026": {
+      "member_dates": 6000,
+      "covered": 5971,
+      "covered_share": 0.9952,
+      "eligible_v7": 3993,
+      "eligible_v7_share": 0.6655,
+      "eligible_v6": 3993,
+      "eligible_v6_share": 0.6655
+    }
+  },
+  "by_exposure_on_R": {
+    "U_UNSEEN": {
+      "member_dates": 50748,
+      "covered": 50067,
+      "covered_share": 0.9866,
+      "eligible_v7": 31776,
+      "eligible_v7_share": 0.6262,
+      "eligible_v6": 31776,
+      "eligible_v6_share": 0.6262
+    },
+    "U_SEEN": {
+      "member_dates": 27246,
+      "covered": 27045,
+      "covered_share": 0.9926,
+      "eligible_v7": 15907,
+      "eligible_v7_share": 0.5838,
+      "eligible_v6": 15907,
+      "eligible_v6_share": 0.5838
+    }
+  },
+  "uncovered_member_dates_by_first_reason": {
+    "no_verified_cik": 195,
+    "no_prior_10k": 531,
+    "no_price_window": 185
+  },
+  "signal_dates": 168,
+  "dates_below_five_eligible": 0,
+  "eligible_v7_per_date": {
+    "min": 251,
+    "max": 341,
+    "mean": 307.6
+  },
+  "sector_fallback_member_dates": 321,
+  "duplicate_class_member_dates": 591,
+  "names": {
+    "labels": 781,
+    "with_member_dates": 767,
+    "never_covered": 13,
+    "never_eligible_v7": 214,
+    "always_covered": 704
+  },
+  "inputs": {
+    "pit_snapshot": "sp500pit-v2",
+    "pit_manifest_sha256": "ab2e2634ba10e178e1b3c869121f74f69df0b818779fdd9db8b523a5810b21ae",
+    "panel_sha256": "5406fd546e4d7a7a6907fce763e73415a9cee470709a0c3e93a846d082b5de10",
+    "build": {
+      "commit": "3f27281a59553346fad29a9e3b1671208d2889e5",
+      "non_reproducible": false,
+      "protocol_sha256": "d7f550bac6415ad9c2fb4122f973e12c2bdec0f19e22fafb634206b66acb01b1",
+      "duckdb_version": "1.4.3",
+      "inputs": {
+        "results/independent-audit/coverage/v3/security_master.csv": "41260ceea17f748090cedc562cc70379d4840b9a29fe2478fb4badced7da732f",
+        "data/normalized/sp500-v1/manifest.json": "517494f0516301ed39257a83a2d8cd5f3d97f49f3b01104539ee8f532568130d",
+        "data/normalized/sec-universe-v1-r13/manifest.json": "7cbcc99706a2b5b6e5c4e79735f61104c0abe90ac9b9ca2cd7413dcfdf146397",
+        "data/raw/core34-v2/manifest.json": "0ae2f1609411a77d40180042c160177ef48bbac3b9b4c29fefe073fc7f9ea876",
+        "data/derived/security-master-v2/acceptance.parquet": "ed99f070df858adc380db259b567c812c1e7d93db447706b4158d83a996aff21",
+        "data/derived/security-master-v2/sector_events.parquet": "d5752aadeb7542f900ef78175041f0b37d64fe892b8a9bb4e0177508cfd0b42d",
+        "data/derived/security-master-v2/fsds_sub.parquet": "7bf3d05d9d0131a7716ee06a5736adf37d536693fa652bf943dec23aa8897fe8",
+        "data/derived/security-master-v2/successor_links.parquet": "6c3fbb2352491dfa24fda856240b463f799f274870d90ee29d08fffebe301449"
+      }
+    },
+    "report_commit": "3f27281a59553346fad29a9e3b1671208d2889e5"
+  },
+  "panel_equals_direct_computation": true,
+  "operating_cash_flow": "primary tag, else continuing operations",
+  "dataset": {
+    "rows": {
+      "securities": 781,
+      "membership_events": 1083,
+      "sector_events": 45214,
+      "fundamental_facts": 1124326,
+      "trading_events": 8631,
+      "identity": 781,
+      "annual_reports": 764,
+      "exclusions": 7
+    },
+    "sessions": 4512,
+    "price_rows": 2977455,
+    "halt_kinds": {
+      "exit_gap": 23,
+      "no_trade_day": 1,
+      "unpriced_session": 8481
+    },
+    "facts": {
+      "dropped_wrong_instant_or_duration": 4,
+      "outside_successor_window": 715,
+      "same_day_conflicting_values": 38
+    },
+    "facts_without_acceptance_time": 29,
+    "notes": {},
+    "settlements": {
+      "series_end": 124,
+      "exit_gap": 2
+    }
+  }
+}
