@@ -159,6 +159,7 @@ def main():
     p.add_argument("--dataset",required=True)
     p.add_argument("--market-only",action="store_true")
     p.add_argument("--comparison",type=Path,help="parity report; variants run for strategies not reproduced exactly")
+    p.add_argument("--all-variants",action="store_true",help="sensitivity of every strategy, including reproduced ones")
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args()
     if Path(a.dataset).name!=a.dataset or a.dataset in (".","..") or (not a.market_only and not a.comparison):
@@ -172,7 +173,7 @@ def main():
         data=Data(Path("data/raw")/a.dataset,Path("data/normalized")/a.dataset,Path("data/validation")/(a.dataset+".json"))
         comparison=json.loads(a.comparison.read_text())
         outside=[k for k in SUPPORTED if comparison["strategies"].get(k,{}).get("status")!="reproduced"]
-        variants,features=variant_table(data,outside)
+        variants,features=variant_table(data,SUPPORTED if a.all_variants else outside)
         signals=data.rank(features,"v7")
         all_signals=data.signals(CHECKED[0],CHECKED[1])
         prices={t:data.P[t] for t in COHORT+["SPY","QQQ"]}
@@ -186,6 +187,7 @@ def main():
             result=run(data,data.rank(features,ELIGIBILITY.get(k,"v7")),k,*R)
             holdings[k]=sorted({t for x in result["decisions"] if x["date"]==first for t in x["weights"]})
         report=dict(status="legacy_diagnostics",dataset=data.provenance,comparison_sha256=digest(a.comparison),
+                    outside_tolerance=outside,
                     structural=structural(facts),first_signal=dict(date=str(first),holdings=holdings),
                     tag_mixing=tag_mixing(data),timelines=timelines(data,data.features(CHECKED[0],CHECKED[1])),variants=variants)
     a.out.parent.mkdir(parents=True,exist_ok=True)

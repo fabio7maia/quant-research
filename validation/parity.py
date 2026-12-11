@@ -156,16 +156,30 @@ def load_results(run):
     return {(r["spec"] if isinstance(r["spec"],str) else tuple(r["spec"]),r["profile"],r["fee"],r["phase"],r["window"]):r
             for r in run["results"]}
 
+WINDOW_METRICS=("final_nav","cagr_pct","total_return_pct","max_drawdown_pct","sharpe","annual_turnover","total_fees",
+                "mean_positions","forced_exits","missing_position_days","sessions")
+
+def window_table(results):
+    """Every legacy strategy on every protocol window at the base fee, including those with no checkpoint."""
+    out={}
+    for k in LEGACY_IDS:
+        spec=SPECS.get(k,k)
+        for (s,profile,fee,phase,window),r in results.items():
+            if s==spec and profile==ELIGIBILITY.get(k,"v7") and fee==BASE_FEE and phase==0:
+                out.setdefault(k,{})[window]={m:r["metrics"][m] for m in WINDOW_METRICS}
+    return out
+
 def protocol_report(run_path,checkpoints=CHECKPOINTS):
     run=json.loads(Path(run_path).read_text())
     with Path(checkpoints).open(newline="",encoding="utf-8") as f: refs=list(csv.DictReader(f))
-    rows=compare_rows(refs,load_results(run))
+    results=load_results(run)
+    rows=compare_rows(refs,results)
     counts={}
     for r in rows: counts[r["status"]]=counts.get(r["status"],0)+1
     return dict(status="legacy_parity_comparison",run_id=run["run_id"],run_sha256=digest(Path(run_path)),
                 engine=run["engine"],commit=run["commit"],non_reproducible=run["non_reproducible"],
                 protocol_sha256=run["protocol_sha256"],reference_sha256=digest(Path(checkpoints)),datasets=run["datasets"],
-                tolerances=TOL,coverage=run["coverage"],strategies=legacy_status(rows,run["coverage"]),row_counts=counts,rows=rows,
+                tolerances=TOL,coverage=run["coverage"],windows=run["windows"],window_results=window_table(results),strategies=legacy_status(rows,run["coverage"]),row_counts=counts,rows=rows,
                 note="Data is reconstructed, not the lost original. Tolerance agreement is not independent validation.")
 
 def main():

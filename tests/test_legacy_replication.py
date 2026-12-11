@@ -7,7 +7,7 @@ from factors.engine import KEYS, asof, annual, components, ordinal_ranks
 from backtesting.run import protocol_keys, require_clean
 from strategies.ranking import ELIGIBILITY, SPECS
 from validation.legacy_diagnostics import structural
-from validation.parity import CHECKPOINTS, compare_rows, data_rule, judge, legacy_status, resolve
+from validation.parity import CHECKPOINTS, compare_rows, data_rule, judge, legacy_status, resolve, window_table, WINDOW_METRICS
 
 COMPLETE = {"mean_eligible_v7": 21.75, "cohort_without_fundamentals": [], "cohort_without_prices": []}
 
@@ -99,6 +99,14 @@ class LegacyReplicationTests(unittest.TestCase):
         self.assertEqual(out["ff5_count Cnsmr"], "pass")
         self.assertEqual(out["ff5_count Other"], "fail")
         self.assertEqual(out["yahoo_sessions"], "not_computed")
+
+    def test_window_table_uses_base_fee_and_the_strategy_profile(self):
+        result = lambda x: {"metrics": dict.fromkeys(WINDOW_METRICS, x)}
+        results = {(SPECS["S08"], "v6", .001, 0, "R"): result(1), (SPECS["S08"], "v7", .001, 0, "R"): result(2),
+                   (SPECS["S08"], "v6", 0., 0, "C"): result(3), ("S04", "v7", .001, 0, "Y26C"): result(4)}
+        table = window_table(results)
+        self.assertEqual((list(table["S08"]), table["S08"]["R"]["cagr_pct"]), (["R"], 1))
+        self.assertEqual(table["S04"]["Y26C"]["cagr_pct"], 4)
 
     def test_specs_used_by_parity(self):
         self.assertEqual(SPECS["S01"], ("CFOGrowth", "PO5", 5, 6))
