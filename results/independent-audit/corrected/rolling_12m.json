@@ -1,0 +1,183 @@
+{
+ "run_id": "corrected-v3",
+ "run_sha256": "efe306c8ef5d9bae9a5412ccce0f60a1e236073ef963bed697f8d087e0b89482",
+ "window": "R",
+ "sessions": 252,
+ "benchmark": "SPY",
+ "artifacts": {
+  "corrected__U_PIT__SPY__R/nav.json.gz": "ac3075e60f1f63f7e5c3a5f60aa9878d1293c93db8c78ee5044627e9bf1c1730",
+  "corrected__U34__S01__R/nav.json.gz": "a892ea003d67a25f56d7e173a9689a848adaa6c0973db661ebc57675dd2bb512",
+  "corrected__U34__S02__R/nav.json.gz": "e779e4f3fc5613c9b85be96b257c0183daafbe1f2cd16a33315d84d0789aa9af",
+  "corrected__U34__S03__R/nav.json.gz": "09ad00cac14fd70a3c3925a35ca38e35c8d8405a2eff1841a5f6124c6e1cfe8b",
+  "corrected__U34__S04__R/nav.json.gz": "e1aeef2db8c367b19c77101cbeeac918bde45bb04901f9a3640f47d869601207",
+  "corrected__U34__S05__R/nav.json.gz": "57f612160cd2688e325fb628e2929ad2479f27fced398877f84afdb5281bdfb0",
+  "corrected__U34__S06__R/nav.json.gz": "4c49fc75f97dd5eec02f7a40d2cd97328bbbafc047862e810fdb5d91539d6136",
+  "corrected__U34__S07__R/nav.json.gz": "aef7d4f25424247de37da5ecaca026aae5ba262ccaff18d9ac820c438f560399",
+  "corrected__U34__S08__R/nav.json.gz": "cbdf2c6bf9eaea8f9eedc02b8e5e3ccd1bf4d499be3b12280e8757e01c60a586",
+  "corrected__U34__S09__R/nav.json.gz": "de3d368edd37dda0e264958305d1a71ad8d63d9e13a12e85fd1f4bf9b53f37be",
+  "corrected__U34__S10__R/nav.json.gz": "12312b43c4b20157eebe55561ebdb4dd572ed33750506f3bfdad05fb37029722",
+  "corrected__U34__S11__R/nav.json.gz": "9feedc28af943e3018f6fd9576afcd59acf84c4429f1d888faaf34f1f7ab3748",
+  "corrected__U_PIT__S01__R/nav.json.gz": "061a40f23e5e953322680594294731dfb0ba2d480751a290dda0ad2562033ee7",
+  "corrected__U_PIT__S02__R/nav.json.gz": "6f7238d91d39a3781add6ae19950b96a6918a83d81a0acd6792121fefa95bb83",
+  "corrected__U_PIT__S03__R/nav.json.gz": "cc522d9106ffd15eaaa678cce1c2b6cef946646fd3b02b3f266a948ecc446353",
+  "corrected__U_PIT__S04__R/nav.json.gz": "66186262d022d820b9d91d7c65da7bbf092d1e3686c1ea4e398bf96661253822",
+  "corrected__U_PIT__S05__R/nav.json.gz": "78434f575f47543a1eb7d1db9c89acc04a7f1bb8e3e1c8664f57f591f8fd2336",
+  "corrected__U_PIT__S06__R/nav.json.gz": "78fe91193b71cadcf0689a25569b78911caea7fee436217b3a63afc87e4cb5ae",
+  "corrected__U_PIT__S07__R/nav.json.gz": "a9de12b58bcf40cbc4b7ba434aab4233403a8c2e0ade7534bc2973afd9d9b7ff",
+  "corrected__U_PIT__S08__R/nav.json.gz": "d651b4399fba266069555c778ce63314cacde92c641ed51e34260dbced4b5ba6",
+  "corrected__U_PIT__S09__R/nav.json.gz": "a97a1b8e54a8f84920e17e0c94220867d0e60c979b461f2a11da27f1a52425fe",
+  "corrected__U_PIT__S10__R/nav.json.gz": "8da5020e26b60585adcf539d2fe2e19c559cdbbc23c44b26398ea8df2b39af53",
+  "corrected__U_PIT__S11__R/nav.json.gz": "fc248ac34c973a5c24096710f9656fba1aa8258d5176179d2c75b2ac0737601b",
+  "corrected__U_UNSEEN__S01__R/nav.json.gz": "fb049b639f534f4fb6659b21cff81a61877294c61131758a33a87bbe14ab6452",
+  "corrected__U_UNSEEN__S02__R/nav.json.gz": "bd6a781d1818168b04223e6829efee2cc809c588a6714fee6e3212650b0b6fed",
+  "corrected__U_UNSEEN__S03__R/nav.json.gz": "f844d2075aa46a0332475a7149457187346ec0f1ccd98ca80ae2987381ca1977",
+  "corrected__U_UNSEEN__S04__R/nav.json.gz": "b4d09959ea518a7af6d83783ec7dae8b14cbcc688807e711457eb82f457d197d",
+  "corrected__U_UNSEEN__S05__R/nav.json.gz": "03ac911dbd4c4bb480fcbc95b955cfeca09592d3ee7103fe58b9cc8ae789a8c2",
+  "corrected__U_UNSEEN__S06__R/nav.json.gz": "bc3ff68840bdd7442f055cbf89189d10bf4fb7042a3e4150cd280bd203a7416f",
+  "corrected__U_UNSEEN__S07__R/nav.json.gz": "486b6f7002670f29e5b9527dee1f5d33979bf5ce9f7132138e00b4478fbba037",
+  "corrected__U_UNSEEN__S08__R/nav.json.gz": "00e8acba63572112a1536d46f10ca40a835025e8c2455a3022cc5ae4e531829b",
+  "corrected__U_UNSEEN__S09__R/nav.json.gz": "2e3e5e1467655a27d5c0e2c7d7c8cc4ad05074bdb0c6110d7e5683f0206b8d79",
+  "corrected__U_UNSEEN__S10__R/nav.json.gz": "5f2e96d7a12d697a8e33aeef3d5582579ef68619926a40d79a52a68043045220",
+  "corrected__U_UNSEEN__S11__R/nav.json.gz": "dc54d96c16772810732fd1957e6d5f2e9877fbd10aad3be48cf674808ea63150"
+ },
+ "universes": {
+  "U34": {
+   "S01": {
+    "worst_excess_pp": -21.150916,
+    "ending": "2024-01-26"
+   },
+   "S02": {
+    "worst_excess_pp": -21.077599,
+    "ending": "2023-06-13"
+   },
+   "S03": {
+    "worst_excess_pp": -26.715357,
+    "ending": "2024-01-26"
+   },
+   "S04": {
+    "worst_excess_pp": -18.625263,
+    "ending": "2017-02-28"
+   },
+   "S05": {
+    "worst_excess_pp": -22.971811,
+    "ending": "2017-05-09"
+   },
+   "S06": {
+    "worst_excess_pp": -26.33665,
+    "ending": "2024-01-22"
+   },
+   "S07": {
+    "worst_excess_pp": -20.562824,
+    "ending": "2018-07-05"
+   },
+   "S08": {
+    "worst_excess_pp": -27.018242,
+    "ending": "2020-03-17"
+   },
+   "S09": {
+    "worst_excess_pp": -22.243502,
+    "ending": "2024-02-07"
+   },
+   "S10": {
+    "worst_excess_pp": -29.750489,
+    "ending": "2017-01-06"
+   },
+   "S11": {
+    "worst_excess_pp": -18.556359,
+    "ending": "2014-05-21"
+   }
+  },
+  "U_PIT": {
+   "S01": {
+    "worst_excess_pp": -45.15299,
+    "ending": "2023-11-06"
+   },
+   "S02": {
+    "worst_excess_pp": -36.458771,
+    "ending": "2023-10-16"
+   },
+   "S03": {
+    "worst_excess_pp": -52.273361,
+    "ending": "2023-11-06"
+   },
+   "S04": {
+    "worst_excess_pp": -35.695575,
+    "ending": "2023-11-06"
+   },
+   "S05": {
+    "worst_excess_pp": -32.137683,
+    "ending": "2023-11-06"
+   },
+   "S06": {
+    "worst_excess_pp": -37.127757,
+    "ending": "2023-10-13"
+   },
+   "S07": {
+    "worst_excess_pp": -34.505648,
+    "ending": "2023-12-18"
+   },
+   "S08": {
+    "worst_excess_pp": -39.912684,
+    "ending": "2023-09-18"
+   },
+   "S09": {
+    "worst_excess_pp": -24.430758,
+    "ending": "2024-02-06"
+   },
+   "S10": {
+    "worst_excess_pp": -47.054693,
+    "ending": "2023-11-06"
+   },
+   "S11": {
+    "worst_excess_pp": -39.756476,
+    "ending": "2023-11-06"
+   }
+  },
+  "U_UNSEEN": {
+   "S01": {
+    "worst_excess_pp": -40.077357,
+    "ending": "2019-09-27"
+   },
+   "S02": {
+    "worst_excess_pp": -32.819869,
+    "ending": "2021-07-08"
+   },
+   "S03": {
+    "worst_excess_pp": -48.242568,
+    "ending": "2023-11-06"
+   },
+   "S04": {
+    "worst_excess_pp": -33.630794,
+    "ending": "2023-11-06"
+   },
+   "S05": {
+    "worst_excess_pp": -43.566403,
+    "ending": "2021-05-17"
+   },
+   "S06": {
+    "worst_excess_pp": -50.431436,
+    "ending": "2021-05-17"
+   },
+   "S07": {
+    "worst_excess_pp": -31.858601,
+    "ending": "2025-10-29"
+   },
+   "S08": {
+    "worst_excess_pp": -37.983973,
+    "ending": "2023-10-13"
+   },
+   "S09": {
+    "worst_excess_pp": -29.006341,
+    "ending": "2024-02-05"
+   },
+   "S10": {
+    "worst_excess_pp": -49.435902,
+    "ending": "2021-05-17"
+   },
+   "S11": {
+    "worst_excess_pp": -45.585546,
+    "ending": "2024-04-12"
+   }
+  }
+ }
+}
