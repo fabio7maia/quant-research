@@ -1,0 +1,209 @@
+{
+  "by_factor": {
+    "all": {
+      "periods": 454106,
+      "reported_more_than_once": 323416,
+      "revised": 35753,
+      "revised_share": 0.07873271879252862,
+      "revised_share_of_repeated": 0.11054802483488757,
+      "median_relative_change": 0.012107020760875588,
+      "share_above_5pct": 0.3012493697125889,
+      "revised_with_an_amendment_form": 1309,
+      "revised_from_zero": 55
+    },
+    "asset": {
+      "periods": 42541,
+      "reported_more_than_once": 14357,
+      "revised": 2403,
+      "revised_share": 0.05648668343480407,
+      "revised_share_of_repeated": 0.16737479974925124,
+      "median_relative_change": 0.0020080773010785454,
+      "share_above_5pct": 0.045871559633027525,
+      "revised_with_an_amendment_form": 141,
+      "revised_from_zero": 5
+    },
+    "cash": {
+      "periods": 63544,
+      "reported_more_than_once": 45262,
+      "revised": 2851,
+      "revised_share": 0.04486654916278484,
+      "revised_share_of_repeated": 0.06298882064424904,
+      "median_relative_change": 0.004652362229934344,
+      "share_above_5pct": 0.330752990851513,
+      "revised_with_an_amendment_form": 68,
+      "revised_from_zero": 9
+    },
+    "cfo": {
+      "periods": 42146,
+      "reported_more_than_once": 33697,
+      "revised": 3744,
+      "revised_share": 0.08883405305367058,
+      "revised_share_of_repeated": 0.11110781375196604,
+      "median_relative_change": 0.01218739772216218,
+      "share_above_5pct": 0.25662295959325665,
+      "revised_with_an_amendment_form": 79,
+      "revised_from_zero": 7
+    },
+    "cl": {
+      "periods": 35482,
+      "reported_more_than_once": 10806,
+      "revised": 1164,
+      "revised_share": 0.0328053661011217,
+      "revised_share_of_repeated": 0.10771793448084398,
+      "median_relative_change": 0.00482577523168139,
+      "share_above_5pct": 0.13373597929249353,
+      "revised_with_an_amendment_form": 82,
+      "revised_from_zero": 5
+    },
+    "ni": {
+      "periods": 136322,
+      "reported_more_than_once": 111020,
+      "revised": 9298,
+      "revised_share": 0.06820615894719854,
+      "revised_share_of_repeated": 0.08375067555395424,
+      "median_relative_change": 0.009233910259384715,
+      "share_above_5pct": 0.267686012705933,
+      "revised_with_an_amendment_form": 458,
+      "revised_from_zero": 11
+    },
+    "op": {
+      "periods": 56261,
+      "reported_more_than_once": 47851,
+      "revised": 7973,
+      "revised_share": 0.14171450916265263,
+      "revised_share_of_repeated": 0.16662138722283756,
+      "median_relative_change": 0.025755391716416005,
+      "share_above_5pct": 0.3730856138589003,
+      "revised_with_an_amendment_form": 231,
+      "revised_from_zero": 7
+    },
+    "rev": {
+      "periods": 77810,
+      "reported_more_than_once": 60423,
+      "revised": 8320,
+      "revised_share": 0.10692713018892173,
+      "revised_share_of_repeated": 0.13769591049765817,
+      "median_relative_change": 0.01925179777584142,
+      "share_above_5pct": 0.37694066674690097,
+      "revised_with_an_amendment_form": 250,
+      "revised_from_zero": 11
+    }
+  },
+  "largest_material_examples": [
+    {
+      "cik": "0001156375",
+      "tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "period_start": "",
+      "period_end": "2021-03-31",
+      "first_filed": "2021-05-05",
+      "last_filed": "2022-05-04",
+      "forms": "10-Q",
+      "relative_change": 126.708,
+      "label": "CME"
+    },
+    {
+      "cik": "0001156375",
+      "tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "period_start": "",
+      "period_end": "2021-06-30",
+      "first_filed": "2021-08-05",
+      "last_filed": "2022-08-03",
+      "forms": "10-Q",
+      "relative_change": 126.307,
+      "label": "CME"
+    },
+    {
+      "cik": "0001156375",
+      "tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "period_start": "",
+      "period_end": "2021-09-30",
+      "first_filed": "2021-11-03",
+      "last_filed": "2022-11-02",
+      "forms": "10-Q",
+      "relative_change": 101.698,
+      "label": "CME"
+    },
+    {
+      "cik": "0001418135",
+      "tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "period_start": "",
+      "period_end": "2018-06-30",
+      "first_filed": "2018-08-08",
+      "last_filed": "2019-08-08",
+      "forms": "10-Q",
+      "relative_change": 81.02,
+      "label": "KDP"
+    },
+    {
+      "cik": "0001156375",
+      "tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "period_start": "",
+      "period_end": "2020-12-31",
+      "first_filed": "2021-02-26",
+      "last_filed": "2024-02-28",
+      "forms": "10-K|10-Q",
+      "relative_change": 52.964,
+      "label": "CME"
+    },
+    {
+      "cik": "0001571949",
+      "tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "period_start": "",
+      "period_end": "2021-09-30",
+      "first_filed": "2021-10-28",
+      "last_filed": "2022-11-03",
+      "forms": "10-Q",
+      "relative_change": 51.516,
+      "label": "ICE"
+    },
+    {
+      "cik": "0001571949",
+      "tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "period_start": "",
+      "period_end": "2021-06-30",
+      "first_filed": "2021-07-29",
+      "last_filed": "2022-08-04",
+      "forms": "10-Q",
+      "relative_change": 43.981,
+      "label": "ICE"
+    },
+    {
+      "cik": "0001571949",
+      "tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "period_start": "",
+      "period_end": "2021-03-31",
+      "first_filed": "2021-04-29",
+      "last_filed": "2022-05-05",
+      "forms": "10-Q",
+      "relative_change": 41.313,
+      "label": "ICE"
+    },
+    {
+      "cik": "0001283699",
+      "tag": "NetIncomeLoss",
+      "period_start": "2012-07-01",
+      "period_end": "2012-09-30",
+      "first_filed": "2012-10-30",
+      "last_filed": "2014-02-25",
+      "forms": "10-Q|10-K",
+      "relative_change": 41.147,
+      "label": "TMUS"
+    },
+    {
+      "cik": "0001571949",
+      "tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "period_start": "",
+      "period_end": "2020-12-31",
+      "first_filed": "2021-02-04",
+      "last_filed": "2024-02-08",
+      "forms": "10-K|10-Q",
+      "relative_change": 40.998,
+      "label": "ICE"
+    }
+  ],
+  "inputs": {
+    "report_commit": "5d3431c0887d39bd47adc6ba711adc8b7173a09c",
+    "pit_manifest_sha256": "3203094ac7b84d168517247ff9795203f5247c814364e3ceb85db5fa9e16f6ad",
+    "facts_manifest_sha256": "1fcc320c4c6c5cdca06dab2eb5f8c0d713c9675b0579e81ae8c32d51e3b11a2c"
+  }
+}

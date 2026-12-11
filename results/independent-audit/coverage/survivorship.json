@@ -1,0 +1,109 @@
+{
+  "reproduction": {
+    "sample": 150,
+    "mapped": 110,
+    "with_early_operating_income": 79,
+    "dossier_checkpoints": {
+      "sample": 150,
+      "mapped": 110,
+      "with_early_operating_income": 76,
+      "cohort": 34
+    },
+    "dropped_by_reason": {
+      "no_operating_income_filed_by_2013_01_01": 31,
+      "not_in_current_ticker_table": 40
+    },
+    "first_50_rule": {
+      "selected": 34,
+      "in_both": 34,
+      "only_today": [],
+      "only_dossier": []
+    },
+    "dossier_cohort_hash_positions": {
+      "min": 0,
+      "max": 69,
+      "found": 34
+    }
+  },
+  "equal_weight": {
+    "window": [
+      "2013-01-01",
+      "2025-12-31"
+    ],
+    "fee": 0,
+    "sample_150": {
+      "kept": {
+        "names": 79,
+        "names_without_prices": [],
+        "cagr_pct": 12.73,
+        "total_return_pct": 374.2,
+        "max_drawdown_pct": -39.3,
+        "mean_names_held": 73.3,
+        "forced_exits": 13
+      },
+      "dropped": {
+        "names": 71,
+        "names_without_prices": [],
+        "cagr_pct": 12.54,
+        "total_return_pct": 364.0,
+        "max_drawdown_pct": -44.0,
+        "mean_names_held": 40.5,
+        "forced_exits": 49
+      },
+      "dropped_not_mapped": {
+        "names": 40,
+        "names_without_prices": [],
+        "cagr_pct": 16.81,
+        "total_return_pct": 652.7,
+        "max_drawdown_pct": -41.5,
+        "mean_names_held": 13.4,
+        "forced_exits": 40
+      },
+      "dropped_no_operating_income": {
+        "names": 31,
+        "names_without_prices": [],
+        "cagr_pct": 11.6,
+        "total_return_pct": 316.0,
+        "max_drawdown_pct": -44.9,
+        "mean_names_held": 27.1,
+        "forced_exits": 9
+      },
+      "all": {
+        "names": 150,
+        "names_without_prices": [],
+        "cagr_pct": 12.67,
+        "total_return_pct": 371.1,
+        "max_drawdown_pct": -40.6,
+        "mean_names_held": 113.8,
+        "forced_exits": 62
+      },
+      "kept_minus_dropped_cagr_pp": 0.19
+    },
+    "first_50_mapped": {
+      "kept": {
+        "names": 34,
+        "names_without_prices": [],
+        "cagr_pct": 13.41,
+        "total_return_pct": 412.9,
+        "max_drawdown_pct": -38.1,
+        "mean_names_held": 30.7,
+        "forced_exits": 6
+      },
+      "dropped": {
+        "names": 36,
+        "names_without_prices": [],
+        "cagr_pct": 11.37,
+        "total_return_pct": 305.0,
+        "max_drawdown_pct": -47.0,
+        "mean_names_held": 20.6,
+        "forced_exits": 25
+      },
+      "kept_minus_dropped_cagr_pp": 2.04
+    }
+  },
+  "inputs": {
+    "report_commit": "5d3431c0887d39bd47adc6ba711adc8b7173a09c",
+    "pit_manifest_sha256": "3203094ac7b84d168517247ff9795203f5247c814364e3ceb85db5fa9e16f6ad",
+    "facts_manifest_sha256": "1fcc320c4c6c5cdca06dab2eb5f8c0d713c9675b0579e81ae8c32d51e3b11a2c"
+  }
+}
