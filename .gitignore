@@ -11,6 +11,7 @@ next-env.d.ts
 *.tsbuildinfo
 .turbo
 coverage
+!results/independent-audit/coverage
 .open-next
 .wrangler
 test-results
