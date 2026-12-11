@@ -33,6 +33,17 @@ class EngineTests(unittest.TestCase):
         self.assertAlmostEqual(sum(w.values()),1)
         w=plan(signal,"CFOGrowth","PO6",5,{"A":1,"B":1},groups)
         self.assertEqual(set(w),set("ABGHI"))
+    def test_score_and_volatility_weights(self):
+        # Dossier v7: PO2 max(0.01, score), PO3 1/vol63, PO4 their product, normalised.
+        signal={"blocks":{t:[0]*4 for t in "ABC"},"ranks":{"CFOGrowth":{"A":1.,"B":.5,"C":0.}},
+                "features":{"A":{"vol":.4},"B":{"vol":.2},"C":{"vol":.1}}}
+        for allocation,expected in (("PO2",{"A":1/1.51,"B":.5/1.51,"C":.01/1.51}),
+                                    ("PO3",{"A":2.5/17.5,"B":5/17.5,"C":10/17.5}),
+                                    ("PO4",{"A":2.5/5.1,"B":2.5/5.1,"C":.1/5.1})):
+            w=plan(signal,"CFOGrowth",allocation,3,{},{})
+            for t,v in expected.items(): self.assertAlmostEqual(w[t],v,msg=allocation+t)
+            self.assertAlmostEqual(sum(w.values()),1)
+        self.assertEqual(set(plan(signal,"CFOGrowth","PO2",2,{},{})),{"A","B"})
     def test_buy_hold_cost_and_nav(self):
         dates=[D("2025-01-02"),D("2025-01-03"),D("2025-01-06")]
         data=SimpleNamespace(days=dates,P={"SPY":dict(zip(dates,[100.,110.,90.]))},halts=set(),G5={},member=lambda t,d:True)

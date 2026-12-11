@@ -48,6 +48,13 @@ def plan(signal,mode,allocation,n,held,g5,ranker=ranks):
             if count[g5[t]]<cap:
                 selected.append(t); count[g5[t]]+=1
             if len(selected)==n: break
-    elif allocation=="PO1": selected=order[:n]
+    elif allocation in ("PO1","PO2","PO3","PO4"): selected=order[:n]
     else: raise ValueError("Unsupported allocation")
+    if allocation in ("PO2","PO3","PO4"):
+        # Dossier v7: raw weight max(0.01, score), 1/vol63 or their product, normalised over the
+        # selected names.
+        raw={t:(max(.01,s[t]) if allocation!="PO3" else 1.)/(signal["features"][t]["vol"] if allocation!="PO2" else 1.)
+             for t in selected}
+        total=sum(raw.values())
+        return {t:v/total for t,v in raw.items()}
     return {t:1/n for t in selected}

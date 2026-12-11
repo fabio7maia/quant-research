@@ -15,6 +15,7 @@ from strategies.ranking import ELIGIBILITY, SPECS
 CHECKPOINTS=Path("results/independent-audit/frozen/checkpoints-v1.csv")
 BASE_FEE=.001
 ENSEMBLES=("S04","S11")
+ALLOCATIONS=("PO1","PO2","PO3","PO4","PO5","PO6")
 LEGACY_IDS=("S01","S02","S03","S04","S05","S06","S07","S08","S10","S11","EqualWeight","SPY","QQQ")
 # Dossier labels that denote a computable configuration (selector, allocation, positions, months).
 ALIASES={"CFO Growth PO1 5/3M":("CFOGrowth","PO1",5,3),"E2 Consensus 6M":("Consensus","PO1",5,6),
@@ -65,7 +66,7 @@ def resolve(row):
     elif v6 and v6.group(1) in FACTORS:
         spec=(v6.group(1),"PO1",10 if v6.group(2) else 5,3)
     elif cfg:
-        if cfg.group(2) not in ("PO1","PO5","PO6"): return [],"allocation "+cfg.group(2)+" is implemented in Phase 10 (F13)"
+        if cfg.group(2) not in ALLOCATIONS: return [],"unknown allocation "+cfg.group(2)
         spec=(cfg.group(1),cfg.group(2),int(cfg.group(3)),int(cfg.group(4)))
     else: return [],"not one of S01-S11 or the controls; not implemented"
     profile=profile or "v7"
