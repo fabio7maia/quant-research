@@ -405,3 +405,36 @@ the input's tags filed in the previous 400 days; then how many of those have ano
 
 The operating cash flow fallback is not always exact: of 4,202 (registrant, period) pairs with only
 the continuing-operations tag, 900 also report a nonzero discontinued operating cash flow.
+
+## 6. Dataset v3: the missing predecessor documents (protocol v3 unchanged)
+
+The user downloaded the missing predecessor documents (no SEC request by an agent): `sec-submissions-v2`
+(17 new documents, 9 predecessor CIKs) and `sec-universe-v2` (11 new company facts), checksums in
+`sources/sec-submissions-v2.json` and `sources/sec-universe-v2.json`. Run totals: 28 downloaded, 0
+failed, 11 unavailable. The 11 are the same as in section 3.6: FSDS `2026q4` and the company facts of
+CIKs 0000005907 (AT&T CORP), 0000027500 (DEAN HOLDING), 0000067686 (PHARMACIA), 0000082267 (RAYTHEON
+CO), 0000784681 (CSC HOLDINGS), 0000795581 (UNUM CORP), 0000798943 (NABORS), 0001013761 (AETNA),
+0001021387 (HISTORIC TW) and 0001304559 (SLM Holdings). They were not requested again, so the new
+manifests do not repeat them; the earlier manifests are the record.
+
+Rebuild (no network): `ingestion.normalize --profile partial` into `sec-universe-v2-r13`,
+`security_master` into `security-master-v3`, `pit_build --version v3` (`sp500pit-v3`, `pit34-v3`),
+`factors.panel` and `pit_coverage` (also `--primary-tag-only`). Files:
+`coverage/dataset-v3/`. The rules, overrides and successor pairs are those of protocol v3; only the
+inputs grew. The v2-input datasets and files of section 5 are kept.
+
+| Measure | Section 5 | Dataset v3 |
+|---|---|---|
+| Successor pairs linked / comparatives fail / documents missing | 17 / 1 / 9 | 24 / 3 / 0 |
+| Labels verified by override | 40 | 42 (AABA and WYND added) |
+| Verified share of member-sessions | 99.8% | 99.9% |
+| Covered member-dates on R | 98.9% | 99.1% |
+| Eligible v7 on R | 61.1% | 61.4% (51.3% with the primary cash flow tag only) |
+| Covered / eligible on R, U_UNSEEN | 98.7% / 62.6% | 98.8% / 62.8% |
+| Eligible names per signal date, mean (range) | 307.6 (251-341) | 309.1 (255-341) |
+| Labels never covered | 13 | 11 |
+
+Newly linked: APO, EVRG, FERG, LIN, MRVL, QRVO, AGN (Actavis). Walgreen (WBA, 26 of 40 comparative
+periods match) and Endo Health (ENDP, 22 of 39) now have their documents and fail the accounting test,
+as Baker Hughes does; they stay unlinked. Never covered: AMTM, BXLT-201606, FDXF, FRC, HONA, OKTA,
+SBNY, SOLS, TWLO, VNT, VYLR (short memberships, or banks without SEC periodic reports).
